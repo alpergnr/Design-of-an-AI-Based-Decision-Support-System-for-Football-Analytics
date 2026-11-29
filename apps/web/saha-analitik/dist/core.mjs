@@ -47,16 +47,23 @@ export function filterPlayers(players, filters) {
     if (filters.position?.startsWith('sub:')) { if (player.subrole !== filters.position.slice(4)) return false; }
     else if (filters.position && !player.position_families.includes(filters.position)) return false;
     if ((player.minutes ?? 0) < Number(filters.minimumMinutes || 0)) return false;
+    if (filters.ageMin && !((player.age_reported ?? -1) >= filters.ageMin)) return false;
+    if (filters.ageMax && !((player.age_reported ?? 999) <= filters.ageMax)) return false;
+    if (filters.foot && player.foot !== filters.foot) return false;
+    if (filters.maxValue && !(Number.isFinite(player.market_value?.value_eur) && player.market_value.value_eur <= filters.maxValue)) return false;
     if (!filters.includeReview && !player.core_quality_ok) return false;
     return !query || normalizeSearch(`${player.player_name} ${player.clubs.join(' ')}`).includes(query);
   });
 }
 
+export const marketValue = player => (Number.isFinite(player?.market_value?.value_eur) ? player.market_value.value_eur : null);
+const sortValue = (player, key, mode) => key === 'player_name' ? player.player_name : key === 'age_reported' ? player.age_reported : key === 'value_eur' ? marketValue(player) : metricValue(player, key, mode);
+
 export function sortPlayers(players, key, direction = 'desc', mode = 'total') {
   const sign = direction === 'asc' ? 1 : -1;
   return [...players].sort((a, b) => {
-    const first = key === 'player_name' ? a.player_name : key === 'age_reported' ? a.age_reported : metricValue(a, key, mode);
-    const second = key === 'player_name' ? b.player_name : key === 'age_reported' ? b.age_reported : metricValue(b, key, mode);
+    const first = sortValue(a, key, mode);
+    const second = sortValue(b, key, mode);
     if (first === null || first === undefined) return second === null || second === undefined ? a.profile_id.localeCompare(b.profile_id) : 1;
     if (second === null || second === undefined) return -1;
     const compared = typeof first === 'string' ? first.localeCompare(second, 'tr') : first - second;

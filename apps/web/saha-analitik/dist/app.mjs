@@ -3,13 +3,19 @@ import { rankSimilarProfiles } from './models.mjs';
 import { initSquad } from './squad.mjs';
 import { initRobustSquad } from './robust.mjs';
 import { initFindings } from './findings.mjs';
-import { subroleText } from './core.mjs';
+import { initAssistant } from './assistant.mjs';
+import { subroleText, marketValue } from './core.mjs';
+import { cardMetrics, percentileReport, peerMinutes, valueSeries, toggleShortlist, nationCode, family, SHORTLIST_KEY } from './scout.mjs';
 let showFindings = null;
-import { valueCell, valuePanel } from './values.mjs';
+let assistantApi = null;
+let openAssistantOnStart = false;
+let openSeasonPlayer = null;
+let valueHistoryPromise = null;
+import { valueCell, valuePanel, valueLabel, money } from './values.mjs';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-const state = { manifest: null, season: '', players: [], filtered: [], query: '', league: '', position: '', minimumMinutes: 600, includeReview: false, mode: 'total', sort: 'expected_goals', direction: 'desc', page: 1, pageSize: 25, selected: [], loading: true, loadError: '', view: 'kesif', activeProfile: null, historyMetric: 'goals' };
+const state = { manifest: null, season: '', players: [], filtered: [], query: '', league: '', position: '', minimumMinutes: 600, includeReview: false, mode: 'total', sort: 'value_eur', direction: 'desc', ageMin: 0, ageMax: 0, foot: '', maxValue: 0, layout: 'grid', spotlight: null, shortlist: [], page: 1, pageSize: 25, selected: [], loading: true, loadError: '', view: 'kesif', activeProfile: null, historyMetric: 'goals' };
 const cache = new Map();
 const modelSeasonCache = new Map();
 const neighborById = new Map();
@@ -61,17 +67,18 @@ function updateModes() {
 }
 
 function setView() {
-  const requested = location.hash.slice(1);
-  state.view = ['kesif', 'karsilastir', 'veri', 'kadro', 'bulgular'].includes(requested) ? requested : 'kesif';
-  const pages = { kesif: ['#explore-view', 'Oyuncu keşfi'], karsilastir: ['#compare-view', 'Karşılaştırma'], veri: ['#data-view', 'Veri ve yöntem'], kadro: ['#squad-view', 'Kadro planla'], bulgular: ['#findings-view', 'Bulgular'] };
+  let requested = location.hash.slice(1);
+  if (requested === 'asistan') { history.replaceState(null, '', '#' + (state.view || 'kesif')); requested = state.view || 'kesif'; if (assistantApi) assistantApi.open(); else openAssistantOnStart = true; }
+  state.view = ['kesif', 'kisa-liste', 'karsilastir', 'veri', 'kadro', 'bulgular'].includes(requested) ? requested : 'kesif';
+  const pages = { kesif: ['#explore-view', 'Keşfet'], 'kisa-liste': ['#shortlist-view', 'Kısa liste'], karsilastir: ['#compare-view', 'Karşılaştırma'], veri: ['#data-view', 'Veri ve yöntem'], kadro: ['#squad-view', 'Kadro planla'], bulgular: ['#findings-view', 'Bulgular'] };
   for (const [name, [selector]] of Object.entries(pages)) $(selector).hidden = name !== state.view;
   $$('[data-view]').forEach(link => {
     if (link.dataset.view === state.view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
-  $('#breadcrumb-current').textContent = pages[state.view][1];
-  document.title = `${pages[state.view][1]} — Saha`;
+  document.title = `${pages[state.view][1]} — saha.`;
   if (state.view === 'karsilastir') renderComparison();
   if (state.view === 'bulgular' && showFindings) showFindings();
+  if (state.view === 'kisa-liste') renderShortlist();
   renderSelection();
 }
 
@@ -100,7 +107,7 @@ async function loadSeason(season) {
 }
 
 function renderExplore() {
-  $('#result-season').textContent = shortSeason(state.season || '2024/2025');
+  $('#result-season').textContent = `${shortSeason(state.season || '2024/2025')} sezonu`;
   const isCurrent = state.season === '2026/2027';
   const isReduced = ['2025/2026', '2026/2027'].includes(state.season);
   $$('[data-unavailable-current]').forEach(element => { element.hidden = isReduced; });
@@ -111,11 +118,15 @@ function renderExplore() {
   if (state.loading) {
     $('#result-count').textContent = 'Veriler yükleniyor';
     $('#player-rows').innerHTML = '<tr><td colspan="10" class="table-state"><span class="loading-dot"></span> Sezonun oyuncu profilleri yükleniyor…</td></tr>';
+    $('#player-cards').innerHTML = '<div class="cards-state"><span class="loading-dot"></span> Sezonun oyuncu profilleri yükleniyor…</div>';
+    applyLayout();
     return;
   }
   if (state.loadError) {
     $('#result-count').textContent = 'Veri yüklenemedi';
     $('#player-rows').innerHTML = `<tr><td colspan="10" class="table-state"><strong class="empty-title">Veriye ulaşılamadı</strong><span class="empty-detail">${e(state.loadError)}</span><br><button class="button secondary" data-retry-season>Tekrar dene</button></td></tr>`;
+    $('#player-cards').innerHTML = `<div class="cards-state"><strong class="empty-title">Veriye ulaşılamadı</strong><span class="empty-detail">${e(state.loadError)}</span><button class="button secondary" data-retry-season>Tekrar dene</button></div>`;
+    applyLayout();
     return;
   }
   state.filtered = sortPlayers(filterPlayers(state.players, state), state.sort, state.direction, state.mode);
@@ -124,7 +135,10 @@ function renderExplore() {
   state.page = Math.max(1, Math.min(state.page, pages));
   const start = (state.page - 1) * state.pageSize;
   const visible = state.filtered.slice(start, start + state.pageSize);
-  $('#result-count').textContent = `${n(count)} profil`;
+  $('#result-count').textContent = `${n(count)} oyuncu kriterlerle eşleşti`;
+  if (!state.spotlight || state.spotlight.season !== state.season || !state.filtered.some(item => item.profile_id === state.spotlight.profile_id)) state.spotlight = state.filtered[0] || null;
+  $('#player-cards').innerHTML = visible.map(playerCard).join('');
+  applyLayout(); renderSpotlight(); syncSortSelect();
   $('#export-button').disabled = count === 0;
   $('#page-description').textContent = count ? `${n(start + 1)}–${n(Math.min(start + state.pageSize, count))} / ${n(count)} profil` : '0 profil';
   $('#page-number').textContent = `${state.page} / ${pages}`;
@@ -138,12 +152,173 @@ function renderExplore() {
   });
   if (!count) {
     $('#player-rows').innerHTML = '<tr><td colspan="10" class="table-state"><strong class="empty-title">Bu filtrelerde profil bulunamadı.</strong><span class="empty-detail">Aramayı veya minimum dakika filtresini değiştirebilirsin.</span><br><button class="button secondary" data-reset-filters>Filtreleri sıfırla</button></td></tr>';
+    $('#player-cards').innerHTML = '<div class="cards-state"><strong class="empty-title">Bu filtrelerde oyuncu bulunamadı.</strong><span class="empty-detail">Yaş, değer veya dakika filtresini gevşetmeyi dene.</span><button class="button secondary" data-reset-filters>Filtreleri sıfırla</button></div>';
+    applyLayout(); renderSpotlight();
     return;
   }
   $('#player-rows').innerHTML = visible.map(player => {
     const selected = state.selected.some(item => item.profile_id === player.profile_id);
     return `<tr data-profile="${e(player.profile_id)}" class="${selected ? 'selected-row' : ''}"><td><div class="player-cell">${avatar(player)}<div><button class="player-link" data-open-profile="${e(player.profile_id)}">${e(player.player_name)}</button><span class="player-subline">${e(player.clubs.join(' / '))} <span aria-hidden="true">·</span> ${e(player.league)}</span></div></div></td><td><span class="position-label" title="${e(player.position_families.map(position => POSITIONS[position]).join(', '))}">${e(player.position_families.join(' / '))}</span>${player.subrole && player.subrole !== 'GK' ? `<span class="subrole-label ${player.subrole_basis?.startsWith('classifier') ? 'estimated' : ''}" title="${e(subroleText(player, true))}">${e(subroleText(player))}</span>` : ''}</td><td class="number" title="Kaynakta bildirilen yaş">${n(player.age_reported)}</td><td class="number">${n(player.minutes)}</td><td class="number">${metricText(player, 'goals', state.mode)}</td><td class="number">${metricText(player, 'assists', state.mode)}</td><td class="number valuation-cell">${valueCell(player.market_value)}</td><td class="number metric-emphasis ${isReduced ? 'hidden-stat' : ''}">${metricText(player, 'expected_goals', state.mode)}</td><td class="number progressive-column ${isReduced ? 'hidden-stat' : ''}">${metricText(player, 'progressive_passes', state.mode)}</td><td><button class="compare-add ${selected ? 'selected' : ''}" data-compare="${e(player.profile_id)}" aria-label="${selected ? 'Karşılaştırmadan çıkar' : 'Karşılaştırmaya ekle'}: ${e(player.player_name)}" aria-pressed="${selected}">${selected ? '✓' : '+'}</button></td></tr>`;
   }).join('');
+}
+
+
+// ------------------------------------------------------------------ cards, spotlight, insights, shortlist
+const TREND_COLORS = ['#65a30d', '#3b82f6', '#6366f1'];
+const VALUE_STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22, 25, 28, 30, 35, 40, 45, 50, 55, 60, 70, 80, 90, 100, 110, 120, 130, 150, 170, 200, 230, 260, 300, 350, 400];
+const isSaved = player => state.shortlist.some(item => item.profile_id === player.profile_id);
+const isCompared = player => state.selected.some(item => item.profile_id === player.profile_id);
+const metricShown = metric => metric.percent ? `%${n(metric.value, 0)}` : n(metric.value, 2);
+const bookmarkIcon = filled => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z" ${filled ? 'fill="currentColor"' : ''}/></svg>`;
+
+function avatarWithNation(player, large = false) {
+  const nation = nationCode(player);
+  return `<span class="avatar-wrap">${avatar(player, large)}${nation ? `<span class="nation-tag">${e(nation)}</span>` : ''}</span>`;
+}
+
+function roleText(player) {
+  return player.subrole && player.subrole !== 'GK' ? subroleText(player) : POSITIONS[family(player)] || '';
+}
+
+function playerCard(player) {
+  const value = player.market_value;
+  const active = state.spotlight?.profile_id === player.profile_id;
+  const metrics = cardMetrics(player);
+  return `<article class="player-card${active ? ' active' : ''}" data-card="${e(player.profile_id)}" tabindex="0" aria-label="${e(player.player_name)} kartı">
+    <div class="card-top">${avatarWithNation(player)}<div class="card-identity"><h3>${e(player.player_name)}</h3><p>${e(roleText(player))}</p><p class="muted">Yaş: ${n(player.age_reported)}</p><p class="card-club" title="${e(player.league)}">${e(player.clubs.join(' / '))}</p></div></div>
+    <div class="card-figures"><div><span>Piyasa değeri</span><strong>${value && Number.isFinite(value.value_eur) ? money(value.value_eur) : '—'}</strong><small class="${value?.kind === 'model_estimate' ? 'estimated' : ''}">${value ? e(valueLabel(value)) : 'Değer yok'}</small></div><div><span>Dakika</span><strong>${n(player.minutes)}</strong><small>${n(player.appearances)} maç</small></div></div>
+    <div class="card-metrics">${metrics.map(metric => `<div><strong>${metricShown(metric)}</strong><span>${e(metric.short)}${metric.percent ? '' : '/90'}</span></div>`).join('') || '<div class="wide"><span>Bu sezonda yeterli istatistik yok</span></div>'}</div>
+    <div class="card-actions"><button class="button card-open${active ? ' lime' : ''}" data-open-profile="${e(player.profile_id)}" type="button">Profili incele <span aria-hidden="true">→</span></button><button class="icon-square${isCompared(player) ? ' on' : ''}" data-compare="${e(player.profile_id)}" type="button" aria-pressed="${isCompared(player)}" title="${isCompared(player) ? 'Karşılaştırmadan çıkar' : 'Karşılaştırmaya ekle'}">${isCompared(player) ? '✓' : '+'}</button><button class="icon-square${isSaved(player) ? ' on' : ''}" data-shortlist="${e(player.profile_id)}" type="button" aria-pressed="${isSaved(player)}" title="${isSaved(player) ? 'Kısa listeden çıkar' : 'Kısa listeye ekle'}">${bookmarkIcon(isSaved(player))}</button></div>
+  </article>`;
+}
+
+function applyLayout() {
+  const grid = state.layout === 'grid';
+  $('#player-cards').hidden = !grid;
+  $('.table-card').classList.toggle('list-hidden', grid);
+  $$('[data-layout]').forEach(button => { const active = button.dataset.layout === state.layout; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
+}
+
+function syncSortSelect() {
+  const wanted = `${state.sort}:${state.direction}`;
+  const select = $('#sort-select');
+  if ([...select.options].some(option => option.value === wanted)) select.value = wanted;
+}
+
+function renderSpotlight() {
+  const player = state.spotlight;
+  const button = $('#ask-assistant');
+  button.disabled = !player;
+  $('#callout-title').textContent = player ? `${player.player_name} hakkında veriye sor` : 'Seçili oyuncu hakkında veriye sor';
+  $('#callout-detail').textContent = player ? 'Asistan profil, sezon geçmişi, benzer oyuncular ve değer bilgisini veritabanından getirir; her sayıyı denetler.' : 'Bir oyuncu seç; asistan profil, benzer oyuncular ve değer bilgisini veritabanından getirsin.';
+  if (!player) { $('#spotlight-body').innerHTML = '<p class="muted-small">Bir kartı seçtiğinde burada güçlü yönleri ve gelişim alanları görünür.</p>'; $('#spotlight-id').textContent = ''; return; }
+  $('#spotlight-id').textContent = `${shortSeason(player.season)} · ${player.league}`;
+  const report = percentileReport(player, state.players);
+  const item = metric => `<li><span>${e(metric.label)}${metric.percent ? '' : ' / 90'}: <strong>${metricShown(metric)}</strong></span><em>%${metric.percentile} yüzdelik</em></li>`;
+  const lists = !report.eligible
+    ? `<p class="muted-small">Yüzdelik karşılaştırma için bu sezonda en az ${n(report.minimumMinutes)} dakika gerekir (oyuncu: ${n(player.minutes)} dk).</p>`
+    : `<div class="trait-col good"><h4>Güçlü yönleri</h4>${report.strengths.length ? `<ul>${report.strengths.map(item).join('')}</ul>` : '<p class="muted-small">Mevkisinde %75 yüzdeliği geçen metrik yok.</p>'}</div><div class="trait-col warn"><h4>Gelişim alanları</h4>${report.weaknesses.length ? `<ul>${report.weaknesses.map(item).join('')}</ul>` : '<p class="muted-small">%30 yüzdeliğin altında kalan metrik yok.</p>'}</div>`;
+  const ga = Number.isFinite(player.goals) && Number.isFinite(player.assists) ? player.goals + player.assists : null;
+  $('#spotlight-body').innerHTML = `<div class="spot-grid"><div class="spot-identity">${avatarWithNation(player, true)}<div><div class="spot-name"><h4>${e(player.player_name)}</h4>${player.subrole ? `<span class="chip">${e(player.subrole)}</span>` : ''}</div><p>${e(roleText(player))} · ${n(player.age_reported)} yaş${player.foot ? ` · ${player.foot === 'left' ? 'sol' : player.foot === 'right' ? 'sağ' : 'çift'} ayak` : ''}</p><p class="spot-club">${e(player.clubs.join(' / '))}</p></div></div><div class="spot-figures"><div><span>Değer</span><strong>${player.market_value ? money(player.market_value.value_eur) : '—'}</strong></div><div><span>Dakika</span><strong>${n(player.minutes)}'</strong></div><div><span>Gol + asist</span><strong>${n(ga)}</strong></div></div><div class="spot-traits">${lists}</div></div><div class="spot-foot"><p>${report.eligible ? `Yüzdelikler: ${e(shortSeason(player.season))} sezonunda aynı ana mevkide en az ${n(report.minimumMinutes)} dakika oynayan ${n(report.peers)} oyuncuya göre, 90 dakika başına. Kalite puanı değil, betimsel karşılaştırmadır.` : 'Yüzdelikler aynı sezon ve ana mevkideki oyuncularla hesaplanır.'}</p><div class="spot-actions"><button class="button secondary" data-shortlist="${e(player.profile_id)}" type="button">${bookmarkIcon(isSaved(player))}${isSaved(player) ? 'Kısa listede' : 'Kısa listeye ekle'}</button><button class="button dark" data-open-profile="${e(player.profile_id)}" type="button">Detaylı profili aç <span aria-hidden="true">↗</span></button></div></div>`;
+  renderTrend();
+}
+
+function renderMiniCompare() {
+  const players = state.selected;
+  $('#mini-compare-count').textContent = `${players.length} oyuncu seçildi`;
+  if (!players.length) { $('#mini-compare').innerHTML = '<div class="mini-empty"><p>Kartlardaki <strong>+</strong> düğmesiyle en fazla üç oyuncu seç; metrikler burada yan yana çizilir.</p></div>'; return; }
+  const rows = [
+    { key: 'minutes', label: 'Oynanan süre (dk)', get: p => p.minutes, fmt: v => `${n(v)}'` },
+    { key: 'pass_completion_pct', label: 'Pas isabeti %', get: p => p.pass_completion_pct, fmt: v => `%${n(v, 0)}` },
+    ...['goals', 'assists', 'expected_goals', 'key_passes', 'progressive_passes', 'tackles_won', 'interceptions'].map(key => ({ key, label: `${METRICS.find(m => m.key === key)?.label || (key === 'tackles_won' ? 'Kazanılan müdahale' : key)} (p90)`, get: p => (Number.isFinite(p[key]) && p.minutes > 0 ? 90 * p[key] / p.minutes : null), fmt: v => n(v, 2) })),
+  ].map(row => ({ ...row, values: players.map(row.get).map(v => (Number.isFinite(v) ? v : null)) })).filter(row => row.values.some(v => v !== null));
+  const legend = `<div class="legend">${players.map((p, i) => `<span style="--c:${TREND_COLORS[i]}"><i></i>${e(p.player_name)} <small>${e(shortSeason(p.season))}</small></span>`).join('')}</div>`;
+  $('#mini-compare').innerHTML = legend + `<div class="bar-rows">${rows.map(row => { const max = Math.max(...row.values.filter(v => v !== null), 0) || 1; return `<div class="bar-row"><div class="bar-label"><span>${e(row.label)}</span><span class="bar-values">${row.values.map((v, i) => `<b style="color:${TREND_COLORS[i]}">${v === null ? '—' : row.fmt(v)}</b>`).join('')}</span></div><div class="bar-tracks" style="grid-template-columns:repeat(${players.length},1fr)">${row.values.map((v, i) => `<span class="track"><span style="width:${v === null ? 0 : Math.max(3, 100 * v / max)}%;background:${TREND_COLORS[i]}"></span></span>`).join('')}</div></div>`; }).join('')}</div>`;
+}
+
+// Round an axis maximum up to 1, 2, 2.5 or 5 x 10^k so quarter ticks are readable.
+function niceCeiling(value) {
+  const power = 10 ** Math.floor(Math.log10(value));
+  return [1, 2, 2.5, 5, 10].map(step => step * power).find(step => step >= value);
+}
+
+function valueHistory() {
+  if (!valueHistoryPromise) valueHistoryPromise = fetchJSON('data/value_history.json').then(data => data.players || {}).catch(error => { valueHistoryPromise = null; throw error; });
+  return valueHistoryPromise;
+}
+
+async function renderTrend() {
+  const container = $('#value-trend');
+  const players = state.selected.length ? state.selected : state.spotlight ? [state.spotlight] : [];
+  $('#trend-subtitle').textContent = state.selected.length ? 'Karşılaştırmadaki oyuncular · sezon sezon' : 'Seçili oyuncu · sezon sezon';
+  if (!players.length) { container.innerHTML = '<p class="muted-small">Bir oyuncu seçildiğinde değer geçmişi burada çizilir.</p>'; return; }
+  let history;
+  try { history = await valueHistory(); } catch { container.innerHTML = '<p class="muted-small">Değer geçmişi dosyası yok. <code>scripts/export_value_history.py</code> çalıştırılmalı.</p>'; return; }
+  const series = players.map((p, i) => ({ name: p.player_name, color: TREND_COLORS[i], points: valueSeries(history[p.player_id]) })).filter(s => s.points.length);
+  if (!series.length) { container.innerHTML = '<p class="muted-small">Bu oyuncu için sezon değer kaydı yok.</p>'; return; }
+  const seasons = [...new Set(series.flatMap(s => s.points.map(pt => pt.season)))].sort();
+  const max = niceCeiling(Math.max(...series.flatMap(s => s.points.map(pt => pt.value))) || 1);
+  const W = 460, H = 190, L = 50, R = 26, T = 14, B = 26;
+  const x = season => (seasons.length === 1 ? (L + W - R) / 2 : L + seasons.indexOf(season) * (W - L - R) / (seasons.length - 1));
+  const y = v => T + (H - T - B) * (1 - v / max);
+  const grid = [0, 0.25, 0.5, 0.75, 1].map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t * max)}" y2="${y(t * max)}" class="grid"/><text x="${L - 6}" y="${y(t * max) + 3}" text-anchor="end">${t ? money(t * max).replace(',0 mn', ' mn') : '€0'}</text>`).join('');
+  const lines = series.map(s => `<path d="${s.points.map((pt, i) => `${i ? 'L' : 'M'}${x(pt.season).toFixed(1)},${y(pt.value).toFixed(1)}`).join('')}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round"/>${s.points.map(pt => `<circle cx="${x(pt.season)}" cy="${y(pt.value)}" r="4" fill="${pt.estimated ? '#fff' : s.color}" stroke="${s.color}" stroke-width="2"><title>${e(s.name)} · ${e(shortSeason(pt.season))}: ${money(pt.value)}${pt.estimated ? ' (model tahmini)' : ''}</title></circle>`).join('')}`).join('');
+  const labels = seasons.map(season => `<text x="${x(season)}" y="${H - 6}" text-anchor="middle">${e(shortSeason(season))}</text>`).join('');
+  container.innerHTML = `<svg class="trend-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sezonlara göre piyasa değeri">${grid}${lines}${labels}</svg><p class="trend-note">Dolu nokta: tarihli kaynak kaydı · içi boş nokta: model tahmini. Sezon başına en çok dakika oynanan lig profilinin değeri.</p>`;
+}
+
+function loadShortlist() {
+  try { const data = JSON.parse(localStorage.getItem(SHORTLIST_KEY) || '[]'); state.shortlist = Array.isArray(data) ? data.filter(item => typeof item?.profile_id === 'string' && typeof item.player_name === 'string') : []; } catch { state.shortlist = []; }
+}
+
+function saveShortlist() {
+  try { localStorage.setItem(SHORTLIST_KEY, JSON.stringify(state.shortlist)); } catch { /* storage disabled */ }
+  $('#shortlist-nav-count').textContent = state.shortlist.length;
+}
+
+function shortlistPlayer(id) {
+  const player = state.players.find(item => item.profile_id === id) || (state.spotlight?.profile_id === id ? state.spotlight : null) || state.shortlist.find(item => item.profile_id === id);
+  if (!player) return;
+  const result = toggleShortlist(state.shortlist, player);
+  if (result.full) { toast('Kısa liste en fazla 60 oyuncu tutabilir.'); return; }
+  state.shortlist = result.list;
+  saveShortlist();
+  toast(result.added ? `${player.player_name} kısa listeye eklendi.` : `${player.player_name} kısa listeden çıkarıldı.`);
+  renderExplore();
+  if (state.view === 'kisa-liste') renderShortlist();
+}
+
+function renderShortlist() {
+  const list = state.shortlist;
+  $('#shortlist-export').disabled = $('#shortlist-clear').disabled = !list.length;
+  if (!list.length) { $('#shortlist-content').innerHTML = '<div class="empty-comparison"><div class="empty-symbol" aria-hidden="true">★</div><h2>Kısa listen boş.</h2><p>Keşfet sayfasındaki kartlarda yer imi düğmesine basarak oyuncu ekle.</p><a href="#kesif" class="button primary">Oyuncuları keşfet <span aria-hidden="true">↗</span></a></div>'; return; }
+  $('#shortlist-content').innerHTML = `<div class="player-cards shortlist-cards">${list.map(item => `<article class="player-card"><div class="card-top">${avatarWithNation(item)}<div class="card-identity"><h3>${e(item.player_name)}</h3><p>${e(roleText(item))}</p><p class="muted">Yaş: ${n(item.age_reported)} · ${e(shortSeason(item.season))}</p><p class="card-club">${e(item.clubs.join(' / '))} · ${e(item.league)}</p></div></div><div class="card-figures"><div><span>Piyasa değeri</span><strong>${Number.isFinite(item.value_eur) ? money(item.value_eur) : '—'}</strong><small class="${item.value_kind === 'model_estimate' ? 'estimated' : ''}">${item.value_kind === 'model_estimate' ? 'Model tahmini' : item.value_kind ? 'Kaynak kaydı' : ''}</small></div><div><span>Dakika</span><strong>${n(item.minutes)}</strong><small>eklendiği sezon</small></div></div><div class="card-actions"><button class="button card-open" data-open-season="${e(item.season)}" data-open-id="${e(item.profile_id)}" type="button">Profili incele <span aria-hidden="true">→</span></button><button class="icon-square on" data-shortlist="${e(item.profile_id)}" type="button" title="Kısa listeden çıkar">${bookmarkIcon(true)}</button></div></article>`).join('')}</div><p class="comparison-note">Kısa liste yalnız bu tarayıcıda saklanır. Değerler oyuncunun eklendiği sezondaki kayıttır.</p>`;
+}
+
+function exportShortlist() {
+  if (!state.shortlist.length) return;
+  const header = ['Oyuncu', 'Sezon', 'Lig', 'Kulüp', 'Mevki', 'Alt rol', 'Yaş', 'Dakika', 'Değer EUR', 'Değer türü'];
+  const rows = state.shortlist.map(item => [item.player_name, item.season, item.league, item.clubs.join(' / '), item.position_families.join(','), item.subrole || '', item.age_reported ?? '', item.minutes ?? '', item.value_eur ?? '', item.value_kind || '']);
+  const cell = value => { let text = String(value ?? ''); if (/^[=+@-]/.test(text)) text = "'" + text; return '"' + text.replace(/"/g, '""') + '"'; };
+  const blob = new Blob(['﻿' + [header, ...rows].map(row => row.map(cell).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url; anchor.download = 'saha-kisa-liste.csv';
+  document.body.append(anchor); anchor.click(); anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function setSpotlight(id) {
+  const player = state.players.find(item => item.profile_id === id);
+  if (!player) return;
+  state.spotlight = player;
+  $$('.player-card[data-card]').forEach(card => card.classList.toggle('active', card.dataset.card === id));
+  $$('.player-card[data-card] .card-open').forEach(button => button.classList.toggle('lime', button.dataset.openProfile === id));
+  renderSpotlight();
+}
+
+function valueStepLabel(index) {
+  return index > VALUE_STEPS.length ? 'Sınır yok' : `€${n(VALUE_STEPS[index - 1])} mn'ye kadar`;
 }
 
 function choosePlayer(player) {
@@ -174,6 +349,8 @@ function renderSelection() {
   $('#tray-count').textContent = `${state.selected.length}/3`;
   $('#tray-players').innerHTML = state.selected.map(player => `<span class="tray-player"><span title="${e(player.player_name)} · ${e(shortSeason(player.season))}">${e(player.player_name.split(' ').slice(-2).join(' '))}</span><button data-remove="${e(player.profile_id)}" aria-label="Seçimden çıkar: ${e(player.player_name)}">×</button></span>`).join('');
   $('#clear-comparison').hidden = !state.selected.length;
+  renderMiniCompare();
+  renderTrend();
 }
 
 function renderComparison() {
@@ -357,9 +534,9 @@ async function renderValueMethods() {
 }
 
 function resetFilters() {
-  state.query = ''; state.league = ''; state.position = ''; state.minimumMinutes = state.manifest.default_minimum_minutes; state.page = 1;
+  state.query = ''; state.league = ''; state.position = ''; state.ageMin = 0; state.ageMax = 0; state.foot = ''; state.maxValue = 0; state.minimumMinutes = state.manifest.default_minimum_minutes; state.page = 1;
   $('#search-input').value = ''; $('#position-select').value = ''; $('#minutes-select').value = String(state.minimumMinutes);
-  $$('[data-league]').forEach(button => { button.classList.toggle('active', button.dataset.league === ''); button.setAttribute('aria-pressed', String(button.dataset.league === '')); });
+  $('#age-select').value = ''; $('#league-select').value = ''; $('#foot-select').value = ''; $('#value-range').value = String(VALUE_STEPS.length + 1); $('#value-range-label').textContent = valueStepLabel(VALUE_STEPS.length + 1);
   renderExplore();
 }
 
@@ -380,10 +557,19 @@ document.addEventListener('click', event => {
   if (button.dataset.mode) {
     state.mode = button.dataset.mode; updateModes(); renderExplore(); renderComparison();
     if (state.activeProfile) openProfile(state.activeProfile);
-  } else if (button.hasAttribute('data-league')) {
-    state.league = button.dataset.league; state.page = 1;
-    $$('[data-league]').forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)); });
-    renderExplore();
+  } else if (button.dataset.layout) {
+    state.layout = button.dataset.layout; applyLayout();
+  } else if (button.dataset.shortlist) {
+    shortlistPlayer(button.dataset.shortlist);
+  } else if (button.dataset.openSeason) {
+    openSeasonPlayer?.(button.dataset.openId, button.dataset.openSeason);
+  } else if (button.id === 'ask-assistant') {
+    const player = state.spotlight; if (!player || !assistantApi) return;
+    assistantApi.ask(`${player.player_name} (${player.season}, ${player.clubs.join(' / ')}) için kısa bir scout değerlendirmesi yap: profili, sezon geçmişi, piyasa değeri ve tarz olarak benzeyen oyuncular.`);
+  } else if (button.id === 'shortlist-export') {
+    exportShortlist();
+  } else if (button.id === 'shortlist-clear') {
+    state.shortlist = []; saveShortlist(); renderShortlist(); renderExplore();
   } else if (button.dataset.sort) {
     if (state.sort === button.dataset.sort) state.direction = state.direction === 'desc' ? 'asc' : 'desc';
     else { state.sort = button.dataset.sort; state.direction = state.sort === 'player_name' ? 'asc' : 'desc'; }
@@ -413,13 +599,28 @@ document.addEventListener('click', event => {
   else if (button.id === 'next-page') { state.page++; renderExplore(); }
   else if (button.hasAttribute('data-retry-app')) location.reload();
 });
+$('#player-cards').addEventListener('click', event => {
+  if (event.target.closest('button')) return;
+  const card = event.target.closest('[data-card]');
+  if (card) setSpotlight(card.dataset.card);
+});
+$('#player-cards').addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.target.closest('button')) return;
+  const card = event.target.closest('[data-card]');
+  if (card) setSpotlight(card.dataset.card);
+});
 $('#player-rows').addEventListener('click', event => {
   if (event.target.closest('button')) return;
   const row = event.target.closest('[data-profile]');
   const player = row && state.players.find(item => item.profile_id === row.dataset.profile);
   if (player) openProfile(player);
 });
-$('#search-input').addEventListener('input', event => { state.query = event.target.value; state.page = 1; renderExplore(); });
+$('#search-input').addEventListener('input', event => { state.query = event.target.value; state.page = 1; if (state.view !== 'kesif') location.hash = 'kesif'; renderExplore(); });
+$('#age-select').addEventListener('change', event => { const [min, max] = event.target.value ? event.target.value.split('-').map(Number) : [0, 0]; state.ageMin = min; state.ageMax = max; state.page = 1; renderExplore(); });
+$('#league-select').addEventListener('change', event => { state.league = event.target.value; state.page = 1; renderExplore(); });
+$('#foot-select').addEventListener('change', event => { state.foot = event.target.value; state.page = 1; renderExplore(); });
+$('#value-range').addEventListener('input', event => { const index = Number(event.target.value); state.maxValue = index > VALUE_STEPS.length ? 0 : VALUE_STEPS[index - 1] * 1_000_000; $('#value-range-label').textContent = valueStepLabel(index); state.page = 1; renderExplore(); });
+$('#sort-select').addEventListener('change', event => { const [key, direction] = event.target.value.split(':'); state.sort = key; state.direction = direction; state.page = 1; renderExplore(); });
 $('#season-select').addEventListener('change', event => loadSeason(event.target.value));
 $('#position-select').addEventListener('change', event => { state.position = event.target.value; state.page = 1; renderExplore(); });
 $('#minutes-select').addEventListener('change', event => { state.minimumMinutes = Number(event.target.value); state.page = 1; renderExplore(); });
@@ -442,16 +643,16 @@ async function start() {
   try {
     state.manifest = await fetchJSON('data/manifest.json');
     state.minimumMinutes = state.manifest.default_minimum_minutes;
-    state.sort = state.manifest.default_sort || 'expected_goals';
     $('#minutes-select').value = String(state.minimumMinutes);
     $('#scope-profiles').textContent = n(state.manifest.total_profiles);
     $('#scope-seasons').textContent = state.manifest.seasons.length;
     $('#scope-leagues').textContent = state.manifest.leagues.length;
     $('#season-select').innerHTML = state.manifest.seasons.map(item => `<option value="${e(item.season)}">${e(shortSeason(item.season))}</option>`).join('');
     $('#season-select').disabled = false;
-    $('#league-filters').insertAdjacentHTML('beforeend', state.manifest.leagues.map(league => `<button data-league="${e(league)}" class="league-chip" aria-pressed="false">${e(league)}</button>`).join(''));
+    $('#league-select').insertAdjacentHTML('beforeend', state.manifest.leagues.map(league => `<option value="${e(league)}">${e(league)}</option>`).join(''));
+    loadShortlist(); saveShortlist();
     restoreSelection(); renderData(); renderModelMethods(); setView(); updateModes();
-    const openSeasonPlayer = async (profileId, season) => {
+    openSeasonPlayer = async (profileId, season) => {
       const file = state.manifest.seasons.find(item => item.season === season);
       if (!cache.has(season)) cache.set(season, fetchJSON(file.path).catch(error => { cache.delete(season); throw error; }));
       const players = await cache.get(season);
@@ -462,6 +663,9 @@ async function start() {
     initRobustSquad({ fetchJSON, openPlayer: openSeasonPlayer });
     showFindings = initFindings({ fetchJSON });
     if (state.view === 'bulgular') showFindings();
+    assistantApi = initAssistant();
+    if (openAssistantOnStart) assistantApi.open();
+    if (state.view === 'kisa-liste') renderShortlist();
     await loadSeason(state.manifest.latest_season);
   } catch (error) {
     state.loading = false;

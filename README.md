@@ -8,7 +8,15 @@ Proje klasöründeki **`Saha'yı Başlat.cmd`** dosyasına çift tıkla. Sunucu 
 cd apps/web/saha-analitik; npm run dev
 ```
 
-Kadro hesabı için `.venv-models` Python ortamı gerekir; `npm run dev` hesaplama servisini (`127.0.0.1:4174`) kendisi başlatır. Sayfalar: Oyuncu keşfi, Karşılaştırma, Veri ve yöntem, Kadro planla (`#kadro`), Bulgular (`#bulgular`).
+Kadro hesabı için `.venv-models` Python ortamı gerekir; `npm run dev` hesaplama servisini (`127.0.0.1:4174`) kendisi başlatır. Sayfalar: Keşfet (filtreli oyuncu kartları, seçili oyuncu incelemesi, değer trendi), Kısa liste, Karşılaştır, Kadro planla (`#kadro`), Bulgular (`#bulgular`), Asistan (`#asistan`), Veri ve yöntem.
+
+Keşfet sayfasındaki değer trendi `dist/data/value_history.json` dosyasını kullanır; web verisi yeniden üretildikten sonra:
+
+```powershell
+.\.venv-models\Scripts\python.exe scripts/export_value_history.py
+```
+
+**Yapay zekâ asistanı** yerel Ollama modeliyle çalışır (varsayılan `qwen2.5:7b`; `SAHA_OLLAMA_MODEL` ile değiştirilebilir). Model sayıları kendisi üretmez: `src/football_dss/assistant/tools.py` içindeki sabit araçlarla `data/processed/assistant.sqlite` veritabanını sorgular, yanıttaki her sayı araç sonuçlarıyla denetlenir. Kurulum: Ollama'yı kur, ardından `ollama pull qwen2.5:7b`.
 
 **Tez v1 (29 Kasım 2026):** konformal kantil regresyonu (CQR) aralıkları, alt roller (stoper, bek, 6, 8, 10, kanat, santrfor), Bertsimas–Sim robust kadro modeli ve 2026/27 güncel kadro ekranı eklendi. Tez taslağı: `reports/Tez_Taslagi_v1.docx` / `.pdf`. Web'de yeni **Bulgular** sayfası deney sonuçlarını gösterir. Yeniden üretim sırası tez Ek A'dadır:
 

@@ -11,12 +11,23 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from football_dss.squad import filter_candidates, solve_assignment, solve_scenario, validate_parameters
 from football_dss import squad_current
+from football_dss.assistant import chat as assistant_chat
+from football_dss.assistant.store import open_store
+from football_dss.assistant.tools import AssistantTools
 
 POOL = json.loads((ROOT / "data/processed/squad_pool_2024_2025.json").read_text(encoding="utf-8"))
 CURRENT_PATH = ROOT / "data/processed/squad_pool_current.json"
 CURRENT = json.loads(CURRENT_PATH.read_text(encoding="utf-8")) if CURRENT_PATH.exists() else None
 ORIGINS = {"http://127.0.0.1:4173", "http://localhost:4173"}
 BUSY = threading.BoundedSemaphore(1)
+CHAT_BUSY = threading.BoundedSemaphore(1)
+RESEARCH_PATH = ROOT / "apps/web/saha-analitik/dist/data/research_summary.json"
+try:
+    ASSISTANT = AssistantTools(open_store(ROOT), CURRENT,
+                               json.loads(RESEARCH_PATH.read_text(encoding="utf-8")) if RESEARCH_PATH.exists() else None)
+except (OSError, ValueError, KeyError) as error:  # the squad API keeps working without the assistant
+    ASSISTANT = None
+    print(f"Asistan veritabanı açılamadı: {error}", flush=True)
 
 
 @lru_cache(maxsize=64)
@@ -51,7 +62,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Origin") and self.headers["Origin"] not in ORIGINS:
             return self.send_json(403, {"error": "Kaynak izni yok."})
         if urlsplit(self.path).path == "/api/health":
-            return self.send_json(200, {"kind": "saha-squad-local-v1", "pool_version": POOL["pool_version"], "current_pool_version": CURRENT["pool_version"] if CURRENT else None, "robust": CURRENT is not None})
+            return self.send_json(200, {"kind": "saha-squad-local-v1", "pool_version": POOL["pool_version"], "current_pool_version": CURRENT["pool_version"] if CURRENT else None, "robust": CURRENT is not None, "assistant": ASSISTANT is not None})
+        if urlsplit(self.path).path == "/api/chat/status":
+            if ASSISTANT is None:
+                return self.send_json(200, {"ollama": False, "model_installed": False, "message": "Asistan veritabanı yüklenemedi; servis terminalini kontrol edin."})
+            return self.send_json(200, {**assistant_chat.status(), "dataset_version": ASSISTANT.dataset_version})
         self.send_json(404, {"error": "Uç nokta bulunamadı."})
 
     def do_OPTIONS(self):
@@ -66,6 +81,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self):
+        if urlsplit(self.path).path == "/api/chat":
+            return self.handle_chat()
         if urlsplit(self.path).path != "/api/optimize":
             return self.send_json(404, {"error": "Uç nokta bulunamadı."})
         if self.headers.get("Origin") and self.headers["Origin"] not in ORIGINS:
@@ -99,6 +116,35 @@ class Handler(BaseHTTPRequestHandler):
             raise
         finally:
             BUSY.release()
+
+    def handle_chat(self):
+        if self.headers.get("Origin") and self.headers["Origin"] not in ORIGINS:
+            return self.send_json(403, {"error": "Kaynak izni yok."})
+        if self.headers.get("Content-Type", "").split(";")[0].strip() != "application/json":
+            return self.send_json(415, {"error": "JSON içerik gerekiyor."})
+        if ASSISTANT is None:
+            return self.send_json(503, {"error": "Asistan veritabanı yüklenemedi; servis terminalini kontrol edin."})
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 32768:
+                raise ValueError("İstek boyutu geçersiz.")
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("Geçersiz istek.")
+            messages = assistant_chat.clean_history(payload.get("messages"))
+        except (ValueError, UnicodeError) as error:
+            return self.send_json(400, {"error": str(error)})
+        if not CHAT_BUSY.acquire(blocking=False):
+            return self.send_json(429, {"error": "Asistan başka bir soruyu yanıtlıyor. Kısa süre sonra tekrar dene."})
+        try:
+            return self.send_json(200, assistant_chat.run_chat(ASSISTANT, messages))
+        except assistant_chat.AssistantUnavailable as error:
+            return self.send_json(503, {"error": str(error)})
+        except Exception:
+            self.send_json(500, {"error": "Asistan yanıtı üretilemedi. Servis terminalini kontrol edin."})
+            raise
+        finally:
+            CHAT_BUSY.release()
 
     def log_message(self, format, *args):
         pass

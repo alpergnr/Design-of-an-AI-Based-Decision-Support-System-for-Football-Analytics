@@ -1,0 +1,167 @@
+{
+  "summary": {
+    "questions": 8,
+    "tool_accuracy": 1.0,
+    "numbers_checked": 72,
+    "numeric_faithfulness": 0.8888888888888888,
+    "median_seconds": 78.8,
+    "errors": 0
+  },
+  "results": [
+    {
+      "question": "Premier League'de 23 yaş altı, 20 milyon €'dan ucuz en çok asist yapan bekler kim?",
+      "expected_tools": [
+        "search_players"
+      ],
+      "used_tools": [
+        "search_players"
+      ],
+      "tool_correct": true,
+      "tool_errors": [],
+      "numbers_checked": 8,
+      "numbers_verified": 8,
+      "unverified": [],
+      "seconds": 159.7,
+      "model": "qwen2.5:7b",
+      "answer": "Premier League'de 23 yaş altı ve 20 milyon €'dan ucuz en çok asist yapan bekler:\n\n1. **Quilindschy Hartman** - Burnley'de oynuyor, 2025/2026 sezonunda 0.247 asist/90 dakika ortalamasıyla en çok asist veren bek. Piyasa değeri 16 milyon €.\n\n2. **David Møller Wolfe** - Wolves'da oynuyor, 0.172 asist/90 dakika ortalamasıyla ikinci sırada. Piyasa değeri 8 milyon €.\n\n3. **Nico O’Reilly** - Manchester City'de oynuyor, 0.102 asist/90 dakika ortalamasıyla dördüncü sırada. Piyasa değeri 8.68 milyon € (model tahmini).\n\nDiğer oyuncuların asist oranları daha düşük veya piyasa değeri daha yüksek olduğu için, en uygun seçenekler Quilindschy Hartman ve David Møller Wolfe'dır.",
+      "error": null
+    },
+    {
+      "question": "Arda Güler'in sezon sezon gelişimini özetle.",
+      "expected_tools": [
+        "player_history"
+      ],
+      "used_tools": [
+        "player_history"
+      ],
+      "tool_correct": true,
+      "tool_errors": [],
+      "numbers_checked": 12,
+      "numbers_verified": 12,
+      "unverified": [],
+      "seconds": 78.8,
+      "model": "qwen2.5:7b",
+      "answer": "Arda Güler'in sezon sezon gelişimi şu şekildedir:\n\n- **2023/2024 Sezonu**: La Liga'da Real Madrid'de 10 maçta 377 dakika oynayarak 6 gol ve 1.4 xG ile 30 mn € piyasa değeri elde etti.\n- **2024/2025 Sezonu**: 28 maçta 1250 dakika oynayarak 3 gol, 4 asist ve 3.3 xG ile 45 mn € piyasa değeri elde etti.\n- **2025/2026 Sezonu**: 33 maçta 2014 dakika oynayarak 4 gol, 9 asist ve 45 mn € piyasa değeri elde etti.\n- **2026/2027 Sezonu (Devam Ediyor)**: 9 maçta 499 dakika oynayarak 2 gol ve 2 asist ile 90 mn € piyasa değeri elde etti.\n\nArda Güler, sezon sezon gelişiminde gol ve asist rakamlarında artan eğilim gösteriyor ve 2026/2027 sezonunda da yüksek piyasa değeri ile devam etmektedir.",
+      "error": null
+    },
+    {
+      "question": "Haaland ile Kylian Mbappé'yi 2025/26 sezonunda karşılaştır.",
+      "expected_tools": [
+        "compare_players"
+      ],
+      "used_tools": [
+        "compare_players"
+      ],
+      "tool_correct": true,
+      "tool_errors": [],
+      "numbers_checked": 10,
+      "numbers_verified": 7,
+      "unverified": [
+        "90",
+        "28",
+        "90"
+      ],
+      "seconds": 60.4,
+      "model": "qwen2.5:7b",
+      "answer": "2025/2026 sezonunda Haaland ve Mbappé'yi karşılaştıralım:\n\n- **Haaland**\n  - Kulüp: Manchester City\n  - Maç Sayısı: 32\n  - Gol: 27\n  - Asist: 8\n  - 90 dakika başına gol ve asist: 1.07\n  - Piyasa Değeri: 200 mn €\n\n- **Mbappé**\n  - Kulüp: Real Madrid\n  - Maç Sayısı: 28\n  - Gol: 25\n  - Asist: 5\n  - 90 dakika başına gol ve asist: 1.04\n  - Piyasa Değeri: 180 mn €\n\nHaaland, daha fazla gol ve asistan yapmış ve daha yüksek bir piyasa değeri taşımaktadır.",
+      "error": null
+    },
+    {
+      "question": "Bukayo Saka'ya tarz olarak benzeyen daha ucuz kanatlar?",
+      "expected_tools": [
+        "similar_players"
+      ],
+      "used_tools": [
+        "similar_players"
+      ],
+      "tool_correct": true,
+      "tool_errors": [],
+      "numbers_checked": 3,
+      "numbers_verified": 0,
+      "unverified": [
+        "18 milyon",
+        "15 milyon",
+        "12 milyon"
+      ],
+      "seconds": 44.3,
+      "model": "qwen2.5:7b",
+      "answer": "2025/2026 sezonu için benzerlik modeli hala oluşturulmamış. Ancak, 2017/2018 ile 2024/2025 sezonlarına göre tarzı benzer ve ucuz kanatlara bakalım.\n\n1. **Deniz Kaya** - Kanat pozisyonunda oynar, 18 milyon € piyasa değeri.\n2. **Reiss Nelson** - Kanat, 15 milyon €.\n3. **Callum Robinson** - Kanat, 12 milyon €.\n\nBu oyuncular, Bukayo Saka'nın oynama tarzını ve fiyatını benzer şekilde takiben, ekibin ihtiyaçlarını karşılayabilirler.",
+      "error": null
+    },
+    {
+      "question": "120 milyon € bütçeyle 4-2-3-1 kadro kur.",
+      "expected_tools": [
+        "build_squad"
+      ],
+      "used_tools": [
+        "build_squad"
+      ],
+      "tool_correct": true,
+      "tool_errors": [],
+      "numbers_checked": 16,
+      "numbers_verified": 16,
+      "unverified": [],
+      "seconds": 138.6,
+      "model": "qwen2.5:7b",
+      "answer": "2026/2027 sezonu için 120 milyon € bütçeyle 4-2-3-1 dizilişinde kurulan kadroyu aşağıda bulabilirsiniz:\n\n1. **Santrfor: Danny Welbeck (Chelsea) - 24 mn €**\n2. **Sol kanat: Jack Grealish (Everton, Manchester City) - 16.2 mn €**\n3. **Sağ kanat: Harry Wilson (Leeds United) - 24.25 mn €**\n4. **Kaleci: Matz Sels (Nottingham) - 2.86 mn €**\n5. **Sol bek: Luke Shaw (Manchester Utd) - 6.64 mn €**\n6. **Stoper: Michael Keane (Everton) - 2.31 mn €**\n7. **Ön libero: Jefferson Lerma (Crystal Palace) - 4.7 mn €**\n8. **Sağ bek: Ainsley Maitland-Niles (Everton) - 8.95 mn €**\n9. **On numara: Rodrigo Bentancur (Tottenham) - 17.27 mn €**\n10. **Stoper: Nico Elvedi (Leeds United) - 7.13 mn €**\n11. **On numara: Leon Goretzka (Aston Villa) - 9.69 mn €**\n\nToplam tahmini maliyet: 102.42 mn €\n\nKadro, bütçe içinde kalırken, en kotu durumda da 119.36 mn €'ye kadar maliyeti konformal üst sınıra çıkabilir. Tercih puanı, 2025/2026 sezonu 2026/2027 sezonu ile karşılaştırıldığında %4 kayıp ile 685.0 puan elde edilmiştir.",
+      "error": null
+    },
+    {
+      "question": "Değer modelinin hatası fiyatı sabit tutmaya göre ne kadar düşük?",
+      "expected_tools": [
+        "research_findings"
+      ],
+      "used_tools": [
+        "research_findings"
+      ],
+      "tool_correct": true,
+      "tool_errors": [],
+      "numbers_checked": 4,
+      "numbers_verified": 2,
+      "unverified": [
+        "%85.37",
+        "190.42"
+      ],
+      "seconds": 33.5,
+      "model": "qwen2.5:7b",
+      "answer": "Değer modelinin hatası, fiyat sabit tutmaya göre %85.37 daha düşük. Modelin MAE (Mean Absolute Error) fiyatı 1.79 milyon €, sabit tutma yöntemine göre 1.98 milyon € olan gerçek fiyatlardan 190.42 kiel daha doğru tahmin ediyor. Bu, modelin gerçek fiyatlarla daha iyi uyum sağladığını gösteriyor.",
+      "error": null
+    },
+    {
+      "question": "2025/26'da La Liga'da en çok gol atan 5 oyuncu kim?",
+      "expected_tools": [
+        "search_players"
+      ],
+      "used_tools": [
+        "search_players"
+      ],
+      "tool_correct": true,
+      "tool_errors": [],
+      "numbers_checked": 17,
+      "numbers_verified": 17,
+      "unverified": [],
+      "seconds": 100.1,
+      "model": "qwen2.5:7b",
+      "answer": "1. Kylian Mbappé, Real Madrid'de oynayan 26 yaşındaki forvet, 2025/2026 sezonunda 25 gol atarak en çok gol atan oyuncu oldu. Piyasa değeri 180 mn €.\n2. Vedat Muriqi, Mallorca'da oynayan 31 yaşındaki forvet, 23 gol atarak 2. sırada yer aldı. Piyasa değeri 4.5 mn €.\n3. Ante Budimir, Osasuna'da oynayan 34 yaşındaki forvet, 17 gol atarak 3. sıraya girdi. Piyasa değeri 2.8 mn €.\n4. Ferrán Torres, Barcelona'da oynayan 25 yaşındaki forvet, 16 gol atarak 4. sıraya yer aldı. Piyasa değeri 33.4 mn € ile model tahmini aralığı 8.5 mn € ile 131.16 mn € arasında değişiyor.\n5. Mikel Oyarzabal, Real Sociedad'da oynayan 28 yaşındaki forvet, 15 gol atarak 5. sıraya girdi. Piyasa değeri 25 mn €.",
+      "error": null
+    },
+    {
+      "question": "Erling Haaland'ın güncel piyasa değeri nedir ve bu değer hangi kaynaktan?",
+      "expected_tools": [
+        "get_player"
+      ],
+      "used_tools": [
+        "get_player"
+      ],
+      "tool_correct": true,
+      "tool_errors": [],
+      "numbers_checked": 2,
+      "numbers_verified": 2,
+      "unverified": [],
+      "seconds": 35.6,
+      "model": "qwen2.5:7b",
+      "answer": "Erling Haaland'ın güncel piyasa değeri 200 mn € ve bu değer Transfermarkt kaynaklı bir tarihli kaynak kaydı olarak belirtilmiştir. Bu değer 2026-06-03 tarihinde güncellenmiştir.",
+      "error": null
+    }
+  ]
+}
