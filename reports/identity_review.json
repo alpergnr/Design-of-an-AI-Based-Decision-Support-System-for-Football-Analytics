@@ -1,0 +1,54 @@
+{
+  "status": "provisional_local_links_not_verified_provider_ids",
+  "missing_birth_records": [
+    {
+      "record_id": "r_667e256a3070ab845cee",
+      "player_name": "Olabade Aluko",
+      "season": "2024/2025",
+      "club": "Leicester City"
+    },
+    {
+      "record_id": "r_9f0f530770d569af620a",
+      "player_name": "Hannes Behrens",
+      "season": "2024/2025",
+      "club": "Hoffenheim"
+    },
+    {
+      "record_id": "r_d8fabff28e52598e09e5",
+      "player_name": "Pape Daouda Diongue",
+      "season": "2024/2025",
+      "club": "Strasbourg"
+    },
+    {
+      "record_id": "r_fbabba7282f983081a8b",
+      "player_name": "Jake Evans",
+      "season": "2024/2025",
+      "club": "Leicester City"
+    },
+    {
+      "record_id": "r_faf8a244ec54d49ce7cd",
+      "player_name": "Fer López",
+      "season": "2024/2025",
+      "club": "Celta Vigo"
+    },
+    {
+      "record_id": "r_aac33d72e36aca966a11",
+      "player_name": "Mateus Mane",
+      "season": "2024/2025",
+      "club": "Wolves"
+    },
+    {
+      "record_id": "r_028d010662be730c54ff",
+      "player_name": "Max Moerstedt",
+      "season": "2024/2025",
+      "club": "Hoffenheim"
+    },
+    {
+      "record_id": "r_705f126337f5131d4e85",
+      "player_name": "Jeremy Monga",
+      "season": "2024/2025",
+      "club": "Leicester City"
+    }
+  ],
+  "accent_variants_not_merged": []
+}

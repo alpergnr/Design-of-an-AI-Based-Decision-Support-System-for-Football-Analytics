@@ -1,0 +1,191 @@
+{
+  "schema_version": "kaggle-market-audit-v1",
+  "decision_date": "2026-10-24",
+  "source": {
+    "url": "https://www.kaggle.com/datasets/davidcariboo/player-scores",
+    "version": 679,
+    "checked_at_utc": "2026-10-24T15:35:03.158432+00:00",
+    "last_updated": "2026-09-05T09:16:22.72Z",
+    "players": 50149,
+    "maximum_last_season": 2025,
+    "valuation_table": {
+      "rows": 656301,
+      "minimum_date": "2000-01-20",
+      "maximum_date": "2026-06-12",
+      "rows_after_decision_date": 0,
+      "unique_players_with_past_value_record": 41528
+    },
+    "license_declared": "CC0: Public Domain",
+    "comparison_with_prior_r2": [
+      {
+        "name": "players.csv",
+        "kaggle_csv_sha256": "b94216cf2ff8777b5eddd4fd91402c19e757b366fbdeb4f4437580c302ff2d66",
+        "r2_csv_sha256": "b94216cf2ff8777b5eddd4fd91402c19e757b366fbdeb4f4437580c302ff2d66",
+        "byte_identical_uncompressed": true
+      },
+      {
+        "name": "player_valuations.csv",
+        "kaggle_csv_sha256": "9caf4ff707905f71463a04253c5ac640b3ff9575e07912fd7c50365697efa47d",
+        "r2_csv_sha256": "9caf4ff707905f71463a04253c5ac640b3ff9575e07912fd7c50365697efa47d",
+        "byte_identical_uncompressed": true
+      }
+    ]
+  },
+  "current_statistics": {
+    "season": "2026/2027",
+    "version": 8,
+    "last_updated": "2026-10-20T07:26:06.48Z",
+    "csv_member": "players_data-2026_2027.csv",
+    "source_rows": 2224,
+    "provisional_keys": 2190,
+    "multiple_club_keys": 34,
+    "total_source_minutes": 681544
+  },
+  "coverage": {
+    "historical_2017_2025_unique_keys": {
+      "denominator": 6653,
+      "identity_statuses": {
+        "unique_exact_name_birth_year": 5657,
+        "unmatched_exact": 974,
+        "ambiguous_exact": 14,
+        "missing_birth": 8
+      },
+      "exact_link_percent": 85.03,
+      "archive_value_statuses": {
+        "positive_archival_value": 5607,
+        "identity_unresolved": 996,
+        "no_past_valuation": 50
+      },
+      "verified_current_values": 0
+    },
+    "historical_2024_2025_league_profiles": {
+      "denominator": 2773,
+      "identity_statuses": {
+        "unique_exact_name_birth_year": 2364,
+        "ambiguous_exact": 6,
+        "unmatched_exact": 395,
+        "missing_birth": 8
+      },
+      "exact_link_percent": 85.25,
+      "archive_value_statuses": {
+        "positive_archival_value": 2320,
+        "identity_unresolved": 409,
+        "no_past_valuation": 44
+      },
+      "verified_current_values": 0
+    },
+    "historical_2024_2025_600_minute_quality_league_profiles": {
+      "denominator": 1842,
+      "identity_statuses": {
+        "unique_exact_name_birth_year": 1602,
+        "unmatched_exact": 235,
+        "ambiguous_exact": 4,
+        "missing_birth": 1
+      },
+      "exact_link_percent": 86.97,
+      "archive_value_statuses": {
+        "positive_archival_value": 1596,
+        "identity_unresolved": 240,
+        "no_past_valuation": 6
+      },
+      "verified_current_values": 0
+    },
+    "current_2026_2027_club_records": {
+      "denominator": 2224,
+      "identity_statuses": {
+        "unique_exact_name_birth_year": 1789,
+        "unmatched_exact": 427,
+        "ambiguous_exact": 6,
+        "missing_birth": 2
+      },
+      "exact_link_percent": 80.44,
+      "archive_value_statuses": {
+        "positive_archival_value": 1736,
+        "identity_unresolved": 435,
+        "no_past_valuation": 53
+      },
+      "verified_current_values": 0
+    },
+    "current_2026_2027_provisional_keys": {
+      "denominator": 2190,
+      "identity_statuses": {
+        "unique_exact_name_birth_year": 1761,
+        "unmatched_exact": 422,
+        "ambiguous_exact": 5,
+        "missing_birth": 2
+      },
+      "exact_link_percent": 80.41,
+      "archive_value_statuses": {
+        "positive_archival_value": 1708,
+        "identity_unresolved": 429,
+        "no_past_valuation": 53
+      },
+      "verified_current_values": 0
+    },
+    "current_2026_2027_600_minute_club_records": {
+      "denominator": 259,
+      "identity_statuses": {
+        "unique_exact_name_birth_year": 208,
+        "unmatched_exact": 49,
+        "ambiguous_exact": 1,
+        "missing_birth": 1
+      },
+      "exact_link_percent": 80.31,
+      "archive_value_statuses": {
+        "positive_archival_value": 207,
+        "identity_unresolved": 51,
+        "no_past_valuation": 1
+      },
+      "verified_current_values": 0
+    },
+    "current_2026_2027_keys_with_a_600_minute_club_record": {
+      "denominator": 259,
+      "identity_statuses": {
+        "unique_exact_name_birth_year": 208,
+        "unmatched_exact": 49,
+        "ambiguous_exact": 1,
+        "missing_birth": 1
+      },
+      "exact_link_percent": 80.31,
+      "archive_value_statuses": {
+        "positive_archival_value": 207,
+        "identity_unresolved": 51,
+        "no_past_valuation": 1
+      },
+      "verified_current_values": 0
+    }
+  },
+  "current_positive_archival_value_age_bins": {
+    "0_to_90_days": 0,
+    "91_to_180_days": 1549,
+    "181_to_365_days": 59,
+    "over_365_days": 100
+  },
+  "current_positive_archival_value_date_range": {
+    "minimum": "2022-06-08",
+    "maximum": "2026-06-11"
+  },
+  "readiness": {
+    "usable_for_historical_valuation_research": true,
+    "usable_for_conservative_identity_links": true,
+    "usable_as_verified_current_market_values": false,
+    "usable_as_current_club_roster": false,
+    "current_price_optimizer_ready": false,
+    "verified_current_values": 0,
+    "reason": "Updates paused; valuations stop on 2026-06-12 and players.last_season stops at 2025. An unchanged price is possible but cannot be verified as current from this source."
+  },
+  "identity_policy": "unique_exact_nfc_casefold_name_and_birth_year; no_fuzzy_auto_links",
+  "provenance": {
+    "audit_config_sha256": "879cba8a8a288ea0e3b5959a522e7358f77917c2e91351787210d6fe959e62fe",
+    "audit_code_sha256": "9d4308697d26bec692393325b15db70d4113b31c6c6d071c48b946af8bcad2ab",
+    "market_snapshot_sha256": "ee15ea38da5faaca7dfea6cc1b589f6618500c35e32155b7141cf3b5b57d9434",
+    "current_statistics_review_sha256": "b610365ed2bbba1be57e1f7114ee3894dcceefc2541bb65ea1bfc9ceaf373a06",
+    "current_statistics_archive_sha256": "947551d07cf489db0ce70bf9218cd09ce5fa21193872a362ca14dabcd74f919f",
+    "preserved_artifacts_sha256": {
+      "config/transfermarkt_sources.json": "3c56a8628d482cd6f33fcf74d5bd1611e76dcc5c14521f1532dfb4d4dfb5c064",
+      "config/squad_experiment.json": "f08ff1e2ae3fd83d7548769d4277a4f52273fa912c18f5d39410957bd84bbc58",
+      "data/processed/football.sqlite": "efa0c6e6e09f7bc585ee2216b4ee797eb2dd24fa3a79f82a8284d0fe9b73e974",
+      "apps/web/saha-analitik/dist/data/squad_pool.json": "4f9eee87d5b1ebbde736027dcfc0bd4ab8bb75151711799ad68c6ece6331e589"
+    }
+  }
+}

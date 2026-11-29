@@ -1,0 +1,32 @@
+{
+  "schema_version": "role-value-v2",
+  "as_of": "2026-10-24",
+  "horizon_days": 90,
+  "training_target_dates": ["2018-10-24", "2019-01-24", "2019-04-24", "2019-07-24", "2019-10-24", "2020-01-24", "2020-04-24", "2020-07-24", "2020-10-24", "2021-01-24", "2021-04-24", "2021-07-24", "2021-10-24", "2022-01-24", "2022-04-24", "2022-07-24", "2022-10-24", "2023-01-24", "2023-04-24", "2023-07-24"],
+  "selection_target_dates": ["2023-10-24", "2024-01-24", "2024-04-24"],
+  "calibration_target_dates": ["2024-07-24", "2024-10-24", "2025-01-24", "2025-04-24", "2025-07-24"],
+  "evaluation_target_dates": ["2025-10-24", "2026-01-24", "2026-04-24"],
+  "season_available_month_day": "07-01",
+  "maximum_baseline_age_days": 365,
+  "maximum_history_gap_years": 3,
+  "previous_price_lag_days": 365,
+  "minimum_training_rows_per_family": 150,
+  "rate_prior_minutes": 450,
+  "interval_alpha": 0.1,
+  "verified_current_values_file": "data/manual/verified_market_values.csv",
+  "maximum_source_observation_age_days": 7,
+  "selection_metric": "mae_eur_on_identical_role_and_baseline_available_subset; simpler_candidate_wins_ties",
+  "delta_candidates": ["persistence", "ridge_price", "ridge_role", "hgb_price", "hgb_role"],
+  "level_candidates": ["median", "ridge_role", "hgb_role"],
+  "ridge_alpha": 100,
+  "hgb": {"loss": "squared_error", "max_iter": 120, "max_leaf_nodes": 7, "min_samples_leaf": 40, "learning_rate": 0.05, "l2_regularization": 10, "early_stopping": false, "random_state": 42},
+  "training_delta_prediction_clip_quantiles": [0.01, 0.99],
+  "role_metrics": {
+    "GK": [{"field": "saves", "denominator": "minutes"}, {"field": "goals_against", "denominator": "minutes"}, {"field": "clean_sheets", "denominator": "appearances"}],
+    "DF": [{"field": "tackles_won", "denominator": "minutes"}, {"field": "interceptions", "denominator": "minutes"}, {"field": "clearances", "denominator": "minutes"}, {"field": "tackles", "denominator": "minutes"}, {"field": "progressive_passes", "denominator": "minutes"}, {"field": "pass_completion_pct", "denominator": null}],
+    "MF": [{"field": "assists", "denominator": "minutes"}, {"field": "key_passes", "denominator": "minutes"}, {"field": "progressive_passes", "denominator": "minutes"}, {"field": "progressive_carries", "denominator": "minutes"}, {"field": "pass_completion_pct", "denominator": null}, {"field": "tackles_won", "denominator": "minutes"}, {"field": "interceptions", "denominator": "minutes"}],
+    "FW": [{"field": "non_penalty_goals", "denominator": "minutes"}, {"field": "non_penalty_xg", "denominator": "minutes"}, {"field": "shots", "denominator": "minutes"}, {"field": "assists", "denominator": "minutes"}, {"field": "key_passes", "denominator": "minutes"}, {"field": "progressive_carries", "denominator": "minutes"}]
+  },
+  "additional_season": {"season_start": 2025, "version": 36, "updated_at": "2026-06-01T20:07:37.11Z", "path": "data/raw/kaggle/football-players-stats-2025-2026/v36/dataset.zip", "sha256": "5b0b6064df3b30ae6b26df89f8d3c94c4b621e710ac4be2a550122ad052e97f1", "member": "players_data-2025_2026.csv"},
+  "limitations": ["Season summaries are retrospectively assumed available from the following July 1; original historical publication vintages are unavailable.", "Player identities repeat across temporal splits; this is not an unseen-player-only test.", "Only GK/DF/MF/FW are supported; dated centre-back/full-back and midfield subroles are unavailable.", "Fresh target records are conditional on a recorded valuation update in the 90-day window.", "Contracts, blocks, aerial-duel success and current complete creative/defensive metrics are unavailable and are not invented.", "Intervals are empirical; exchangeability and October 2026 coverage are not guaranteed.", "Current partial-season statistics are displayed but are not mixed with completed-season inputs in the 90-day forecast."]
+}

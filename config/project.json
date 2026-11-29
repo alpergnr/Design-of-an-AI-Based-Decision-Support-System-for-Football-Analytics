@@ -1,0 +1,35 @@
+{
+  "project_title": "Futbol Analitiği İçin Yapay Zekâ Tabanlı Karar Destek Sistemi Tasarımı",
+  "random_seed": 42,
+  "data": {
+    "repository": "hudl/open-data",
+    "branch": "master",
+    "competition_id": 2,
+    "season_id": 27,
+    "competition_label": "Premier League",
+    "season_label": "2015/2016",
+    "expected_teams": 20,
+    "expected_matches_per_team": 38,
+    "sample_matches": 2
+  },
+  "research_proposals": {
+    "minimum_minutes": 600,
+    "minimum_minutes_sensitivity": [
+      450,
+      600,
+      900
+    ],
+    "split_policy": "season_wise_temporal_evaluation_pending_target_definition",
+    "cost_mode": "scenario",
+    "starting_lineup_size": 11,
+    "formation": {
+      "GK": 1,
+      "DF": 4,
+      "MF": 3,
+      "FW": 3
+    },
+    "position_detail_status": "coarse_position_families_only"
+  },
+  "active_dataset": "fbref_multi_season_2017_2025",
+  "multi_season_config": "config/player_seasons.json"
+}

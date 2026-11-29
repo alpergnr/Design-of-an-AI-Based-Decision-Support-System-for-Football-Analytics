@@ -1,0 +1,9 @@
+{
+  "checked_on": "2026-10-24",
+  "python_test_command": ".\\.venv-models\\Scripts\\python.exe -m unittest discover -s tests -q",
+  "python_tests_passed": 65,
+  "web_test_command": "node --test tests/*.test.mjs",
+  "web_tests_passed": 23,
+  "node_syntax_checks_passed": ["app.mjs", "values.mjs"],
+  "temporal_and_checkpoint_validation": "reports/role_value_validation.json"
+}

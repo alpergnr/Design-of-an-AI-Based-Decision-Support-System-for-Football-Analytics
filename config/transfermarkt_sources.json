@@ -1,0 +1,63 @@
+{
+  "schema_version": "transfermarkt-snapshot-v1",
+  "retrieved_at_utc": "2026-10-24T14:03:34.343137+00:00",
+  "maintainer_url": "https://github.com/dcaribou/transfermarkt-datasets",
+  "license_declared_by_maintainer": "CC0-1.0",
+  "distribution": "maintainer_public_R2_CSVs_not_assumed_identical_to_Kaggle_v679",
+  "files": [
+    {
+      "name": "players.csv.gz",
+      "url": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/players.csv.gz",
+      "path": "data/raw/transfermarkt/snapshot_2026_10_24/players.csv.gz",
+      "bytes": 4389958,
+      "sha256": "d22e407981d5b51a79bf8ff59835729f3526f7dc3495a6d8ed2f852ed2e86403",
+      "uncompressed_sha256": "b94216cf2ff8777b5eddd4fd91402c19e757b366fbdeb4f4437580c302ff2d66",
+      "rows": 50149,
+      "columns": [
+        "player_id",
+        "first_name",
+        "last_name",
+        "name",
+        "last_season",
+        "current_club_id",
+        "player_code",
+        "country_of_birth",
+        "city_of_birth",
+        "country_of_citizenship",
+        "date_of_birth",
+        "sub_position",
+        "position",
+        "foot",
+        "height_in_cm",
+        "contract_expiration_date",
+        "agent_name",
+        "image_url",
+        "international_caps",
+        "international_goals",
+        "current_national_team_id",
+        "url",
+        "current_club_domestic_competition_id",
+        "current_club_name",
+        "market_value_in_eur",
+        "highest_market_value_in_eur"
+      ]
+    },
+    {
+      "name": "player_valuations.csv.gz",
+      "url": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/player_valuations.csv.gz",
+      "path": "data/raw/transfermarkt/snapshot_2026_10_24/player_valuations.csv.gz",
+      "bytes": 7197935,
+      "sha256": "608e32e5ad2231074f3505c469ad727be66d7e6efda6af918afd85379439631d",
+      "uncompressed_sha256": "9caf4ff707905f71463a04253c5ac640b3ff9575e07912fd7c50365697efa47d",
+      "rows": 656301,
+      "columns": [
+        "player_id",
+        "date",
+        "market_value_in_eur",
+        "current_club_name",
+        "current_club_id",
+        "player_club_domestic_competition_id"
+      ]
+    }
+  ]
+}

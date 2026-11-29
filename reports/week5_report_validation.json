@@ -1,0 +1,21 @@
+{
+  "docx": "reports/5_hafta_ilerleme_raporu.docx",
+  "docx_sha256": "fdcfa2a128171798a76e003b67ebb7758ba8c046b0b33c2bed706c49351a1a9d",
+  "pages": 4,
+  "renderer": "Microsoft Word ExportAsFixedFormat; pypdfium2 PNG rasterization",
+  "packaged_renderer_unavailable_reason": "LibreOffice not installed; native Word fallback completed",
+  "all_four_page_images_visually_reviewed": true,
+  "title_black_without_border": true,
+  "facts_checked": [
+    "25.558 profiles",
+    "4.335 paired observations",
+    "1.794m vs 1.983m MAE",
+    "65 Python and 23 web tests"
+  ],
+  "page_images": [
+    "reports/week5_render/page-1.png",
+    "reports/week5_render/page-2.png",
+    "reports/week5_render/page-3.png",
+    "reports/week5_render/page-4.png"
+  ]
+}

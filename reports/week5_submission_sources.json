@@ -1,0 +1,82 @@
+[
+  {
+    "number": 1,
+    "reference": "Pappalardo, L., Cintia, P., Ferragina, P., Massucco, E., Pedreschi, D. ve Giannotti, F. (2019), “PlayeRank: Data-driven Performance Evaluation and Player Ranking in Soccer via a Machine Learning Approach”, ACM Transactions on Intelligent Systems and Technology, 10(5), Makale 59, 1–27. DOI: 10.1145/3343172.",
+    "url": "https://arxiv.org/abs/1802.04987"
+  },
+  {
+    "number": 2,
+    "reference": "Decroos, T., Bransen, L., Van Haaren, J. ve Davis, J. (2019), “Actions Speak Louder than Goals: Valuing Player Actions in Soccer”, Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 1851–1861. DOI: 10.1145/3292500.3330758.",
+    "url": "https://tomdecroos.github.io/reports/kdd19_tomd.pdf"
+  },
+  {
+    "number": 3,
+    "reference": "akshankrithick (t.y.), “FBref 2017–2024 for Europe’s Top 5 Leagues”, Kaggle veri seti, kullanılan sürüm 2.",
+    "url": "https://www.kaggle.com/datasets/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues"
+  },
+  {
+    "number": 4,
+    "reference": "Sidorowicz, H. (t.y.), “Football Players Stats (2024–2025)”, Kaggle veri seti, kullanılan sürüm 43.",
+    "url": "https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2024-2025"
+  },
+  {
+    "number": 5,
+    "reference": "Sidorowicz, H. (t.y.), “Football Players Stats (2025–2026)”, Kaggle veri seti, kullanılan sürüm 36; arşiv güncellemesi 1 Haziran 2026.",
+    "url": "https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026"
+  },
+  {
+    "number": 6,
+    "reference": "Sidorowicz, H. (t.y.), “Football Players Stats (2026–2027)”, Kaggle veri seti, kullanılan sürüm 8; arşiv güncellemesi 20 Ekim 2026.",
+    "url": "https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2026-2027"
+  },
+  {
+    "number": 7,
+    "reference": "Caribou, D. (t.y.), “Football Data from Transfermarkt”, Kaggle veri seti, kullanılan sürüm 679; oyuncu ve tarihli piyasa değeri dosyaları.",
+    "url": "https://www.kaggle.com/datasets/davidcariboo/player-scores"
+  },
+  {
+    "number": 8,
+    "reference": "dcaribou (2026), “Dataset updates are paused — data is current to 6 July 2026”, transfermarkt-datasets, GitHub Discussion 383. Sağlayıcı açıklamasıdır; kullanılan kopyadaki en yeni fiyat tarihi ayrıca denetlenmiştir.",
+    "url": "https://github.com/dcaribou/transfermarkt-datasets/discussions/383"
+  },
+  {
+    "number": 9,
+    "reference": "scikit-learn geliştiricileri (t.y.), “Common pitfalls and recommended practices”, resmî dokümantasyon.",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+  },
+  {
+    "number": 10,
+    "reference": "scikit-learn geliştiricileri (t.y.), “Ridge”, resmî API dokümantasyonu.",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html"
+  },
+  {
+    "number": 11,
+    "reference": "scikit-learn geliştiricileri (t.y.), “HistGradientBoostingRegressor”, resmî API dokümantasyonu.",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html"
+  },
+  {
+    "number": 12,
+    "reference": "scikit-learn geliştiricileri (t.y.), “KMeans”, resmî API dokümantasyonu.",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html"
+  },
+  {
+    "number": 13,
+    "reference": "scikit-learn geliştiricileri (t.y.), “Gaussian mixture models”, resmî kullanıcı rehberi.",
+    "url": "https://scikit-learn.org/stable/modules/mixture.html"
+  },
+  {
+    "number": 14,
+    "reference": "scikit-learn geliştiricileri (t.y.), “Metrics and scoring: quantifying the quality of predictions”, resmî kullanıcı rehberi.",
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+  },
+  {
+    "number": 15,
+    "reference": "scikit-learn geliştiricileri (t.y.), “Clustering performance evaluation”, resmî kullanıcı rehberi.",
+    "url": "https://scikit-learn.org/stable/modules/clustering.html#clustering-performance-evaluation"
+  },
+  {
+    "number": 16,
+    "reference": "SciPy geliştiricileri (t.y.), “scipy.optimize.milp”, resmî API dokümantasyonu.",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html"
+  }
+]

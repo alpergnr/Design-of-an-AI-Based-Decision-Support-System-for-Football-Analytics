@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "saha-analitik",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["apps/web/saha-analitik/preview.mjs"],
+      "port": 4173,
+      "url": "http://127.0.0.1:4173"
+    }
+  ]
+}

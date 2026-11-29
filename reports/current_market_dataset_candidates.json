@@ -1,0 +1,458 @@
+{
+  "checked_at_utc": "2026-10-24T15:21:12.824549+00:00",
+  "searches": [
+    {
+      "term": "transfermarkt",
+      "url": "https://www.kaggle.com/api/v1/datasets/list?search=transfermarkt&sortBy=updated&page=1&pageSize=20",
+      "candidates": [
+        {
+          "ref": "calumj/chelsea-midfield-recruitment-alonso-role-fit-2026",
+          "title": "Chelsea Midfield Recruitment: Alonso Role Fit",
+          "lastUpdated": "2026-10-20T00:14:20.053Z",
+          "totalBytes": 227612,
+          "licenseName": "Other (specified in description)",
+          "usabilityRating": 0.7058824,
+          "downloadCount": 10,
+          "description": "",
+          "subtitle": "FBref, Transfermarkt and StatsBomb data for midfield recruitment"
+        },
+        {
+          "ref": "davidcariboo/player-scores",
+          "title": "Football Data from Transfermarkt",
+          "lastUpdated": "2026-09-05T09:16:22.72Z",
+          "totalBytes": 245743828,
+          "licenseName": "CC0: Public Domain",
+          "usabilityRating": 0.9411765,
+          "downloadCount": 102141,
+          "description": "",
+          "subtitle": "Football (Soccer) data scraped from Transfermarkt website"
+        },
+        {
+          "ref": "ronaldono1/transfermarkt-players-20260711-update",
+          "title": "transfermarkt_players_20260711_update",
+          "lastUpdated": "2026-07-31T02:33:49.433Z",
+          "totalBytes": 8811779,
+          "licenseName": "Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO)",
+          "usabilityRating": 0.11764706,
+          "downloadCount": 11,
+          "description": "",
+          "subtitle": ""
+        },
+        {
+          "ref": "hasibalmuzdadid/messi-neymar-ronaldo-lewandowski-all-goals",
+          "title": "Messi, Neymar, Ronaldo, Lewandowski All Goals ",
+          "lastUpdated": "2026-07-13T02:51:06.743Z",
+          "totalBytes": 46716,
+          "licenseName": "Data files © Original Authors",
+          "usabilityRating": 1.0,
+          "downloadCount": 2671,
+          "description": "",
+          "subtitle": "Contains all club goals stats of Messi, Neymar, Ronaldo and Lewandowski "
+        },
+        {
+          "ref": "romaniandatatribe/romanias-road-to-euro-2024",
+          "title": "Romania’s Road To EURO 2024",
+          "lastUpdated": "2026-07-11T12:17:54.207Z",
+          "totalBytes": 7045507,
+          "licenseName": "Unknown",
+          "usabilityRating": 0.47058824,
+          "downloadCount": 9,
+          "description": "",
+          "subtitle": "The #RomanianDATA Tribe challenge for June 2024"
+        },
+        {
+          "ref": "axelst/ronaldo-r9-nazario-complete-career-dataset",
+          "title": "Ronaldo Nazário (R9): Complete Career Dataset",
+          "lastUpdated": "2026-07-11T02:31:40.303Z",
+          "totalBytes": 47281,
+          "licenseName": "Other (specified in description)",
+          "usabilityRating": 0.8235294,
+          "downloadCount": 769,
+          "description": "",
+          "subtitle": "Cross-validated career stats, minutes, injuries, transfers and market value"
+        },
+        {
+          "ref": "adhiyaman26/ginga-international-football-dataset",
+          "title": "Ginga: International Football Dataset",
+          "lastUpdated": "2026-07-07T11:23:42.683Z",
+          "totalBytes": 92406,
+          "licenseName": "CC0: Public Domain",
+          "usabilityRating": 1.0,
+          "downloadCount": 25,
+          "description": "",
+          "subtitle": "A canonical, mathematically safe ML dataset for predictions. "
+        },
+        {
+          "ref": "sergionefedov/global-football-transfer-market-2010-2026",
+          "title": "Global Football Transfer Market 2010-2026",
+          "lastUpdated": "2026-06-15T21:44:50.05Z",
+          "totalBytes": 325254,
+          "licenseName": "CC0: Public Domain",
+          "usabilityRating": 1.0,
+          "downloadCount": 1165,
+          "description": "",
+          "subtitle": "15,000 transfers, 50 top clubs financials, 10 leagues, 500+ players market value"
+        },
+        {
+          "ref": "decodedasad/fifa-world-cup-advanced-predictive-2002-2022",
+          "title": "FIFA World Cup Historical Data (2002-2026)",
+          "lastUpdated": "2026-06-15T11:22:42.68Z",
+          "totalBytes": 17107,
+          "licenseName": "Apache 2.0",
+          "usabilityRating": 0.8235294,
+          "downloadCount": 51,
+          "description": "",
+          "subtitle": "Dataset feat. Market Values, xG, Squad Demographics, Weather, and FIFA Ranking"
+        },
+        {
+          "ref": "lonewolf77777/football-transfer-dataset-2026",
+          "title": "Football_Transfer_Dataset_2026",
+          "lastUpdated": "2026-06-13T08:15:37.33Z",
+          "totalBytes": 10928,
+          "licenseName": "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+          "usabilityRating": 0.5625,
+          "downloadCount": 19,
+          "description": "",
+          "subtitle": "Football Transfer Market Dataset (Top 500 Players)  This dataset contains inform"
+        },
+        {
+          "ref": "nawfeelrahman1124444/the-ultimate-fifa-world-cup-dataset-1930-to-2026",
+          "title": "⚽ FIFA World Cup 1930-2026: Ultimate ML Dataset 🏆",
+          "lastUpdated": "2026-06-10T05:19:09.043Z",
+          "totalBytes": 40055,
+          "licenseName": "Apache 2.0",
+          "usabilityRating": 1.0,
+          "downloadCount": 1254,
+          "description": "",
+          "subtitle": "96 years of historical world cup stats optimized to simulate the 2026 world cup."
+        },
+        {
+          "ref": "gumush/football-player-injuries-market-value",
+          "title": "Football Player Injuries and Market Value",
+          "lastUpdated": "2026-05-17T05:55:31.617Z",
+          "totalBytes": 396925,
+          "licenseName": "CC BY-NC-SA 4.0",
+          "usabilityRating": 0.5882353,
+          "downloadCount": 53,
+          "description": "",
+          "subtitle": "Anonymized cohort: 12,948 injuries, 2,061 players, market value impact"
+        },
+        {
+          "ref": "breezegeek/transfermarkt-player-transfer-history",
+          "title": "Transfermarkt player transfer history",
+          "lastUpdated": "2026-05-13T13:20:52.11Z",
+          "totalBytes": 16650116,
+          "licenseName": "Community Data License Agreement - Sharing - Version 1.0",
+          "usabilityRating": 0.375,
+          "downloadCount": 35,
+          "description": "",
+          "subtitle": ""
+        },
+        {
+          "ref": "breezegeek/transfermarkt-games",
+          "title": "Transfermarkt games",
+          "lastUpdated": "2026-05-13T13:16:15.01Z",
+          "totalBytes": 16498485,
+          "licenseName": "Unknown",
+          "usabilityRating": 0.4375,
+          "downloadCount": 36,
+          "description": "",
+          "subtitle": ""
+        },
+        {
+          "ref": "breezegeek/transfermarkt-competitions",
+          "title": "Transfermarkt competitions",
+          "lastUpdated": "2026-05-13T13:12:30.703Z",
+          "totalBytes": 9462,
+          "licenseName": "Community Data License Agreement - Sharing - Version 1.0",
+          "usabilityRating": 0.25,
+          "downloadCount": 7,
+          "description": "",
+          "subtitle": ""
+        },
+        {
+          "ref": "breezegeek/transfermarkt-clubs",
+          "title": "Transfermarkt clubs",
+          "lastUpdated": "2026-05-13T13:11:20.46Z",
+          "totalBytes": 118598,
+          "licenseName": "Community Data License Agreement - Sharing - Version 1.0",
+          "usabilityRating": 0.375,
+          "downloadCount": 10,
+          "description": "",
+          "subtitle": ""
+        },
+        {
+          "ref": "kberkek00/transfermarkt-datas",
+          "title": "Transfermarkt Football Database ",
+          "lastUpdated": "2026-04-15T17:53:53.297Z",
+          "totalBytes": 35739732,
+          "licenseName": "Apache 2.0",
+          "usabilityRating": 0.5882353,
+          "downloadCount": 320,
+          "description": "",
+          "subtitle": "Players, clubs & performance stats across global competitions via Transfermarkt "
+        },
+        {
+          "ref": "saleemsalhab97/bundesliga-dataset",
+          "title": "Bundesliga Dataset",
+          "lastUpdated": "2026-04-12T10:10:07.743Z",
+          "totalBytes": 14376,
+          "licenseName": "Unknown",
+          "usabilityRating": 0.5882353,
+          "downloadCount": 22,
+          "description": "",
+          "subtitle": ""
+        },
+        {
+          "ref": "willianfagundes/brasileiro-2016-2026-dados-transfermkt",
+          "title": "Brasileirão 2016 - 2026 - Dados Transfermkt",
+          "lastUpdated": "2026-04-09T15:35:14.587Z",
+          "totalBytes": 2678322,
+          "licenseName": "MIT",
+          "usabilityRating": 0.88235295,
+          "downloadCount": 37,
+          "description": "",
+          "subtitle": "This project aims to perform an exploratory data analysis of Brasileirão data"
+        },
+        {
+          "ref": "sergionefedov/football-player-analytics-5k-players",
+          "title": "Football Player 5K players",
+          "lastUpdated": "2026-04-02T13:06:41.4Z",
+          "totalBytes": 2001366,
+          "licenseName": "Apache 2.0",
+          "usabilityRating": 1.0,
+          "downloadCount": 276,
+          "description": "",
+          "subtitle": "5K players · Premier League + La Liga + Bundesliga + Serie A + Ligue 1 · xG · ma"
+        }
+      ]
+    },
+    {
+      "term": "football market value",
+      "url": "https://www.kaggle.com/api/v1/datasets/list?search=football+market+value&sortBy=updated&page=1&pageSize=20",
+      "candidates": [
+        {
+          "ref": "archangel0x01/fifa-world-cup-in-play-odds-and-match-data",
+          "title": "FIFA World Cup In-Play Odds and Match Data",
+          "lastUpdated": "2026-10-24T07:33:00.513Z",
+          "totalBytes": 13347413,
+          "licenseName": "MIT",
+          "usabilityRating": 1.0,
+          "downloadCount": 2,
+          "description": "",
+          "subtitle": "Minute-by-minute in-play handicap and totals from 4 bookmakers, 2006-2026"
+        },
+        {
+          "ref": "oliviersportsdata/asia-and-africa-football-odds-with-pinnacle-sample",
+          "title": "Asia & Africa Football Odds with Pinnacle (Sample)",
+          "lastUpdated": "2026-10-20T15:41:34.577Z",
+          "totalBytes": 671421,
+          "licenseName": "Other (specified in description)",
+          "usabilityRating": 1.0,
+          "downloadCount": 10,
+          "description": "",
+          "subtitle": "Free 20-match sample: J1 League, Saudi Pro League, K League 1 + 4 more leagues"
+        },
+        {
+          "ref": "oliviersportsdata/world-football-odds-incl-pinnacle-sample",
+          "title": "World Football Odds incl. Pinnacle (Sample)",
+          "lastUpdated": "2026-10-20T13:35:13.16Z",
+          "totalBytes": 955591,
+          "licenseName": "Other (specified in description)",
+          "usabilityRating": 1.0,
+          "downloadCount": 29,
+          "description": "",
+          "subtitle": "Free 20-match sample of 90 competitions: leagues, Champions League, World Cup"
+        },
+        {
+          "ref": "calumj/chelsea-midfield-recruitment-alonso-role-fit-2026",
+          "title": "Chelsea Midfield Recruitment: Alonso Role Fit",
+          "lastUpdated": "2026-10-20T00:14:20.053Z",
+          "totalBytes": 227612,
+          "licenseName": "Other (specified in description)",
+          "usabilityRating": 0.7058824,
+          "downloadCount": 10,
+          "description": "",
+          "subtitle": "FBref, Transfermarkt and StatsBomb data for midfield recruitment"
+        },
+        {
+          "ref": "minmaxer/premier-league-odds-2026-27",
+          "title": "Premier League 2026-27 Odds (Updated Weekly)",
+          "lastUpdated": "2026-10-19T05:03:53.093Z",
+          "totalBytes": 5951,
+          "licenseName": "Attribution 4.0 International (CC BY 4.0)",
+          "usabilityRating": 1.0,
+          "downloadCount": 29,
+          "description": "",
+          "subtitle": "Every 2026-27 EPL match so far: 1X2, over/under, BTTS, Asian handicap, weekly"
+        },
+        {
+          "ref": "vntips/prediction-market-pro-stats",
+          "title": "Prediction Market Pro Stats (Sports)",
+          "lastUpdated": "2026-10-19T03:30:14.233Z",
+          "totalBytes": 6161,
+          "licenseName": "Attribution 4.0 International (CC BY 4.0)",
+          "usabilityRating": 0.7058824,
+          "downloadCount": 22,
+          "description": "",
+          "subtitle": "Weekly stats: top pros by competition and favourite calibration"
+        },
+        {
+          "ref": "oliviersportsdata/americas-football-odds-with-pinnacle-sample",
+          "title": "Americas Football Odds with Pinnacle (Sample)",
+          "lastUpdated": "2026-10-18T18:14:25.293Z",
+          "totalBytes": 1090834,
+          "licenseName": "Other (specified in description)",
+          "usabilityRating": 1.0,
+          "downloadCount": 23,
+          "description": "",
+          "subtitle": "Free 20-match sample: MLS, Liga MX, Brasileirão, Argentina + 5 more leagues"
+        },
+        {
+          "ref": "mominullptr/fifa-world-cup-2026-dataset",
+          "title": "FIFA World Cup 2026 Dataset - Live & Updated Stats",
+          "lastUpdated": "2026-10-18T04:46:56.267Z",
+          "totalBytes": 344979,
+          "licenseName": "CC0: Public Domain",
+          "usabilityRating": 1.0,
+          "downloadCount": 8179,
+          "description": "",
+          "subtitle": "48-team matches, squads, xG, events & team stats — updated daily"
+        },
+        {
+          "ref": "minmaxer/laliga-serie-a-bundesliga-closing-odds-2025-26",
+          "title": "LaLiga, Serie A & Bundesliga 2025-26 Odds",
+          "lastUpdated": "2026-10-14T22:03:54.723Z",
+          "totalBytes": 79849,
+          "licenseName": "Attribution 4.0 International (CC BY 4.0)",
+          "usabilityRating": 1.0,
+          "downloadCount": 30,
+          "description": "",
+          "subtitle": "Three top leagues: 1X2, over/under, BTTS and Asian handicap odds, graded"
+        },
+        {
+          "ref": "minmaxer/premier-league-closing-odds-2025-26",
+          "title": "Premier League 2025-26 Closing Odds and Results",
+          "lastUpdated": "2026-10-14T22:03:31.58Z",
+          "totalBytes": 28583,
+          "licenseName": "Attribution 4.0 International (CC BY 4.0)",
+          "usabilityRating": 1.0,
+          "downloadCount": 40,
+          "description": "",
+          "subtitle": "All 380 EPL matches: 1X2, over/under, BTTS and Asian handicap odds, graded"
+        },
+        {
+          "ref": "archangel0x01/football-odds-movements-2018-2026",
+          "title": "Football Odds Movements 2018-2026, 4 Bookmakers",
+          "lastUpdated": "2026-10-07T15:33:20.797Z",
+          "totalBytes": 541564314,
+          "licenseName": "MIT",
+          "usabilityRating": 1.0,
+          "downloadCount": 392,
+          "description": "",
+          "subtitle": "Every pre-match price change from Pinnacle, Singbet, SBOBET and Bet365"
+        },
+        {
+          "ref": "andyt338/graded-player-props-mlb-nfl-23-sportsbooks",
+          "title": "Graded Player Props: MLB + NFL, 23 Sportsbooks",
+          "lastUpdated": "2026-09-29T16:35:36.013Z",
+          "totalBytes": 16288478,
+          "licenseName": "Attribution 4.0 International (CC BY 4.0)",
+          "usabilityRating": 0.5882353,
+          "downloadCount": 62,
+          "description": "",
+          "subtitle": "612K player props graded vs box scores, with opening and closing lines"
+        },
+        {
+          "ref": "oliviersportsdata/nfl-sample-2018-2026",
+          "title": "NFL Timestamped Odds & Team Stats Sample",
+          "lastUpdated": "2026-09-15T18:35:56.157Z",
+          "totalBytes": 225155,
+          "licenseName": "CC BY-NC-SA 4.0",
+          "usabilityRating": 1.0,
+          "downloadCount": 30,
+          "description": "",
+          "subtitle": "Timestamped odds + team stats · 18 games · 8 Super Bowls · pre-match & live"
+        },
+        {
+          "ref": "adamgbor/club-football-match-data-2000-2025",
+          "title": "Club Football Match Data (2000 - 2025) ⚽",
+          "lastUpdated": "2026-09-05T16:52:38.197Z",
+          "totalBytes": 15902547,
+          "licenseName": "MIT",
+          "usabilityRating": 1.0,
+          "downloadCount": 9724,
+          "description": "",
+          "subtitle": "Football match results, statistics, odds and team data from 27 leagues worldwide"
+        },
+        {
+          "ref": "davidcariboo/player-scores",
+          "title": "Football Data from Transfermarkt",
+          "lastUpdated": "2026-09-05T09:16:22.72Z",
+          "totalBytes": 245743828,
+          "licenseName": "CC0: Public Domain",
+          "usabilityRating": 0.9411765,
+          "downloadCount": 102141,
+          "description": "",
+          "subtitle": "Football (Soccer) data scraped from Transfermarkt website"
+        },
+        {
+          "ref": "aibettingtips/football-betting-predictions-fully-settled-log",
+          "title": "Football Betting Predictions - Fully Settled Log",
+          "lastUpdated": "2026-08-13T22:50:53.723Z",
+          "totalBytes": 15099,
+          "licenseName": "Attribution 4.0 International (CC BY 4.0)",
+          "usabilityRating": 0.5882353,
+          "downloadCount": 22,
+          "description": "",
+          "subtitle": ""
+        },
+        {
+          "ref": "mwolters/playerelo-football-ratings",
+          "title": "PlayerElo — Football Player & Coach Elo Ratings",
+          "lastUpdated": "2026-08-08T15:56:48.47Z",
+          "totalBytes": 3090033,
+          "licenseName": "Attribution 4.0 International (CC BY 4.0)",
+          "usabilityRating": 1.0,
+          "downloadCount": 453,
+          "description": "",
+          "subtitle": "Frozen final snapshot — live daily data, history & predictions now via the API"
+        },
+        {
+          "ref": "aman2139/world-cup-2026-winner-prediction-data",
+          "title": "World Cup 2026 Winner Prediction Data",
+          "lastUpdated": "2026-08-01T23:15:28.933Z",
+          "totalBytes": 1369075,
+          "licenseName": "MIT",
+          "usabilityRating": 0.9411765,
+          "downloadCount": 19,
+          "description": "",
+          "subtitle": "Most comprehensive data on Kaggle used to predict the world cup 2026 WC winner"
+        },
+        {
+          "ref": "romaniandatatribe/romanias-road-to-euro-2024",
+          "title": "Romania’s Road To EURO 2024",
+          "lastUpdated": "2026-07-11T12:17:54.207Z",
+          "totalBytes": 7045507,
+          "licenseName": "Unknown",
+          "usabilityRating": 0.47058824,
+          "downloadCount": 9,
+          "description": "",
+          "subtitle": "The #RomanianDATA Tribe challenge for June 2024"
+        },
+        {
+          "ref": "axelst/ronaldo-r9-nazario-complete-career-dataset",
+          "title": "Ronaldo Nazário (R9): Complete Career Dataset",
+          "lastUpdated": "2026-07-11T02:31:40.303Z",
+          "totalBytes": 47281,
+          "licenseName": "Other (specified in description)",
+          "usabilityRating": 0.8235294,
+          "downloadCount": 769,
+          "description": "",
+          "subtitle": "Cross-validated career stats, minutes, injuries, transfers and market value"
+        }
+      ]
+    }
+  ],
+  "caution": "Dataset update timestamps do not establish the dates of the underlying valuations."
+}

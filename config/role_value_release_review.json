@@ -1,0 +1,14 @@
+{
+  "reviewed_at": "2026-10-24",
+  "model_id": "role-value-v2-33968ec0a7f7f64e",
+  "status": "validated_research_prototype_for_90_day_forecasts",
+  "same_subset_observations": 4335,
+  "mae_eur": 1793808.5934825859,
+  "persistence_mae_eur": 1983108.4198385258,
+  "relative_mae_reduction_percent": 9.545611549133238,
+  "all_four_families_beat_persistence_in_reserved_period": true,
+  "current_source_quotes_verified": 0,
+  "use": "explicit_experimental_forecast_below_dated_source_evidence; no_automatic_current_squad_costing",
+  "evidence": ["reports/role_value_experiment.json", "reports/role_value_validation.json", "reports/week5_verification.json"],
+  "remaining": ["complete_current_source_access", "dated_detailed_positions_and_contracts", "missing_defensive_and_creative_statistics", "new_live_style_similarity_and_squad_mode"]
+}

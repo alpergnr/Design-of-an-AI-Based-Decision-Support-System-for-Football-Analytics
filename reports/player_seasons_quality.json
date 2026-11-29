@@ -1,0 +1,418 @@
+{
+  "schema_version": "player-seasons-v1",
+  "config_sha256": "e0457e18c301bac2825e0f93f0f9b713b2f8dc27f6d678d7dd5990b972ebeb20",
+  "pipeline_sha256": "94a2511abd798d81edf35d3195d8bba6cff751000a097809882f14362e23d441",
+  "runtime": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1"
+  },
+  "sources": [
+    {
+      "source_id": "fbref_historical_v2",
+      "file": "cleaned_2017-18.csv",
+      "rows": 2549,
+      "season": "2017/2018",
+      "sha256": "d0204ad0097aa629bb6d3e444b9274fdd9e841a35b13f8164000617f7f170af6"
+    },
+    {
+      "source_id": "fbref_historical_v2",
+      "file": "cleaned_2018-19.csv",
+      "rows": 2503,
+      "season": "2018/2019",
+      "sha256": "59bb0355f3390cc7fe3513610969c65a9d9418607f3262e954106888492f6835"
+    },
+    {
+      "source_id": "fbref_historical_v2",
+      "file": "cleaned_2019-20.csv",
+      "rows": 2558,
+      "season": "2019/2020",
+      "sha256": "f342dda59be6e3338ad568943c4ae0855d1ae1648d0ba8952fec60cacd7e6ebf"
+    },
+    {
+      "source_id": "fbref_historical_v2",
+      "file": "cleaned_2020-21.csv",
+      "rows": 2634,
+      "season": "2020/2021",
+      "sha256": "e81272f831a8257a6f3ef921d240bff2233ae9abab8c8d2acfacfda7d2c034db"
+    },
+    {
+      "source_id": "fbref_historical_v2",
+      "file": "cleaned_2021-22.csv",
+      "rows": 2689,
+      "season": "2021/2022",
+      "sha256": "b13764a4c565f27f21f99e3f11c5d6b063ae110ad7d278cc5f59615ec159408c"
+    },
+    {
+      "source_id": "fbref_historical_v2",
+      "file": "cleaned_2022-23.csv",
+      "rows": 2687,
+      "season": "2022/2023",
+      "sha256": "4379edfe8a1baff9fcca4c9bda664919b75aa6da01699c5af75682acafea8813"
+    },
+    {
+      "source_id": "fbref_historical_v2",
+      "file": "cleaned_2023-24.csv",
+      "rows": 2623,
+      "season": "2023/2024",
+      "sha256": "ee914099597d2d701f5d82d43cde2b8179e838e6cb9619f3aeb36b42f9dc9bbb"
+    },
+    {
+      "source_id": "fbref_2024_2025_v43",
+      "file": "players_data-2024_2025.csv",
+      "rows": 2854,
+      "season": "2024/2025",
+      "sha256": "18fe8dbf3864be735d08a56c8a40f71ff0698e85a6610e0242ba82cfbb58746e"
+    }
+  ],
+  "source_records": 21097,
+  "league_season_profiles": 20575,
+  "minimum_minutes": 600,
+  "seasons": [
+    {
+      "season": "2017/2018",
+      "source_records": 2549,
+      "league_profiles": 2481,
+      "provisional_player_keys": 2438,
+      "leagues": {
+        "Bundesliga": 453,
+        "La Liga": 546,
+        "Ligue 1": 519,
+        "Premier League": 501,
+        "Serie A": 530
+      },
+      "outfield_eligible": 1718,
+      "meets_minutes_threshold": 1848,
+      "core_quality_issue_records": 1,
+      "raw_ratio_check_flags": {},
+      "missing_totals": {
+        "goals": 0,
+        "assists": 0,
+        "non_penalty_goals": 0,
+        "penalties_scored": 0,
+        "progressive_passes": 0,
+        "progressive_carries": 0,
+        "passes_completed": 0,
+        "passes_attempted": 0,
+        "key_passes": 0,
+        "passes_final_third": 0,
+        "passes_penalty_area": 0,
+        "tackles": 0,
+        "tackles_won": 0,
+        "interceptions": 0,
+        "clearances": 0,
+        "shots": 0,
+        "saves": 2361,
+        "goals_against": 2361,
+        "clean_sheets": 2361,
+        "expected_goals": 0,
+        "non_penalty_xg": 0
+      }
+    },
+    {
+      "season": "2018/2019",
+      "source_records": 2503,
+      "league_profiles": 2447,
+      "provisional_player_keys": 2411,
+      "leagues": {
+        "Bundesliga": 445,
+        "La Liga": 523,
+        "Ligue 1": 520,
+        "Premier League": 479,
+        "Serie A": 536
+      },
+      "outfield_eligible": 1699,
+      "meets_minutes_threshold": 1832,
+      "core_quality_issue_records": 0,
+      "raw_ratio_check_flags": {},
+      "missing_totals": {
+        "goals": 0,
+        "assists": 0,
+        "non_penalty_goals": 0,
+        "penalties_scored": 0,
+        "progressive_passes": 0,
+        "progressive_carries": 0,
+        "passes_completed": 0,
+        "passes_attempted": 0,
+        "key_passes": 0,
+        "passes_final_third": 0,
+        "passes_penalty_area": 0,
+        "tackles": 0,
+        "tackles_won": 0,
+        "interceptions": 0,
+        "clearances": 0,
+        "shots": 0,
+        "saves": 2309,
+        "goals_against": 2309,
+        "clean_sheets": 2309,
+        "expected_goals": 0,
+        "non_penalty_xg": 0
+      }
+    },
+    {
+      "season": "2019/2020",
+      "source_records": 2558,
+      "league_profiles": 2492,
+      "provisional_player_keys": 2454,
+      "leagues": {
+        "Bundesliga": 466,
+        "La Liga": 540,
+        "Ligue 1": 506,
+        "Premier League": 485,
+        "Serie A": 561
+      },
+      "outfield_eligible": 1697,
+      "meets_minutes_threshold": 1820,
+      "core_quality_issue_records": 0,
+      "raw_ratio_check_flags": {},
+      "missing_totals": {
+        "goals": 0,
+        "assists": 0,
+        "non_penalty_goals": 0,
+        "penalties_scored": 0,
+        "progressive_passes": 0,
+        "progressive_carries": 0,
+        "passes_completed": 0,
+        "passes_attempted": 0,
+        "key_passes": 0,
+        "passes_final_third": 0,
+        "passes_penalty_area": 0,
+        "tackles": 0,
+        "tackles_won": 0,
+        "interceptions": 0,
+        "clearances": 0,
+        "shots": 0,
+        "saves": 2362,
+        "goals_against": 2362,
+        "clean_sheets": 2362,
+        "expected_goals": 0,
+        "non_penalty_xg": 0
+      }
+    },
+    {
+      "season": "2020/2021",
+      "source_records": 2634,
+      "league_profiles": 2579,
+      "provisional_player_keys": 2532,
+      "leagues": {
+        "Bundesliga": 469,
+        "La Liga": 552,
+        "Ligue 1": 544,
+        "Premier League": 492,
+        "Serie A": 577
+      },
+      "outfield_eligible": 1740,
+      "meets_minutes_threshold": 1869,
+      "core_quality_issue_records": 0,
+      "raw_ratio_check_flags": {},
+      "missing_totals": {
+        "goals": 0,
+        "assists": 0,
+        "non_penalty_goals": 0,
+        "penalties_scored": 0,
+        "progressive_passes": 0,
+        "progressive_carries": 0,
+        "passes_completed": 0,
+        "passes_attempted": 0,
+        "key_passes": 0,
+        "passes_final_third": 0,
+        "passes_penalty_area": 0,
+        "tackles": 0,
+        "tackles_won": 0,
+        "interceptions": 0,
+        "clearances": 0,
+        "shots": 0,
+        "saves": 2432,
+        "goals_against": 2432,
+        "clean_sheets": 2432,
+        "expected_goals": 0,
+        "non_penalty_xg": 0
+      }
+    },
+    {
+      "season": "2021/2022",
+      "source_records": 2689,
+      "league_profiles": 2635,
+      "provisional_player_keys": 2591,
+      "leagues": {
+        "Bundesliga": 484,
+        "La Liga": 577,
+        "Ligue 1": 550,
+        "Premier League": 507,
+        "Serie A": 571
+      },
+      "outfield_eligible": 1752,
+      "meets_minutes_threshold": 1887,
+      "core_quality_issue_records": 0,
+      "raw_ratio_check_flags": {},
+      "missing_totals": {
+        "goals": 0,
+        "assists": 0,
+        "non_penalty_goals": 0,
+        "penalties_scored": 0,
+        "progressive_passes": 0,
+        "progressive_carries": 0,
+        "passes_completed": 0,
+        "passes_attempted": 0,
+        "key_passes": 0,
+        "passes_final_third": 0,
+        "passes_penalty_area": 0,
+        "tackles": 0,
+        "tackles_won": 0,
+        "interceptions": 0,
+        "clearances": 0,
+        "shots": 0,
+        "saves": 2485,
+        "goals_against": 2485,
+        "clean_sheets": 2485,
+        "expected_goals": 0,
+        "non_penalty_xg": 0
+      }
+    },
+    {
+      "season": "2022/2023",
+      "source_records": 2687,
+      "league_profiles": 2609,
+      "provisional_player_keys": 2540,
+      "leagues": {
+        "Bundesliga": 471,
+        "La Liga": 551,
+        "Ligue 1": 569,
+        "Premier League": 526,
+        "Serie A": 570
+      },
+      "outfield_eligible": 1747,
+      "meets_minutes_threshold": 1886,
+      "core_quality_issue_records": 0,
+      "raw_ratio_check_flags": {},
+      "missing_totals": {
+        "goals": 0,
+        "assists": 0,
+        "non_penalty_goals": 0,
+        "penalties_scored": 0,
+        "progressive_passes": 0,
+        "progressive_carries": 0,
+        "passes_completed": 0,
+        "passes_attempted": 0,
+        "key_passes": 0,
+        "passes_final_third": 0,
+        "passes_penalty_area": 0,
+        "tackles": 0,
+        "tackles_won": 0,
+        "interceptions": 0,
+        "clearances": 0,
+        "shots": 0,
+        "saves": 2486,
+        "goals_against": 2486,
+        "clean_sheets": 2486,
+        "expected_goals": 0,
+        "non_penalty_xg": 0
+      }
+    },
+    {
+      "season": "2023/2024",
+      "source_records": 2623,
+      "league_profiles": 2559,
+      "provisional_player_keys": 2508,
+      "leagues": {
+        "Bundesliga": 467,
+        "La Liga": 568,
+        "Ligue 1": 501,
+        "Premier League": 516,
+        "Serie A": 571
+      },
+      "outfield_eligible": 1704,
+      "meets_minutes_threshold": 1834,
+      "core_quality_issue_records": 0,
+      "raw_ratio_check_flags": {},
+      "missing_totals": {
+        "goals": 0,
+        "assists": 0,
+        "non_penalty_goals": 0,
+        "penalties_scored": 0,
+        "progressive_passes": 0,
+        "progressive_carries": 0,
+        "passes_completed": 0,
+        "passes_attempted": 0,
+        "key_passes": 0,
+        "passes_final_third": 0,
+        "passes_penalty_area": 0,
+        "tackles": 0,
+        "tackles_won": 0,
+        "interceptions": 0,
+        "clearances": 0,
+        "shots": 0,
+        "saves": 2430,
+        "goals_against": 2430,
+        "clean_sheets": 2430,
+        "expected_goals": 0,
+        "non_penalty_xg": 0
+      }
+    },
+    {
+      "season": "2024/2025",
+      "source_records": 2854,
+      "league_profiles": 2773,
+      "provisional_player_keys": 2707,
+      "leagues": {
+        "Bundesliga": 492,
+        "La Liga": 601,
+        "Ligue 1": 553,
+        "Premier League": 574,
+        "Serie A": 634
+      },
+      "outfield_eligible": 1705,
+      "meets_minutes_threshold": 1842,
+      "core_quality_issue_records": 0,
+      "raw_ratio_check_flags": {},
+      "missing_totals": {
+        "goals": 0,
+        "assists": 0,
+        "non_penalty_goals": 0,
+        "penalties_scored": 0,
+        "progressive_passes": 0,
+        "progressive_carries": 0,
+        "passes_completed": 0,
+        "passes_attempted": 0,
+        "key_passes": 0,
+        "passes_final_third": 0,
+        "passes_penalty_area": 0,
+        "tackles": 0,
+        "tackles_won": 0,
+        "interceptions": 0,
+        "clearances": 0,
+        "shots": 0,
+        "saves": 2642,
+        "goals_against": 2642,
+        "clean_sheets": 2642,
+        "expected_goals": 0,
+        "non_penalty_xg": 0
+      }
+    }
+  ],
+  "quality_flag_counts": {
+    "birth_year_unavailable": 8,
+    "minutes_exceed_appearance_bound": 1
+  },
+  "issues": [
+    {
+      "record_id": "r_1bb904a352a263d6debd",
+      "player_name": "Ervin Zukanović",
+      "season": "2017/2018",
+      "club": "Genoa",
+      "minutes": 2873,
+      "appearances": 31,
+      "quality_flags": [
+        "minutes_exceed_appearance_bound"
+      ]
+    }
+  ],
+  "output_sha256": {
+    "football.sqlite": "efa0c6e6e09f7bc585ee2216b4ee797eb2dd24fa3a79f82a8284d0fe9b73e974",
+    "players_latest.json": "b55ef9ee3476a1e09c15ca281b728d58c843edefbf2ce011940653283168a60b"
+  },
+  "identity": {
+    "linked_keys_are_verified": false,
+    "missing_birth_records": 8,
+    "accent_variant_groups": 0
+  }
+}

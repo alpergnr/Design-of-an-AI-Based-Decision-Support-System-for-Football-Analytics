@@ -1,0 +1,75 @@
+{
+  "schema_version": "player-seasons-v1",
+  "minimum_minutes": 600,
+  "identity_policy": "provisional_exact_nfc_casefold_name_and_birth_year_no_fuzzy_linking",
+  "sources": [
+    {
+      "id": "fbref_historical_v2",
+      "mapping": "historical",
+      "url": "https://www.kaggle.com/datasets/akshankrithick/fbref-2017-2024-for-europes-top-5-leagues",
+      "archive": "data/raw/kaggle/akshankrithick_fbref-2017-2024-for-europes-top-5-leagues/v2/dataset.zip",
+      "archive_sha256": "78ed0951c31225dd23b2715b3d173f08bc001c5c2c920c443c80f1a6b67b9b26",
+      "files": [
+        {
+          "name": "cleaned_2017-18.csv",
+          "season_start": 2017,
+          "expected_rows": 2549,
+          "sha256": "d0204ad0097aa629bb6d3e444b9274fdd9e841a35b13f8164000617f7f170af6"
+        },
+        {
+          "name": "cleaned_2018-19.csv",
+          "season_start": 2018,
+          "expected_rows": 2503,
+          "sha256": "59bb0355f3390cc7fe3513610969c65a9d9418607f3262e954106888492f6835"
+        },
+        {
+          "name": "cleaned_2019-20.csv",
+          "season_start": 2019,
+          "expected_rows": 2558,
+          "sha256": "f342dda59be6e3338ad568943c4ae0855d1ae1648d0ba8952fec60cacd7e6ebf"
+        },
+        {
+          "name": "cleaned_2020-21.csv",
+          "season_start": 2020,
+          "expected_rows": 2634,
+          "sha256": "e81272f831a8257a6f3ef921d240bff2233ae9abab8c8d2acfacfda7d2c034db"
+        },
+        {
+          "name": "cleaned_2021-22.csv",
+          "season_start": 2021,
+          "expected_rows": 2689,
+          "sha256": "b13764a4c565f27f21f99e3f11c5d6b063ae110ad7d278cc5f59615ec159408c"
+        },
+        {
+          "name": "cleaned_2022-23.csv",
+          "season_start": 2022,
+          "expected_rows": 2687,
+          "sha256": "4379edfe8a1baff9fcca4c9bda664919b75aa6da01699c5af75682acafea8813"
+        },
+        {
+          "name": "cleaned_2023-24.csv",
+          "season_start": 2023,
+          "expected_rows": 2623,
+          "sha256": "ee914099597d2d701f5d82d43cde2b8179e838e6cb9619f3aeb36b42f9dc9bbb"
+        }
+      ]
+    },
+    {
+      "id": "fbref_2024_2025_v43",
+      "mapping": "latest",
+      "url": "https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2024-2025",
+      "archive": "data/raw/kaggle/football-players-stats-2024-2025/v43/dataset.zip",
+      "archive_sha256": "fcddc924256d6d4a09f0f1a519f4ea7a28f5c70edb6bb9e4f83fde3cda91ba6c",
+      "files": [
+        {
+          "name": "players_data-2024_2025.csv",
+          "season_start": 2024,
+          "expected_rows": 2854,
+          "sha256": "18fe8dbf3864be735d08a56c8a40f71ff0698e85a6610e0242ba82cfbb58746e"
+        }
+      ]
+    }
+  ],
+  "mapping_file": "config/feature_mappings.json",
+  "mapping_sha256": "9b7f79c0865d95389a35577cfa62bbcf385b1537e69b737de28ea428e4463aaf"
+}

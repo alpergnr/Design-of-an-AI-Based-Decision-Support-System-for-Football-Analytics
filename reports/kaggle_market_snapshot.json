@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-10-24T15:35:03.158432+00:00",
+  "ref": "davidcariboo/player-scores",
+  "version": 679,
+  "metadata_url": "https://www.kaggle.com/api/v1/datasets/view/davidcariboo/player-scores",
+  "metadata_sha256": "3f6da1f86adcd09bc0c6c95d4adb4baf2c26ecdc2dcbbc295dea4c41ac34919e",
+  "metadata_path": "data/raw/kaggle/davidcariboo_player-scores/v679/metadata_rechecked_2026_10_24.json",
+  "last_updated": "2026-09-05T09:16:22.72Z",
+  "description": "> [!WARNING]\n> **Updates are paused. This dataset is current to 6 July 2026.**\n> The automated collection pipeline stopped completing successfully in mid-July 2026, and there is no estimated date for updates to resume. `games` contains nothing after 2026-07-06, `appearances` nothing after 2026-06-28, `player_valuations` nothing after 2026-06-12, and 2026/27 squads are not covered. Everything published before then is unaffected. Full details: https://github.com/dcaribou/transfermarkt-datasets/discussions/383\n\n⚠️ **The __Discussions__ tab in this website is not monitored. For getting in touch, please [use Github](https://github.com/dcaribou/transfermarkt-datasets/discussions)**\n\n### TL;DR\n> Clean, structured football data from [Transfermarkt](https://www.transfermarkt.co.uk/), including\n> * `88,000+` games from many seasons on all major competitions\n> * `790+` clubs from those competitions\n> * `50,000+` players from those clubs\n> * `650,000+` player market valuations historical records\n> * `1,890,000+` player appearance records from all games\n> * `175,000+` transfer records\n> * `1,270,000+` game events (goals, cards, substitutions)\n> * `100+` countries and national teams with FIFA rankings\n>\n> and more!\n\n### What does it contain?\nThe dataset is composed of multiple CSV files. Note the freshness warning above: these files are not currently being refreshed. Each file contains the attributes of the entity and the IDs that can be used to join them together.\n\n| File | Description |\n|------|-------------|\n| `competitions` | Leagues and tournaments tracked in the dataset |\n| `games` | One row per game, with scores, attendance and referee |\n| `clubs` | Club details including squad size and stadium |\n| `players` | Player profiles, positions and market values |\n| `player_valuations` | Historical market value records per player |\n| `appearances` | One row per player per game, with goals, assists and cards |\n| `game_events` | In-game events: goals, cards, substitutions |\n| `game_lineups` | Starting and bench lineups per game |\n| `club_games` | Game-level stats from each club's perspective |\n| `transfers` | Player transfers between clubs with fees |\n| `countries` | Countries with confederation and aggregate stats |\n| `national_teams` | National teams with FIFA rankings and squad details |\n\n![diagram](https://github.com/dcaribou/transfermarkt-datasets/blob/master/resources/diagram.svg?raw=true)\n\n### How did we build it?\nThe source code that maintains this dataset, as well as the data pipeline, [is available in Github](https://github.com/dcaribou/transfermarkt-datasets). On a high level, the project uses [transfermarkt-scraper](https://github.com/dcaribou/transfermarkt-scraper) to pull the data from [Transfermarkt website](https://www.transfermarkt.co.uk/) and a set of Python scripts and SQL to curate it and publish it here.\n\n### What is the status?\nAutomated updates are currently paused (see the warning at the top). The existing data remains available and corrections to it are still made. The best way to find out about the different initiatives within this project and their status is to check the `Issues` section on [transfermarkt-datasets](https://github.com/dcaribou/transfermarkt-datasets/issues).\n\n### Contact\nThe source of truth for the code and data for this project is Github and that is the best place to start a conversation, please checkout the community guidelines [here](https://github.com/dcaribou/transfermarkt-datasets/discussions/179).\n\n> I kindly ask that you post your questions there and not in the __Discussion__ tab in this website, as that is not monitored.\n",
+  "license": "CC0: Public Domain",
+  "files": [
+    {
+      "name": "players.csv",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/players.csv?datasetVersionNumber=679",
+      "path": "data/raw/kaggle/davidcariboo_player-scores/v679/players.csv.download",
+      "bytes": 19624138,
+      "sha256": "b94216cf2ff8777b5eddd4fd91402c19e757b366fbdeb4f4437580c302ff2d66",
+      "csv_sha256": "b94216cf2ff8777b5eddd4fd91402c19e757b366fbdeb4f4437580c302ff2d66",
+      "compression": "plain"
+    },
+    {
+      "name": "player_valuations.csv",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/davidcariboo/player-scores/player_valuations.csv?datasetVersionNumber=679",
+      "path": "data/raw/kaggle/davidcariboo_player-scores/v679/player_valuations.csv.download",
+      "bytes": 39647280,
+      "sha256": "9caf4ff707905f71463a04253c5ac640b3ff9575e07912fd7c50365697efa47d",
+      "csv_sha256": "9caf4ff707905f71463a04253c5ac640b3ff9575e07912fd7c50365697efa47d",
+      "compression": "plain"
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+
+
+YILDIZ TEKNİK ÜNİVERSİTESİ
+
+KİMYA-METALÜRJİ FAKÜLTESİ
+
+MATEMATİK MÜHENDİSLİĞİ BÖLÜMÜ
+
+
+
+
+
+
+
+MATEMATİK MÜHENDİSLİĞİ TASARIM UYGULAMALARI 
+VE
+ BİTİRME ÇALIŞMASI  
+HAZIRLAMA ESASLARI
+
+
+
+
+
+
+
+
+
+
+İstanbul 2017
+
+
+
+
+
+
+
+
+
+Doküman No: DD-050; Revizyon Tarihi: 06.01.2017; Revizyon No:00
+
+
+
+İÇİNDEKİLER
+
+ TOC \o "1-3" \h \z \u  HYPERLINK \l "_Toc452976060" 1.	TEZ HAZIRLAMA ESASLARI	 PAGEREF _Toc452976060 \h 1
+ HYPERLINK \l "_Toc452976061" 1.1	Tez Çalışmasının Başlığı Nasıl Olmalıdır?	 PAGEREF _Toc452976061 \h 1
+ HYPERLINK \l "_Toc452976062" 1.2	Önsöz  Nasıl Yazılmalıdır?	 PAGEREF _Toc452976062 \h 1
+ HYPERLINK \l "_Toc452976063" 1.3	Özet Nasıl Yazılmalıdır?	 PAGEREF _Toc452976063 \h 1
+ HYPERLINK \l "_Toc452976064" 1.4	Tez Metni Nasıl Yazılmalıdır ?	 PAGEREF _Toc452976064 \h 1
+ HYPERLINK \l "_Toc452976065" 1.4.1	Giriş Bölümü Nasıl Yazılmalıdır?	 PAGEREF _Toc452976065 \h 1
+ HYPERLINK \l "_Toc452976066" 1.4.2	Diğer Bölümler Nasıl Yazılmalıdır?	 PAGEREF _Toc452976066 \h 2
+ HYPERLINK \l "_Toc452976067" 1.4.3	Sonuçlar ve Öneriler Bölümü nasıl Yazılmalıdır?	 PAGEREF _Toc452976067 \h 2
+ HYPERLINK \l "_Toc452976068" 2.	TEZ ÇALIŞMASININ DÜZENİ	 PAGEREF _Toc452976068 \h 3
+ HYPERLINK \l "_Toc452976069" 2.1	Dış Kapak	 PAGEREF _Toc452976069 \h 3
+ HYPERLINK \l "_Toc452976070" 2.2	Copyright Sayfası	 PAGEREF _Toc452976070 \h 3
+ HYPERLINK \l "_Toc452976071" 2.3	Ön Sayfalar	 PAGEREF _Toc452976071 \h 4
+ HYPERLINK \l "_Toc452976072" 2.4	Tez Metni	 PAGEREF _Toc452976072 \h 4
+ HYPERLINK \l "_Toc452976073" 2.5	Son Sayfalar	 PAGEREF _Toc452976073 \h 4
+ HYPERLINK \l "_Toc452976074" 3.	YAZIMDA UYULMASI GEREKEN KURALLAR	 PAGEREF _Toc452976074 \h 5
+ HYPERLINK \l "_Toc452976075" 3.1	Genel Kurallar	 PAGEREF _Toc452976075 \h 5
+ HYPERLINK \l "_Toc452976076" 3.2	Sayfa Düzeni	 PAGEREF _Toc452976076 \h 5
+ HYPERLINK \l "_Toc452976077" 3.3	Bölüm Başlıkları	 PAGEREF _Toc452976077 \h 5
+ HYPERLINK \l "_Toc452976078" 3.4	Şekiller	 PAGEREF _Toc452976078 \h 5
+ HYPERLINK \l "_Toc452976079" 3.5	Tablolar	 PAGEREF _Toc452976079 \h 5
+ HYPERLINK \l "_Toc452976080" 3.6	Eşitlikler ve Bağıntılar	 PAGEREF _Toc452976080 \h 6
+ HYPERLINK \l "_Toc452976081" 3.7	Metin İçinde Değinmeler	 PAGEREF _Toc452976081 \h 6
+ HYPERLINK \l "_Toc452976082" 3.8	Kaynaklar	 PAGEREF _Toc452976082 \h 6
+
+EKLER 
+    EK 1 Dış Kapak Örneği ............................................................................................7
+    EK 2 İçindekiler Örrneği ..........................................................................................8
+    EK 3 Sembol Listesi Örneği .....................................................................................9
+    EK 4 Kısaltma Kistesi Örneği .................................................................................10
+    EK 5 Kaynaklar Örneği  ..........................................................................................11
+    EK 6 Özgeçmiş Örneği ............................................................................................12
+    EK 7 Şekil Örneği  ...................................................................................................13
+    EK 8 Tablo Örneği ...................................................................................................14
+
+
+TEZ HAZIRLAMA ESASLARI 
+
+
+Matematik Mühendisliği Tasarım Uygulamaları ve Bitirme Çalışması Hazırlama Esasları, gerek Bitirme Çalışmasını gerekse de Matematik Mühendisliği Tasarım Uygulamalarını hazırlayan öğrencilere yazım sırasında yardımcı olması amacıyla düzenlenmiştir. Bu kılavuzda her iki çalışma da kolaylık açısından tez çalışması olarak isimlendirilmiştir. 
+Tez Çalışması, uzun bir çalışma süresinde edinilen bilgileri, deneyimleri içereceği için iyi düzenlenmiş bir yayın, konu ile ilgilenen kişiler için yararlı bir kaynak olacaktır. Bu sebeple tez çalışmasının içeriğinin hazırlanmasında bazı kurallara dikkat edilmelidir.
+Tez Çalışmasının Başlığı Nasıl Olmalıdır?
+
+Tez çalışmasının başlığı, yayını okuyacak kişilere çalışma hakkında fikir verecek şekilde belirlenmelidir. Başlık ne çok kısa ne de ilgiyi dağıtacak kadar uzun olmalıdır. Örneğin “İnsan Yüzü Tanıma”, yüz tanıma konusunda birden fazla yöntem olduğu için, tez çalışması hakkında yeterli fikir veremeyen genel bir başlıktır. “İnsan Yüzünün Geometrik Özelliklerini Değerlendirerek Yüz Tanıma Konusunda Bir Uygulama“ gereksiz kelimeler içerdiği için karmaşık bir başlıktır.  “Geometrik Özelliklerine Göre Yüz Tanıma” konuyu tanıtmak için yeterli ve anlaşılır bir başlıktır. 
+Önsöz Nasıl Yazılmalıdır? 
+
+Önsöz, uzun bir çalışmayı tamamlayan kişinin tezinin teknik ve bilimsel içeriğinden bağımsız olarak görüşlerini yazdığı bölümdür. Ayrıca bu bölümde, tez çalışması sırasında bilgi, kaynak v.b. yardımı alınan kişi ve kuruluşlara teşekkür edilmelidir. Bu bölümde,  çalışmasını tamamlayan kişi kendisine destek olan, yardım eden ailesine ve arkadaşlarına da teşekkür edebilir.
+Özet Nasıl Yazılmalıdır?
+
+Bir tezin en çok okunan bölümleri özet, giriş ve sonuçlar ve öneriler bölümleridir. Konu hakkında sadece genel bilgi edinmek isteyen kişiler çoğunlukla bu üç bölümü okumakla yetinirler. Bunun için çalışma konusu ve elde edilen önemli sonuçlar özet, giriş ve sonuçlar ve öneriler bölümlerinde tekrar tekrar yazılmalıdır.
+Özetin amacı, okuyucunun tez konusu hakkında genel bir fikir sahibi olmasını sağlamaktır. Özetin ilk paragrafında tez konusu tanıtılmalıdır. Diğer paragraflarda çalışmanın kapsamı ve amaçları adım adım anlatılmalı, kullanılan yöntemler kısaca tanıtılmalı ve ana sonuçlar verilmelidir.
+Özet, tamamlanmış bir çalışmayı anlattığı için geniş geçmiş zaman kullanılmalıdır. Anlatım,  “yapılmıştır, tamamlanmıştır” gibi edilgen yapıda olmalıdır.
+Tez Metni Nasıl Yazılmalıdır?
+
+Okuyucunun tez çalışmasını rahat takip edebilmesini ve ilgilendiği bilgilere kolayca ulaşabilmesini sağlamak için tez metni ana bölümlere ayrılarak yazılmalıdır. Her tez metninin ilk bölümü giriş, son bölümü ise sonuçlar ve öneriler bölümü olmalıdır. 
+Giriş Bölümü Nasıl Yazılmalıdır?
+
+Giriş bölümü, okuyucunun konuyla ilgili başka yayınları okumaya gerek duymadan konuyu anlayıp değerlendirebilmesini sağlamak için yeterli temel bilgileri içermeli, çalışmanın yapılmasının gereğini ve amacını da kısaca anlatmalıdır. Bu konunun seçiliş sebebi ve konunun neden önemli olduğu, giriş bölümünde iyi bir şekilde vurgulanmalıdır.
+Giriş bölümünün yapısı şöyle olmalıdır:
+Tez konusunun tanımı bir kez daha yapılmalıdır.
+Tez çalışmasının anlaşılabilmesi için bilinmesi gereken ön bilgiler varsa anlatılmalıdır.
+Aynı konuda, daha önce yapılmış çalışmalar varsa anlatılmalı ve değerlendirilmesi yapılmalıdır.
+Çalışmada kullanılan yöntemler ve bu yöntemlerin seçiliş sebebi açıklanmalıdır.
+Okuyucunun hangi bölümleri okuyacağına karar vermesini kolaylaştırmak için çalışmanın sonraki bölümleri kısaca tanıtılmalıdır.
+
+
+
+Diğer Bölümler Nasıl Yazılmalıdır?
+
+Tez çalışmasının girişten sonraki bölümlerinde girişte ana hatlarıyla tanıtılan çalışma, ayrıntılı olarak anlatılmalıdır. Bu bölümler, tez hakkında ayrıntılı bilgi sahibi olmak veya aynı konuda çalışma yapmak isteyen kişilere yönelik olacağı için yapılan çalışma, önemli bilgileri atlamadan adım adım anlatılmalıdır. Genellikle tez çalışmasını okuyanlar, her ana bölümün ilk paragrafını okuyarak o bölüm hakkında fikir sahibi olmaya çalışırlar. Bunun için her ana bölümün ilk paragrafı o bölümü ana hatlarıyla tanıtmalıdır.
+Tez konusunun daha rahat değerlendirilmesi ve anlaşılabilmesi için anlatım, şekil ve tablolarla kuvvetlendirilmelidir. Tez çalışması deneysel bir çalışma ise yapılan deneylerden elde edilen sonuçlar tablolar halinde verilerek, sonuçların değerlendirilmesi kolaylaştırılmalıdır. Deneysel olmayan tez çalışmalarında da özel durumlar haricinde mutlaka bir “Uygulama“ bölümü olmalıdır. Bu bölümde, gerçekleştirilen sistemin nasıl uygulandığı ve uygulama aşamasında elde edilen sonuçlar anlatılmalıdır. Uygulama bölümünde, veri sayısının genelleme yapılabilecek kadar çok olmasına dikkat edilmelidir. 
+Sonuçlar ve Öneriler Bölümü Nasıl Yazılmalıdır?
+
+Sonuçlar ve öneriler bölümü, gerçekleştirilen çalışmadan elde edilen sonuçların değerlendirildiği bölümdür. Bu bölümün yapısı şöyle olmalıdır:
+Tez konusu tanımlanmalı ve kullanılan yöntemler özetlenmelidir. 
+Elde edilen sonuçlar açık ve basit cümlelerle ifade edilmelidir. 
+Deneysel çalışmalarda, farklı deney sonuçlarının değerlendirilmesinden elde edilen ana sonuçlar anlatılmalı mümkünse bu sonuçlara göre genellemeler yapılmalıdır. 
+Bu konuda çalışmak isteyenlere yol göstermek için yapılan tez çalışmasında başlangıçta belirlenen hedefe ne kadar ulaşıldığı, çalışmanın üstün ve eksik yönleri anlatılmalı ve ileriye yönelik çalışmalar için, varsa öneriler belirtilmelidir.
+
+
+TEZ ÇALIŞMASININ DÜZENİ
+
+
+
+Tez Çalışması aşağıdaki gibi düzenlenmelidir:  
+
+Dış kapak
+İç kapak sayfası
+Copyright sayfası
+Ön Sayfalar
+İçindekiler
+Şekil Listesi
+Tablo Listesi
+Sembol Listesi
+Kısaltma Listesi
+Önsöz
+Özet
+Abstract
+Proje Metni
+Giriş
+Ana Metin
+Sonuç
+Son Sayfalar
+Kaynaklar
+Ekler
+Özgeçmiş
+
+Dış Kapak
+
+Dış Kapakta aşağıdaki bilgiler bulunmalıdır.
+Yıldız Teknik Üniversitesi 
+Kimya Metalürji Fakültesi
+Matematik Mühendisliği Bölümü
+Tezin türü
+Matematik Mühendisliği Tasarım Uygulamaları
+Bitirme Çalışması
+Tezin adı
+Tez yöneticisinin ünvanı, adı, soyadı
+Tezi yapan öğrencilerin numarası, adı, soyadı
+İstanbul, yıl 
+
+Bu bilgilerin sayfa düzeni Ek 1’deki gibi olmalıdır. (Dış Kapakta sayfa numarası yer almamalıdır.)
+Dış kapağın sırtında:
+Tezin Adı
+Tez Grubundaki Öğrencilerin Numaraları ve İsimleri
+bulunmalıdır.
+Copyright Sayfası
+
+İç kapak sayfasının arka yüzünün en alt satırlarına 12 punto büyüklüğünde font kullanılarak:
+
+( Bu tezin bütün hakları Yıldız Teknik Üniversitesi Matematik Mühendisliği Bölümü’ne aittir.
+
+yazılmalıdır.
+
+
+Ön Sayfalar
+
+İçindekiler
+İÇİNDEKİLER başlığı altında, ön sayfaların, tez metninin bölüm ve altbölümlerinin ve son sayfaların başlıkları ve sayfa numaraları verilmelidir. İçindekiler’in düzeni Ek 2’deki gibi olmalıdır.
+Sembol Listesi
+Gerekli görülüyorsa, kullanılan sembollerin listesi alfabetik sıra ile SEMBOL LİSTESİ başlığı altında verilmelidir (Ek 3).
+
+Kısaltma Listesi
+Gerekli görülüyorsa, kullanılan kısaltmaların listesi alfabetik sıra ile KISALTMA LİSTESİ başlığı altında verilmelidir (Ek 4).
+Şekil Listesi
+Tez çalışmasında yer alan şekillerin başlıkları ve sayfa numaraları, ŞEKİL LİSTESİ başlığı altında verilmelidir.
+Tablo Listesi
+Tez çalışmasında yer alan tabloların başlıkları ve sayfa numaraları, TABLO LİSTESİ başlığı altında verilmelidir.
+Önsöz
+Önsözde tez çalışması ile ilgili gerekli görülen ön açıklamalar ve teşekkür bulunmalıdır.
+Özet
+Özet başlığı altında tez çalışmasının tanımı, amaçları ve elde edilen sonuçlar anlatılmalıdır. 
+Abstract
+Türkçe özetin İngilizce’sidir.
+Tez Metni
+
+Tez metni 
+Giriş
+Ana Metin
+Sonuçlar
+bölümlerinden oluşur. Bu bölümlerin yazılmasında dikkat edilmesi gereken kurallar 1. ve 3. bölümlerde anlatılmaktadır.  
+Son Sayfalar
+
+Kaynaklar
+Tez metninde atıf yapılan kaynaklar tez ortaya çıkış sırasına göre numaralandırılarak KAYNAKLAR başlığı altında verilmelidir (Ek 5). 
+Ekler
+Eğer gerekli görülüyorsa, Ekler bölümünde tez metni içinde yer alması gerekli olmayan tablo, akış diagramı gibi bilgiler bulunmalıdır. 
+
+Özgeçmiş
+Tezi hazırlayan kişilerin eğitim, öğretim, staj yaptığı yerler, varsa daha önce yaptığı teze ait bilgiler kronolojik sırayla verilmelidir (Ek 6).
+
+
+ YAZIMDA UYULMASI GEREKEN KURALLAR
+
+
+Tez çalışmasının yazımında aşağıdaki kurallara uyulmalıdır.
+Genel Kurallar
+
+Tez çalışması rahat anlaşılır, yazım kurallarına uygun ve basit bir dille yazılmalıdır. 
+Tez çalışması tamamlanmış bir çalışmayı anlattığı için geniş geçmiş zaman kullanılmalıdır ve edilgen bir yapıda (yapılmıştır, kullanılmıştır gibi) anlatılmalıdır. Genel bilgiler ise geniş zaman kullanılarak (yapılır,  eklenir gibi) verilmelidir. 
+Sayfa Düzeni
+
+Tez çalışmasının yazımında A4(210 x 297 mm) standartında beyaz kağıt kullanılmalıdır.
+ “Times New Roman Tur” karakter tipi kullanılmadır. Harf büyüklüğü 12 punto olmalıdır.
+Sayfa kenar boşlukları soldan 3.5, sağdan 2.5, alttan ve üstten 3 cm olmalıdır.
+Ön Sayfalar, İçindekiler ii ile başlamak üzere Romen Rakamları ile numaralandırılmalıdır. 
+Sayfa numarası sayfanın alt kısmına, ortalanarak yazılmalıdır.
+Satır ve paragraflar en sol kenardan başlamalıdır.
+Satırlar sağdan ve soldan aynı hizada olmalıdırlar
+Tez metninde 1 satır aralığı kullanılmalıdır. 
+Paragraflar arasında 1.5 satır aralığı boşluk bırakılmalıdır.
+Ana bölümler yeni bir sayfadan başlamalıdır.
+Başlıklardan sonra 1.5 satır aralığı boşluk bırakılmalıdır.
+
+Bölüm Başlıkları
+
+Tez metninin bölüm ve alt bölüm başlıkları (1., 1.1., 1.2.5. gibi)  numaralandırılmalıdır.
+Ön sayfalar ve son sayfalarda yer alan başlıklar ve birinci derece bölüm başlıkları büyük harflerle,  2. dereceden başlayarak diğer bölüm başlıkları ise kelimelerin ilk harfleri büyük, diğer harfleri küçük olarak yazılmalıdır.
+Tüm bölüm başlıkları, sayfanın sol kenarından başlamalı ve koyu olmalıdır.
+Bir bölüm başlığından hemen sonra bir alt bölüm başlığı başlamamalı, bölümleri tanıtmaya yönelik en az bir cümle yazılmalıdır
+Şekiller 
+
+Şekil numarası ve açıklaması şeklin altına ve şekilden sonra 1 satır boşluk bırakılarak yazılmalıdır.
+Şekillere her ana bölümün numarası ile başlayan ve o bölümün kaçıncı şekli olduğunu gösterecek şekilde numara verilmelidir. Örneğin 3. bölümün 2. şekli “Şekil 3.2” olarak numaralandırılmalıdır. 
+Şeklin açıklaması, şekil numarasından sonra bir karakter boşluk bırakılarak, ilk sözcüğün ilk harfi büyük diğer harfler küçük olacak şekilde ve koyu yazılmalıdır.
+Şekiller ve başlıkları metin içinde ortalanmalıdır.
+Bir yayından aynen alınan şekillerde şekil başlığının sonunda kaynak referans gösterilmelidir.
+
+Ek 7’de bu kurallara göre düzenlenmiş bir şekil görülmektedir.
+Tablolar
+
+Tablo numarası ve açıklaması tablonun üstüne yazılmalıdır. Açıklama ile tablo arasında 1 satır boşluk bırakılmalıdır.
+Tablolara her ana bölümün numarası ile başlayan ve o bölümün kaçıncı tablosu olduğunu gösterecek şekilde numara verilmelidir. Örneğin 3. bölümün 2. tablosu  “Tablo 3.2” olarak numaralandırılmalıdır. 
+Tablonun açıklaması, tablo numarasından sonra bir karakter boşluk bırakılarak, ilk sözcüğün ilk harfi büyük diğer harfler küçük olacak şekilde yazılmalıdır.
+Tablolar ve başlıkları metin içinde ortalanmalıdır.
+Bir yayından aynen alınan tablolarda, tablo başlığının sonunda kaynak referans verilmelidir. 
+Ek 8’de bu kurallara göre düzenlenmiş bir tablo görülmektedir.
+Eşitlikler ve Bağıntılar
+
+Eşitlik ve bağıntıların yazımına sayfanın sol kenarından başlanmalıdır.
+Eşitlik ve bağıntılara her ana bölümün numarası ile başlayan ve o bölümün kaçıncı eşitlik veya bağıntısı olduğunu gösteren bir numara verilmelidir.  Bu numara parantez içinde satır sonuna yazılmalıdır. Örneğin 3. bölümde verilen 4. bağıntı (3.4) şeklinde belirtilmelidir.
+Metin ile eşitlik veya bağıntı arasında 1 satırlık boşluk bırakılmalıdır.
+
+Örnek:
+
+ EMBED Equation.2               
+Metin İçinde Değinmeler
+
+Kaynaklara Değinme
+Tez metni içinde kaynaklar, proje içerisinde ortaya çıkış sırasına göre numaralandırılarak referans gösterilir. Referans gösterilen kaynağa ait bilgiler, KAYNAKLAR bölümünde numara sırası ile verilir (Ek 5).
+Örnek:
+Belirgin şekilde gri seviyesi farkı olan iki bölge arasında kalan sınır çizgisi kenar(edge) olarak isimlendirilir(1(.
+
+Şekil, Tablo, Eşitlik ve Bağıntılara Değinme
+Tez metni içinde bir şekil, tablo, eşitlik veya bağıntıya numarası verilerek değinilir.
+Örnek:
+Select Out ve Select In sinyallerinde elektriksel bir kesinti oluşmaması için kullanılabilecek devrenin yapısı Şekil 3.4’de görüldüğü gibidir.
+
+Paralel kanalda tanımlı komutlar ve bu komutların iç yapıları Tablo 3.2’de  görüldüğü gibidir.
+
+Kenar Belirleme işleminde Gradient operatörünün genliği Eşitlik 4.2’de belirtildiği gibi hesaplanır.
+Kaynaklar
+
+Tez metninde atıf yapılan kaynaklar tez çalışmasında ortaya çıkış sırasına göre numaralandırılarak parantez içinde belirtilmelidir. 
+Kaynakların yazımında aşağıdaki kurallara dikkat edilmelidir.
+İkiden fazla yazarlarda ilk iki isim alınıp, diğer isimler için Türkçe yayınlarda “v.d.”, İngilizce yayınlarda “et. al.”  eklenmelidir.
+Kaynak bir makale ise, yazarın soyadı, adının baş harfi, parantez içinde yılı, çift tırnak arasında makalenin tam başlığı, derginin adı(veya uluslararası kısaltmaları), cilt numarası, sayı numarası, başlangıç ve bitiş sayfa numaraları yazılmalıdır.
+Kaynak sempozyumdan alınmış bir bildiri ise, yazarın soyadı, adının baş harfi, parantez içinde yılı, bildirinin adı, sempozyumun adı, yapıldığı yer,  başlangıç ve bitiş sayfa numaraları yazılmalıdır.
+Kaynak bir kitap ise, yazarın soyadı, adının baş harfi, parantez içinde yılı, kitabın adı, yayın evi yazılmalıdır.
+Kaynak basılmış bir tez ise, yazarın soyadı, adının baş harfi, parantez içinde yılı, tezin adı, tezin türü, tezin sunulduğu kuruluş yazılmalıdır.
+
+
+Ek 1 Dış Kapak Örneği
+
+
+
+
+
+YILDIZ TEKNİK ÜNİVERSİTESİ
+KİMYA-METALÜRJİ FAKÜLTESİ
+MATEMATİK MÜHENDİSLİĞİ BÖLÜMÜ
+
+
+
+
+BİTİRME ÇALIŞMASI
+
+
+
+TEZ ADI
+
+
+
+
+
+Tez Yöneticisi: Öğretim Üyesinin unvanı, adı, soyadı 
+
+
+Öğrencinin Numarası, Adı, Soyadı
+:
+:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+İstanbul, 2017
+
+
+Ek 2 İçindekiler Örneği
+
+
+İÇİNDEKİLER                                                                                                                                                              Sayfa		SEMBOL LİSTESİ  ......................................................................................................................................................	iii		KISALTMA LİSTESİ  .................................................................................................................................................	iv		ŞEKİL  LİSTESİ  .........................................................................................................................................................	v		TABLO LİSTESİ  ........................................................................................................................................................	vi		ÖNSÖZ  ........................................................................................................................................................................	vii		ÖZET ............................................................................................................................................................................	viii		ABSTRACT .................................................................................................................................................................	ix		1.   GİRİŞ ......................................................................................................................................................................	1		2.   FOURİER SERİLERİ  ............................................................................................................................................	3		3.   FOURİER DÖNÜŞÜMLERİ  ................................................................................................................................	8		      3.1 Fourier İntegrali ................................................................................................................................................	9		      3.2 Fourier Dönüşümünün Özellikleri  ...................................................................................................................	11		            3.2.1 Lineerlik Özelliği .....................................................................................................................................	13		            3.2.2 Benzerlik Özelliği ....................................................................................................................................	15		...............			...............			8.   SONUÇLAR  ..........................................................................................................................................................	65					KAYNAKLAR  ............................................................................................................................................................	67		EKLER .........................................................................................................................................................................	69		ÖZGEÇMİŞ  .................................................................................................................................................................	75		
+
+Ek 3 Sembol Listesi Örneği
+
+SEMBOL LİSTESİ
+
+C		Dokunun kapasitansı
+H		Isı miktarı
+q		Faz yükü
+w		Açısal hız
+XC		Kapasitif reaktans
+XL		Endüktif reaktans
+
+
+Ek 4 Kısaltma Listesi Örneği
+
+KISALTMA LİSTESİ
+
+AC		Alternating Current(Dalgalı Akım)
+AF		Alçak Frekans
+DC		Direct Current(Doğru Akım)
+PWD		Pulse Width Modulation (Darbe Genişliği Modülasyonu)
+RDD		Ranvier Düğümleri Dinlemede
+RDU		Ranvier Düğümleri Uyarıda
+TENS		Transcutaneous Electrical Nerve Stimulation (Deri Yoluyla Elektriksel Sinir Uyarımı)
+
+
+
+Ek 5 Kaynaklar Örneği
+
+KAYNAKLAR
+
+Kaynak kitap ise:
+(1( Soyuçok, A. ve Soyuçok, Z., (2003), Tansör Analizi ve Uygulamaları, Y.T.Ü. Yayınları, İstanbul.
+Kaynak makale ise:
+(2( Akbarov, S.D. ve Köşker, R., (2004), “Internal Stability of Two Neigbouring Fibers in a Viscoelastic Matrix”,  International Journal of Engineering Sciences, Vol.6, No.42, pp.1847-1873.
+Kaynak sempozyum bildirisi ise:
+(3( Emiroğlu, İ. ve Taşçı, F., v.d.,(2004) “The Lamb Problem for a Half-Space Covered With a Biaxially Presetreched Layer”,  5th International Conference on Mechanics of Composite Materials, pp.111-118.
+Kaynak basılmış bir tez ise:
+(4( Üstündağ, B. ve Tekerlek, Ş., (1998) “İki ve Üç Boyutlu Fourier Dönüşümleri”, Bitirme Tezi, Yıldız Teknik Üniversitesi Matematik Mühendisliği Bölümü.
+
+
+
+Ek 6 Özgeçmiş Örneği
+ÖZGEÇMİŞ
+
+Ad Soyad		Bilal Üstündağ
+Doğum Tarihi		30.05.1967
+Doğum yeri		Kastamonu
+Lise			1981 - 1985 İstanbul Davutpaşa Lisesi
+Staj Yaptığı Yerler	İş Bankası A.Ş. Yazılım Geliştirme Müdürlüğü-İstanbul-(6 hafta)
+Maden Tetkik Arama Enstitüsü - Ankara - (6 hafta)
+			Yeni Gün Haber Ajansı Basın ve Yayıncılık A.Ş.-İstanbul- (6 hafta)
+
+
+
+Ek 7 Şekil Örneği
+
+
+
+Şekil 5.2 Ayrık Fourier Dönüşümünde örnekleme frekansı çok düşük seçilirse frekans spektrumunda üstüste gelmeler olur.
+
+
+Ek 8 Tablo Örneği
+
+Tablo 4.5 Değişik sunucu platformlarında işletme giderlerinin dağılımı (IDC, 1998) (ağ merkezli modelde önemli olan unsurlara ait giderler açık gri ile belirtilmiştir.)
+Maliyet Unsurları	IBM OS/400	NT Server	Unix			$/Yıl/Kişi	%	$/Yıl/Kişi	%	$/Yıl/Kişi	%		Planlama ve Yönetim	416	17	831	17	621	15		Satın alma	26	1	248	5	110	3		Kuruluş	162	7	312	6	293	7		Kullanıcı Destek	424	17	754	15	532	13		Uygulama Geliştirme	723	29	1157	23	1321	32		Web Yönetimi	160	6	171	3	132	3		Veri Tabanı Yönetimi	123	5	394	8	247	6		Yönetim	98	4	236	5	217	5		Ağ Yönetimi	125	5	319	6	213	5		Yedekleme	25	1	40	1	80	2		Fon Yönetimi	0	0	79	2	88	2		Geliştirme/ /Değiştirme	32	1	146	3	91	2		Operasyon	148	6	315	6	169	4		Devre Dışı Bırakma	49	2	32	1	25	1		İmha	0	0	0	0	34	1		TOPLAM	2511	100	5034	100	4183	100		
+

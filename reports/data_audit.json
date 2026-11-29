@@ -1,0 +1,204 @@
+{
+  "generated_at_utc": "2026-10-18T14:49:19+00:00",
+  "source_repository": "hudl/open-data",
+  "source_commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "competition_id": 2,
+  "season_id": 27,
+  "coverage": {
+    "matches": 380,
+    "teams": 20,
+    "expected_matches": 380,
+    "expected_teams": 20,
+    "expected_matches_per_team": 38,
+    "min_matches_per_team": 38,
+    "max_matches_per_team": 38,
+    "duplicate_match_ids": 0,
+    "duplicate_home_away_fixtures": 0,
+    "first_match_date": "2015-08-08",
+    "last_match_date": "2016-05-17",
+    "match_status_counts": {
+      "available": 380
+    },
+    "metadata_coverage_pass": true,
+    "team_coverage": [
+      {
+        "team_id": 28,
+        "team_name": "AFC Bournemouth",
+        "matches": 38
+      },
+      {
+        "team_id": 1,
+        "team_name": "Arsenal",
+        "matches": 38
+      },
+      {
+        "team_id": 59,
+        "team_name": "Aston Villa",
+        "matches": 38
+      },
+      {
+        "team_id": 33,
+        "team_name": "Chelsea",
+        "matches": 38
+      },
+      {
+        "team_id": 31,
+        "team_name": "Crystal Palace",
+        "matches": 38
+      },
+      {
+        "team_id": 29,
+        "team_name": "Everton",
+        "matches": 38
+      },
+      {
+        "team_id": 22,
+        "team_name": "Leicester City",
+        "matches": 38
+      },
+      {
+        "team_id": 24,
+        "team_name": "Liverpool",
+        "matches": 38
+      },
+      {
+        "team_id": 36,
+        "team_name": "Manchester City",
+        "matches": 38
+      },
+      {
+        "team_id": 39,
+        "team_name": "Manchester United",
+        "matches": 38
+      },
+      {
+        "team_id": 37,
+        "team_name": "Newcastle United",
+        "matches": 38
+      },
+      {
+        "team_id": 56,
+        "team_name": "Norwich City",
+        "matches": 38
+      },
+      {
+        "team_id": 25,
+        "team_name": "Southampton",
+        "matches": 38
+      },
+      {
+        "team_id": 30,
+        "team_name": "Stoke City",
+        "matches": 38
+      },
+      {
+        "team_id": 41,
+        "team_name": "Sunderland",
+        "matches": 38
+      },
+      {
+        "team_id": 26,
+        "team_name": "Swansea City",
+        "matches": 38
+      },
+      {
+        "team_id": 38,
+        "team_name": "Tottenham Hotspur",
+        "matches": 38
+      },
+      {
+        "team_id": 23,
+        "team_name": "Watford",
+        "matches": 38
+      },
+      {
+        "team_id": 27,
+        "team_name": "West Bromwich Albion",
+        "matches": 38
+      },
+      {
+        "team_id": 40,
+        "team_name": "West Ham United",
+        "matches": 38
+      }
+    ]
+  },
+  "sample": [
+    {
+      "match_id": 3754097,
+      "events": 3780,
+      "lineup_teams": 2,
+      "duplicate_event_ids": 0,
+      "event_players": 28,
+      "lineup_players": 36,
+      "event_players_missing_from_lineups": [],
+      "shots_with_provider_xg": 18,
+      "event_type_counts": {
+        "50/50": 2,
+        "Ball Receipt*": 1000,
+        "Ball Recovery": 102,
+        "Block": 31,
+        "Carry": 850,
+        "Clearance": 44,
+        "Dispossessed": 37,
+        "Dribble": 25,
+        "Dribbled Past": 14,
+        "Duel": 74,
+        "Foul Committed": 26,
+        "Foul Won": 26,
+        "Goal Keeper": 22,
+        "Half End": 4,
+        "Half Start": 4,
+        "Injury Stoppage": 1,
+        "Interception": 15,
+        "Miscontrol": 15,
+        "Own Goal Against": 1,
+        "Own Goal For": 1,
+        "Pass": 1084,
+        "Pressure": 373,
+        "Shield": 3,
+        "Shot": 18,
+        "Starting XI": 2,
+        "Substitution": 6
+      }
+    },
+    {
+      "match_id": 3754128,
+      "events": 3711,
+      "lineup_teams": 2,
+      "duplicate_event_ids": 0,
+      "event_players": 28,
+      "lineup_players": 36,
+      "event_players_missing_from_lineups": [],
+      "shots_with_provider_xg": 19,
+      "event_type_counts": {
+        "Ball Receipt*": 966,
+        "Ball Recovery": 93,
+        "Block": 29,
+        "Carry": 762,
+        "Clearance": 64,
+        "Dispossessed": 26,
+        "Dribble": 49,
+        "Dribbled Past": 28,
+        "Duel": 87,
+        "Foul Committed": 28,
+        "Foul Won": 28,
+        "Goal Keeper": 25,
+        "Half End": 4,
+        "Half Start": 4,
+        "Interception": 18,
+        "Miscontrol": 24,
+        "Pass": 1039,
+        "Pressure": 408,
+        "Shield": 1,
+        "Shot": 19,
+        "Starting XI": 2,
+        "Substitution": 6,
+        "Tactical Shift": 1
+      }
+    }
+  ],
+  "scope": "sample_files"
+}

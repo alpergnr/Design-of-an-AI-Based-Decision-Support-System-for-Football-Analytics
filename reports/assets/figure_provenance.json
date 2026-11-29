@@ -1,0 +1,15 @@
+{
+  "logo_url": "https://www.yildiz.edu.tr/sites/default/files/2022-01/yildiz-teknik-universitesi-turkce-logo_0.pdf",
+  "logo_source_page": "https://www.yildiz.edu.tr/universite/universitemiz/kurumsal-kimlik",
+  "chart_data": "reports/role_value_experiment.json",
+  "model_id": "role-value-v2-33968ec0a7f7f64e",
+  "diagrams": "Author-created schematics of the implemented system; not measured scatter plots.",
+  "figures": [
+    "veri_akisi",
+    "model_mimarisi",
+    "zaman_ayrimi",
+    "mevki_mae",
+    "donem_mae",
+    "deger_sunum_akisi"
+  ]
+}

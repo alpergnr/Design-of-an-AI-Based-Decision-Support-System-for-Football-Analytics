@@ -1,0 +1,23 @@
+{
+  "historical": {
+    "player_name": "player", "birth_year": "born", "age_reported": "age", "nation_reported": "nation",
+    "league": "comp", "club": "squad", "positions": "pos", "minutes": "Avg Mins per Match", "appearances": "Matches Played",
+    "goals": "Goals", "assists": "Assists", "non_penalty_goals": "Non Penalty Goals", "penalties_scored": "Penalty Kicks Made",
+    "expected_goals": "Expected Goals", "non_penalty_xg": "Exp NPG", "progressive_passes": "Progressive Passes", "progressive_carries": "Progressive Carries",
+    "passes_completed": "Passes Completed", "passes_attempted": "Passes Attempted", "key_passes": "Key passes",
+    "passes_final_third": "1/3", "passes_penalty_area": "Passes into penalty area", "tackles": "Tackles attempted", "tackles_won": "Tackles Won",
+    "interceptions": "Interceptions", "clearances": "Clearances", "shots": "Total Shots",
+    "saves": "Saves", "goals_against": "Goals Against", "clean_sheets": "Clean Sheets",
+    "source_goals_per90": "Goals p 90", "source_assists_per90": "Assists p 90", "source_pass_completion_pct": "Pass completion %"
+  },
+  "latest": {
+    "player_name": "Player", "birth_year": "Born", "age_reported": "Age", "nation_reported": "Nation",
+    "league": "Comp", "club": "Squad", "positions": "Pos", "minutes": "Min", "appearances": "MP",
+    "goals": "Gls", "assists": "Ast", "non_penalty_goals": "G-PK", "penalties_scored": "PK",
+    "expected_goals": "xG", "non_penalty_xg": "npxG", "progressive_passes": "PrgP", "progressive_carries": "PrgC",
+    "passes_completed": "Cmp", "passes_attempted": "Att", "key_passes": "KP",
+    "passes_final_third": "1/3", "passes_penalty_area": "PPA", "tackles": "Tkl", "tackles_won": "TklW",
+    "interceptions": "Int", "clearances": "Clr", "shots": "Sh",
+    "saves": "Saves", "goals_against": "GA", "clean_sheets": "CS", "source_pass_completion_pct": "Cmp%"
+  }
+}

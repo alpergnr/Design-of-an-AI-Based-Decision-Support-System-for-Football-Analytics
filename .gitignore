@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-models/
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules/
+.next/
+dist/
+*.log
+data/raw/**
+!data/raw/.gitkeep
+data/interim/**
+!data/interim/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+artifacts/**
+!artifacts/.gitkeep
+
+# Web uygulaması derleme adımı olmadan doğrudan dist/ içinden sunulur:
+# kodu izle, üretilen büyük veri dosyalarını (export_web_data.py) izleme.
+!apps/web/saha-analitik/dist/
+apps/web/saha-analitik/dist/data/
+
+# Geçici aktarım paketleri ve ara render çıktıları
+_claude_transfer/
+reports/week5_submission_render/

@@ -1,0 +1,12 @@
+{
+  "project_id": "appgprj_6ad4f547d3d08191b45ece7ad49afd58",
+  "version_id": "appgprj_6ad4f547d3d08191b45ece7ad49afd58~appgver_e2c88f189b10819189661d90787f1e72",
+  "deployment_id": "appgdep_6ad4fc98c22481919a131f84eeabf71c",
+  "status": "succeeded",
+  "url": "https://saha-futbol-analitigi.spiffycrow8.chatgpt.site",
+  "commit_sha": "c74f25fe7ca50b2ba8b07a6f127627bc82e64efc",
+  "audience": "owner-private",
+  "updated_at": "2026-10-18T17:07:01.748385+00:00",
+  "packaging": "remote-build-after-local-packager-failure",
+  "browser_handoff": "ChatGPT sign-in page; authenticated production UI not tested"
+}

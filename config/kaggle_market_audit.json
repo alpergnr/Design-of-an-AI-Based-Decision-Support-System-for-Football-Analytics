@@ -1,0 +1,12 @@
+{
+  "schema_version": "kaggle-market-audit-v1",
+  "decision_date": "2026-10-24",
+  "market_snapshot": "reports/kaggle_market_snapshot.json",
+  "expected_market_version": 679,
+  "current_statistics_review": "reports/current_sources_review.json",
+  "current_statistics_member": "players_data-2026_2027.csv",
+  "season_start": 2026,
+  "minimum_minutes_per_club_record": 600,
+  "identity_policy": "unique_exact_nfc_casefold_name_and_birth_year; no_fuzzy_auto_links",
+  "freshness_policy": "paused_source_requires_current_verification_regardless_of_individual_value_age"
+}

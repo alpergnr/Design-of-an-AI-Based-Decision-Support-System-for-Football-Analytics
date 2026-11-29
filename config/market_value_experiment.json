@@ -1,0 +1,29 @@
+{
+  "schema_version": "market-value-experiment-v1",
+  "as_of": "2026-10-24",
+  "current_season": "2026/2027",
+  "training_seasons": ["2017/2018", "2018/2019", "2019/2020", "2020/2021", "2021/2022", "2022/2023"],
+  "calibration_season": "2023/2024",
+  "evaluation_season": "2024/2025",
+  "production_training_seasons": ["2017/2018", "2018/2019", "2019/2020", "2020/2021", "2021/2022", "2022/2023", "2023/2024"],
+  "production_calibration_season": "2024/2025",
+  "target": "latest_positive_unconflicted_archival_market_value_as_of_July_1_after_season",
+  "maximum_label_age_days": 180,
+  "minimum_training_minutes": 1,
+  "model": {"algorithm": "HistGradientBoostingRegressor", "loss": "absolute_error", "max_iter": 180, "max_leaf_nodes": 15, "min_samples_leaf": 30, "learning_rate": 0.07, "l2_regularization": 5, "early_stopping": false, "random_state": 42},
+  "baseline": "training_median_log_value_by_primary_position_and_league_with_global_fallback",
+  "rate_prior_minutes": 450,
+  "rate_fields": ["goals", "assists", "shots", "tackles_won", "interceptions", "saves", "goals_against"],
+  "interval_alpha": 0.1,
+  "verified_current_values_file": "data/manual/verified_market_values.csv",
+  "maximum_current_source_observation_age_days": 7,
+  "policy": {
+    "exact_identity_only_for_labels": true,
+    "deduplicate_label_by_source_player_and_season": true,
+    "missing_features": "training_median_with_missing_indicators; no_fake_zero_observations",
+    "current_missing_source": "model_estimate_with_interval_and_archive_date_separately_visible",
+    "historical_missing_source": "retrospective_model_backcast_not_an_out_of_time_experiment",
+    "interval_limit": "temporal_and_repeated_player_data_are_not_exchangeable; report_empirical_coverage_without_current_coverage_guarantee",
+    "current_price_limit": "archival_training_cannot_verify_true_October_2026_market_values; estimates_are_not_source_quotes_or_transfer_fees"
+  }
+}

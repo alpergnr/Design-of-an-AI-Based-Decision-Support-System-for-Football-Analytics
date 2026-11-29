@@ -1,0 +1,4 @@
+# Python 3.12. Resolved versions are saved to requirements-models.lock.txt.
+numpy>=2.0,<3
+scipy>=1.13,<2
+scikit-learn>=1.5,<2

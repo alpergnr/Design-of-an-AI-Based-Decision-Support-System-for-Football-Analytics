@@ -1,0 +1,18 @@
+{
+  "unit_test_command": "python -m unittest discover -s tests -p test_market_audit.py -v",
+  "unit_tests_passed": 5,
+  "rebuild_identical": true,
+  "output_sha256": {
+    "reports/kaggle_player_scores_audit.json": "59b0457f61b1ca36af1cc6ed6ca344dfbab61b9f354c6832b8fcc503a94845b7",
+    "reports/09_kaggle_player_scores_audit.md": "7d960657cf1964c01506095d108000e7dab968d3079961a4a0b4b78ea6e05982",
+    "reports/current_market_refresh_queue.csv": "99d34515af705c0e40b98533b4e8f4432c5a3b6c3869b22cbba20672e7f0bba3",
+    "data/processed/current_player_identity_map.json": "45ac33d8e5144e7351e648f3b3652bf717d369e8c8b70bd4ab659b3e9fcb5533"
+  },
+  "current_keys": 2190,
+  "unique_linked_source_players": 1761,
+  "positive_archival_values": 1708,
+  "unresolved_identity_queue": 429,
+  "current_price_fields_all_unverified_and_null": true,
+  "frozen_historical_artifacts_unchanged": true,
+  "historical_identity_counts_agree_with_existing_report": true
+}

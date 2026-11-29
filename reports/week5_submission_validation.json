@@ -1,0 +1,30 @@
+{
+  "report_date": "2026-10-27",
+  "experiment_evidence_date": "2026-10-24",
+  "author": "Alper Güner",
+  "student_number": "21052020",
+  "advisor": "Prof. Dr. Nazmiye Yahnioğlu",
+  "pages": 26,
+  "references": 16,
+  "tables": 6,
+  "figures": 6,
+  "guide_sha256": "782071d639eb27b66669bd23c9d5e7b5581e7c317e6bd9a9f5a6f21c39567d47",
+  "toc_figure_and_table_page_numbers_verified": true,
+  "citations_in_first_appearance_order": true,
+  "all_final_page_images_visually_reviewed": true,
+  "reference_access_dates_removed": true,
+  "superscript_footnote_ones_removed": true,
+  "logo": "Official YTU Turkish emblem; source in reports/assets/figure_provenance.json",
+  "format": "A4; Times New Roman 12; single spacing; paragraph gap 18pt; margins L3.5 R2.5 T3 B3 cm",
+  "roman_front_matter_start": "ii",
+  "main_text_start": 1,
+  "field_update_and_pdf_renderer": "Microsoft Word native API; packaged LibreOffice renderer unavailable",
+  "scope": "First interim report adapted from DD-050; not final bound thesis. No inner cover, copyright leaf or biography is claimed.",
+  "previous_advisor_format_email": "Not supplied; shared announcement and DD-050 used.",
+  "submission": "Local PDF prepared; not uploaded to university portal.",
+  "deadline_discrepancy": "Email specifies 26–31 October 2026 but 30.10.2016 in deadline line; no binding deadline inferred in report.",
+  "files": {
+    "reports\\BT_5_Hafta_Raporu_Guncel.docx": "5e6b8579f6e997f77f10b943dc4cfc378fb9d3d76cef8a47dec37237ad40f1e7",
+    "reports\\BT_5_Hafta_Raporu_Guncel.pdf": "de32011ecc172626ce5eedcbae1689b6a068d2263c1ed146a8e546641d1614c5"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "value-model-release-review-v1",
+  "reviewed_at": "2026-10-24",
+  "model_id": "value-v1-ce3c1a3e6d420fbc",
+  "release_status": "experimental_not_approved_as_current_price_reference",
+  "trigger": "Arda Guler 17.81m estimate vs 90m dated source record",
+  "paired_evaluation_rows": 2046,
+  "model_mae_eur": 7196457.5577439,
+  "last_price_baseline_mae_eur": 4759555.229716523,
+  "evidence": "reports/value_model_diagnostic.json",
+  "display_policy": "verified_current_source_then_dated_source_record_then_explicit_experimental_estimate",
+  "next_model_requirement": "strictly lagged price/date and multi-season history; paired persistence comparison; a fresh evaluation protocol after this development audit"
+}
