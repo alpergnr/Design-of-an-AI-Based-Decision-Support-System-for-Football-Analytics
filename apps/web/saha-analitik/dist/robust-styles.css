@@ -1,0 +1,30 @@
+.squad-tabs{margin-bottom:20px}.squad-tabs button{font-size:11px;padding:7px 13px}
+.robust-filters{grid-template-columns:1.1fr 1fr 1.3fr 1.2fr 1fr auto}
+.robust-pitch .pitch-player{position:relative;padding-top:20px;flex-basis:175px}
+.slot-tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#c8f87b;color:#1d3d29;font-size:9px;font-weight:650;padding:2px 8px;border-radius:10px;white-space:nowrap;letter-spacing:.2px}
+.pitch-range{display:block;margin-top:6px;font-size:9px;color:#7c8f6c}
+.subrole-label{display:inline-block;margin-left:5px;background:#e9f3df;padding:4px 7px;border-radius:4px;font-size:9px;font-weight:600;color:#3f6634;white-space:nowrap}
+.subrole-label.estimated{background:#f7f0df;color:#8a6d35}
+.finding .finding-head{margin-bottom:10px}.finding h2{margin-top:4px}
+.finding-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+.finding-kpis>div{background:#f8faf5;border:1px solid #e4eadc;border-radius:8px;padding:12px 13px}
+.finding-kpis span{display:block;font-size:10px;color:#7a8b6e;margin-bottom:6px}
+.finding-kpis strong{font-size:16px;color:#2f5634;font-weight:600;font-variant-numeric:tabular-nums}
+.finding-sub{font-size:12px;font-weight:600;color:#3c5a3a;margin:16px 0 6px}
+.finding-chart{width:100%;max-width:760px;height:auto;overflow:visible;font-family:inherit}
+.finding-chart text{font-size:10px;fill:#7d8c72}
+.finding-chart .bar-value{font-size:9px;fill:#3e5a3d;font-weight:600}
+.finding-chart .grid{stroke:#edf1e6}.finding-chart .axis{stroke:#c9d3c1}
+.finding-chart .reference{stroke:#6f7d68;stroke-dasharray:4 4}.finding-chart .reference-label{fill:#5c6b55;font-size:9px}
+.finding-chart .hit:hover rect,.finding-chart .hit:hover circle+circle{filter:brightness(1.12)}
+.chart-legend{display:flex;gap:16px;font-size:10px;color:#4f644a;margin:4px 0 2px}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart-note{font-size:11px!important;color:#6d7f62!important}
+.chart-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chosen-row th,.chosen-row td{background:#f1f8ea;font-weight:600}
+.confusion-table{border-collapse:collapse;font-size:10px;min-width:520px}
+.confusion-table th,.confusion-table td{padding:7px 9px;border:1px solid #eef1ea;text-align:center;font-variant-numeric:tabular-nums}
+.confusion-table th{color:#6b7d61;font-weight:550;background:#fafcf7}
+@media(max-width:1200px){.robust-filters{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.finding-kpis{grid-template-columns:1fr 1fr}.chart-pair{grid-template-columns:1fr}}
+@media(max-width:760px){.robust-filters{grid-template-columns:1fr 1fr}.squad-tabs{display:flex;flex-wrap:wrap}}
