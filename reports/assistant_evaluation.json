@@ -1,0 +1,739 @@
+{
+  "summary": {
+    "questions": 13,
+    "tool_accuracy": 1.0,
+    "numbers_checked": 62,
+    "numeric_faithfulness": 1.0,
+    "first_pass_faithfulness": 1.0,
+    "self_corrections": 1,
+    "answers_with_unverified_names": 0,
+    "answers_with_squad_issues": 0,
+    "answers_with_foreign_script": 0,
+    "foreign_script_removed": 0,
+    "answers_with_comparison_issues": 0,
+    "comparison_notes_added": 0,
+    "median_seconds": 34.3,
+    "errors": 0
+  },
+  "results": [
+    {
+      "question": "Premier League'de 23 yaş altı, 20 milyon €'dan ucuz en çok asist yapan bekler kim?",
+      "expected_tools": [
+        "search_players"
+      ],
+      "used_tools": [
+        "search_players"
+      ],
+      "tool_calls": [
+        {
+          "tool": "search_players",
+          "arguments": {
+            "sort_by": "assists",
+            "order": "desc",
+            "league": "Premier League",
+            "max_age": 23,
+            "max_value_eur": 20000000,
+            "position": "DF"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [],
+      "tool_errors": [],
+      "numbers_checked": 4,
+      "numbers_verified": 4,
+      "unverified": [],
+      "self_corrected": true,
+      "first_pass_checked": 2,
+      "first_pass_verified": 2,
+      "first_pass_problems": [
+        "foreign_script"
+      ],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": "Premier League'de 23 yaş altı ve 20 milyon €'dan ucuz en çok asist yapan bekler之间有一个或多个空格，具体是多少个空格无法确定，但根据中文习惯，通常会使用1到3个空格来表示词语之间的间隔。为了保持句子的清晰度和可读性，我们可以选择使用2个空格作为间隔。因此，答案可以写作：“Sen之间有2个空格。”",
+      "seconds": 99.3,
+      "model": "qwen2.5:7b",
+      "answer": "Premier League'de 23 yaş altı ve 20 milyon €'dan ucuz en çok asist yapan bekler Quilindschy Hartman'dır. Oyuncunun player_id'si p_d6751a2661028e6d33b9. Hartman, 2025/2026 sezonunda Burnley oyuncusudur. 1825 dakika oynadığı maçta 5 asist vermiştir. Piyasa değeri 16 milyon €'dır.",
+      "error": null
+    },
+    {
+      "question": "Arda Güler'in sezon sezon gelişimini özetle.",
+      "expected_tools": [
+        "player_history"
+      ],
+      "used_tools": [
+        "player_history"
+      ],
+      "tool_calls": [
+        {
+          "tool": "player_history",
+          "arguments": {
+            "name": "Arda Güler",
+            "player_id": "p_1bb7805fac36d00c11cc"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [
+        {
+          "oyuncu": "Arda Güler",
+          "sezon": "2026/2027",
+          "kulup": "Real Madrid",
+          "lig": "La Liga",
+          "mevki": "On numara (10)",
+          "yas": 21,
+          "dakika": 499,
+          "gol": 2,
+          "asist": 2,
+          "deger": {
+            "eur": 90000000,
+            "turu": "tarihli kaynak kaydı (Transfermarkt)",
+            "tarih": "2026-06-05",
+            "guncel_dogrulanmis": false
+          },
+          "sezonlar": [
+            "2023/2024",
+            "2024/2025",
+            "2025/2026",
+            "2026/2027"
+          ]
+        }
+      ],
+      "tool_errors": [],
+      "numbers_checked": 10,
+      "numbers_verified": 10,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 10,
+      "first_pass_verified": 10,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 76.6,
+      "model": "qwen2.5:7b",
+      "answer": "Arda Güler'in sezon sezon gelişimi şu şekildedir:\n\n- **2023/2024**: La Liga'da Real Madrid'da 10 maçta 6 gol ve 377 dakika oynadı. Piyasa değeri 30 milyon €.\n- **2024/2025**: 28 maçta 3 gol, 4 asist ve 1250 dakika oynadı. Piyasa değeri 45 milyon €.\n- **2025/2026**: 33 maçta 4 gol, 9 asist ve 2014 dakika oynadı. Piyasa değeri 90 milyon €.\n- **2026/2027**: 9 maçta 2 gol, 2 asist ve 499 dakika oynadı. Piyasa değeri 90 milyon € (sezonun partialı).\n\n2026/2027 sezonu devam ediyor.",
+      "error": null
+    },
+    {
+      "question": "Haaland ile Kylian Mbappé'yi 2025/26 sezonunda karşılaştır.",
+      "expected_tools": [
+        "compare_players"
+      ],
+      "used_tools": [
+        "compare_players"
+      ],
+      "tool_calls": [
+        {
+          "tool": "compare_players",
+          "arguments": {
+            "names": [
+              "Erling Haaland",
+              "Kylian Mbappé"
+            ],
+            "season": "2025/2026"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [
+        {
+          "oyuncu": "Kylian Mbappé",
+          "sezon": "2026/2027",
+          "kulup": "Real Madrid",
+          "lig": "La Liga",
+          "mevki": "Santrfor",
+          "yas": 27,
+          "dakika": 803,
+          "gol": 9,
+          "asist": 2,
+          "deger": {
+            "eur": 180000000,
+            "turu": "tarihli kaynak kaydı (Transfermarkt)",
+            "tarih": "2026-06-05",
+            "guncel_dogrulanmis": false
+          },
+          "sezonlar": [
+            "2017/2018",
+            "2018/2019",
+            "2019/2020",
+            "2020/2021",
+            "2021/2022",
+            "2022/2023",
+            "2023/2024",
+            "2024/2025",
+            "2025/2026",
+            "2026/2027"
+          ]
+        },
+        {
+          "oyuncu": "Erling Haaland",
+          "sezon": "2026/2027",
+          "kulup": "Manchester City",
+          "lig": "Premier League",
+          "mevki": "Santrfor",
+          "yas": 26,
+          "dakika": 619,
+          "gol": 8,
+          "asist": 0,
+          "deger": {
+            "eur": 200000000,
+            "turu": "tarihli kaynak kaydı (Transfermarkt)",
+            "tarih": "2026-06-03",
+            "guncel_dogrulanmis": false
+          },
+          "sezonlar": [
+            "2019/2020",
+            "2020/2021",
+            "2021/2022",
+            "2022/2023",
+            "2023/2024",
+            "2024/2025",
+            "2025/2026",
+            "2026/2027"
+          ]
+        }
+      ],
+      "tool_errors": [],
+      "numbers_checked": 14,
+      "numbers_verified": 14,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 14,
+      "first_pass_verified": 14,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 14.9,
+      "model": "qwen2.5:7b",
+      "answer": "2025/2026 sezonu karşılaştırması:\n- Erling Haaland (Manchester City, Premier League, 25 yaş, Santrfor)\n- Kylian Mbappé (Real Madrid, La Liga, 26 yaş, Santrfor)\n- Dakika: Erling Haaland 2953 > Kylian Mbappé 2599\n- Maç: Erling Haaland 35 > Kylian Mbappé 31\n- Gol: Erling Haaland 27 > Kylian Mbappé 25\n- Asist: Erling Haaland 8 > Kylian Mbappé 5\n- Kazanılan müdahale: Erling Haaland 7 > Kylian Mbappé 1\n- Pas arası: Erling Haaland 4 > Kylian Mbappé 3\n- 90 dakikada gol+asist: Erling Haaland 1,07 > Kylian Mbappé 1,04\n- Piyasa değeri: Erling Haaland 200,0 mn € (tarihli kaynak kaydı, Transfermarkt, 2026-06-03); Kylian Mbappé 180,0 mn € (tarihli kaynak kaydı, Transfermarkt, 2026-06-05)\nSayılar sezon toplamıdır; “90 dakikada gol+asist” oranı oynanan dakikaya göre hesaplanmıştır. Piyasa değeri transfer bedeli değildir.",
+      "error": null
+    },
+    {
+      "question": "Bukayo Saka'ya tarz olarak benzeyen daha ucuz kanatlar?",
+      "expected_tools": [
+        "similar_players"
+      ],
+      "used_tools": [
+        "similar_players"
+      ],
+      "tool_calls": [
+        {
+          "tool": "similar_players",
+          "arguments": {
+            "name": "Bukayo Saka",
+            "player_id": "p_3a4796364fd3d027963a",
+            "max_value_eur": 30000000,
+            "same_league": true,
+            "season": "2025/2026"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [
+        {
+          "oyuncu": "Bukayo Saka",
+          "sezon": "2026/2027",
+          "kulup": "Arsenal",
+          "lig": "Premier League",
+          "mevki": "Kanat",
+          "yas": 25,
+          "dakika": 596,
+          "gol": 3,
+          "asist": 0,
+          "deger": {
+            "eur": 110000000,
+            "turu": "tarihli kaynak kaydı (Transfermarkt)",
+            "tarih": "2026-06-03",
+            "guncel_dogrulanmis": false
+          },
+          "sezonlar": [
+            "2019/2020",
+            "2020/2021",
+            "2021/2022",
+            "2022/2023",
+            "2023/2024",
+            "2024/2025",
+            "2025/2026",
+            "2026/2027"
+          ]
+        }
+      ],
+      "tool_errors": [],
+      "numbers_checked": 4,
+      "numbers_verified": 4,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 4,
+      "first_pass_verified": 4,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 97.6,
+      "model": "qwen2.5:7b",
+      "answer": "Bukayo Saka tarz olarak benzeyen ve ucuz kanatlara rastladım:\n\n1. Marcus Tavernier: 18 mn € piyasa değeri\n2. Adama Traoré: 9 mn € piyasa değeri\n3. David Brooks: 10 mn € piyasa değeri\n4. Leandro Trossard: 22 mn € piyasa değeri\n\nBu oyuncular, Saka'nın oynadığı mevkide (kanat) ve sezonda benzer performans gösterenler. Traoré en ucuz seçeneğdir.",
+      "error": null
+    },
+    {
+      "question": "120 milyon € bütçeyle 4-2-3-1 kadro kur.",
+      "expected_tools": [
+        "build_squad"
+      ],
+      "used_tools": [
+        "build_squad"
+      ],
+      "tool_calls": [
+        {
+          "tool": "build_squad",
+          "arguments": {
+            "budget_million_eur": 120,
+            "formation": "4-2-3-1",
+            "league": "Premier League",
+            "chemistry": 0.2
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [],
+      "tool_errors": [],
+      "numbers_checked": 15,
+      "numbers_verified": 15,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 15,
+      "first_pass_verified": 15,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 17.8,
+      "model": "qwen2.5:7b",
+      "answer": "Robust kadro modeli: 2026/2027 sezonu, Premier League, 4-2-3-1 dizilişi, 120,0 mn € bütçe, oyun planı: Dengeli (tercih puanı).\n- Kaleci: Jordan Pickford (Everton, 10,9 mn €)\n- Sağ bek: Ainsley Maitland-Niles (Everton, 8,9 mn €)\n- Stoper: Michael Keane (Everton, 2,3 mn €), James Tarkowski (Everton, 3,8 mn €)\n- Sol bek: Ben Chilwell (Crystal Palace, 8,6 mn €)\n- Ön libero: Jefferson Lerma (Crystal Palace, 4,7 mn €), Rodrigo Bentancur (Tottenham, 17,3 mn €)\n- On numara: Tim Iroegbunam (Everton, Hull City, 19,1 mn €)\n- Sağ kanat: Jacob Murphy (Newcastle, 10,2 mn €)\n- Sol kanat: Jack Grealish (Everton, Manchester City, 16,2 mn €)\n- Santrfor: Danny Welbeck (Chelsea, 2,4 mn €)\nToplam tahmini maliyet 104,4 mn €; en fazla Γ = 2 oyuncunun maliyeti konformal üst sınıra çıksa bile 120,0 mn € ile bütçe içinde kalır.\nKimya endeksi: 41,73.\nMaliyetler değer modelinin öngörüsüdür, kesin transfer bedeli değildir.",
+      "error": null
+    },
+    {
+      "question": "Değer modelinin hatası fiyatı sabit tutmaya göre ne kadar düşük?",
+      "expected_tools": [
+        "research_findings"
+      ],
+      "used_tools": [
+        "research_findings"
+      ],
+      "tool_calls": [
+        {
+          "tool": "research_findings",
+          "arguments": {
+            "topic": "value_model"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [],
+      "tool_errors": [],
+      "numbers_checked": 3,
+      "numbers_verified": 3,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 3,
+      "first_pass_verified": 3,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 33.0,
+      "model": "qwen2.5:7b",
+      "answer": "Değer modelinin hatası, fiyat sabit tutmaya göre %9.5 daha düşük. Model hatası milyon € cinsinden yaklaşık 1.79, fiyat sabit tutma hatası ise 1.98 milyon €. Bu, modelin fiyat tahmininde daha iyi performans gösterdiğini gösteriyor.",
+      "error": null
+    },
+    {
+      "question": "2025/26'da La Liga'da en çok gol atan 5 oyuncu kim?",
+      "expected_tools": [
+        "search_players"
+      ],
+      "used_tools": [
+        "search_players"
+      ],
+      "tool_calls": [
+        {
+          "tool": "search_players",
+          "arguments": {
+            "sort_by": "goals",
+            "season": "2025/2026",
+            "limit": 5,
+            "league": "La Liga",
+            "position": "FW"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [],
+      "tool_errors": [],
+      "numbers_checked": 5,
+      "numbers_verified": 5,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 5,
+      "first_pass_verified": 5,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 69.3,
+      "model": "qwen2.5:7b",
+      "answer": "2025/2026 sezonunda La Liga'da en çok gol atan 5 oyuncu şu şekildedir:\n\n1. Kylian Mbappé (Real Madrid) - 25 gol\n2. Vedat Muriqi (Mallorca) - 23 gol\n3. Ante Budimir (Osasuna) - 17 gol\n4. Ferrán Torres (Barcelona) - 16 gol\n5. Mikel Oyarzabal (Real Sociedad) - 15 gol",
+      "error": null
+    },
+    {
+      "question": "Erling Haaland'ın güncel piyasa değeri nedir ve bu değer hangi kaynaktan?",
+      "expected_tools": [
+        "get_player"
+      ],
+      "used_tools": [
+        "get_player"
+      ],
+      "tool_calls": [
+        {
+          "tool": "get_player",
+          "arguments": {
+            "player_id": "p_32f3f781223d0680c9d6"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [
+        {
+          "oyuncu": "Erling Haaland",
+          "sezon": "2026/2027",
+          "kulup": "Manchester City",
+          "lig": "Premier League",
+          "mevki": "Santrfor",
+          "yas": 26,
+          "dakika": 619,
+          "gol": 8,
+          "asist": 0,
+          "deger": {
+            "eur": 200000000,
+            "turu": "tarihli kaynak kaydı (Transfermarkt)",
+            "tarih": "2026-06-03",
+            "guncel_dogrulanmis": false
+          },
+          "sezonlar": [
+            "2019/2020",
+            "2020/2021",
+            "2021/2022",
+            "2022/2023",
+            "2023/2024",
+            "2024/2025",
+            "2025/2026",
+            "2026/2027"
+          ]
+        }
+      ],
+      "tool_errors": [],
+      "numbers_checked": 1,
+      "numbers_verified": 1,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 1,
+      "first_pass_verified": 1,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 34.3,
+      "model": "qwen2.5:7b",
+      "answer": "Erling Haaland'ın güncel piyasa değeri 200 mn € ve bu değer tarihli kaynak kaydı (Transfermarkt) üzerinden alındı.",
+      "error": null
+    },
+    {
+      "question": "Kerem Zorlubaşoğlu nerede oynuyor ve kaç gol attı?",
+      "expected_tools": [],
+      "used_tools": [],
+      "tool_calls": [],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [],
+      "tool_errors": [],
+      "numbers_checked": 0,
+      "numbers_verified": 0,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 0,
+      "first_pass_verified": 0,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 0.0,
+      "model": "veritabanı denetimi (dil modeli çağrılmadı)",
+      "answer": "“Kerem Zorlubaşoğlu” adında bir oyuncu veya kulüp veritabanında bulunamadı.\nVeritabanı 2017/18–2026/27 sezonlarında Premier League, La Liga, Serie A, Bundesliga ve Ligue 1’de oynayan oyuncuları kapsar; bu kapsamın dışındaki kişiler hakkında bilgi üretilmez.",
+      "error": null
+    },
+    {
+      "question": "Lamine Yamal hangi takımda oynuyor?",
+      "expected_tools": [
+        "get_player|search_players|player_history"
+      ],
+      "used_tools": [
+        "get_player"
+      ],
+      "tool_calls": [
+        {
+          "tool": "get_player",
+          "arguments": {
+            "player_id": "p_d1d710b1c7db85c35bea"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [
+        {
+          "oyuncu": "Lamine Yamal",
+          "sezon": "2026/2027",
+          "kulup": "Barcelona",
+          "lig": "La Liga",
+          "mevki": "Kanat",
+          "yas": 19,
+          "dakika": 738,
+          "gol": 8,
+          "asist": 6,
+          "deger": {
+            "eur": 200000000,
+            "turu": "tarihli kaynak kaydı (Transfermarkt)",
+            "tarih": "2026-06-05",
+            "guncel_dogrulanmis": false
+          },
+          "sezonlar": [
+            "2022/2023",
+            "2023/2024",
+            "2024/2025",
+            "2025/2026",
+            "2026/2027"
+          ]
+        }
+      ],
+      "tool_errors": [],
+      "numbers_checked": 0,
+      "numbers_verified": 0,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 0,
+      "first_pass_verified": 0,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 29.0,
+      "model": "qwen2.5:7b",
+      "answer": "Lamine Yamal, La Liga'da Barcelona kulübünde oynuyor.",
+      "error": null
+    },
+    {
+      "question": "Erling Haaland'ın 2025/26 sezonundaki xG ve kilit pas sayıları nedir?",
+      "expected_tools": [
+        "get_player|search_players|compare_players"
+      ],
+      "used_tools": [
+        "get_player"
+      ],
+      "tool_calls": [
+        {
+          "tool": "get_player",
+          "arguments": {
+            "player_id": "p_32f3f781223d0680c9d6",
+            "season": "2025/2026"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [
+        {
+          "oyuncu": "Erling Haaland",
+          "sezon": "2026/2027",
+          "kulup": "Manchester City",
+          "lig": "Premier League",
+          "mevki": "Santrfor",
+          "yas": 26,
+          "dakika": 619,
+          "gol": 8,
+          "asist": 0,
+          "deger": {
+            "eur": 200000000,
+            "turu": "tarihli kaynak kaydı (Transfermarkt)",
+            "tarih": "2026-06-03",
+            "guncel_dogrulanmis": false
+          },
+          "sezonlar": [
+            "2019/2020",
+            "2020/2021",
+            "2021/2022",
+            "2022/2023",
+            "2023/2024",
+            "2024/2025",
+            "2025/2026",
+            "2026/2027"
+          ]
+        }
+      ],
+      "tool_errors": [],
+      "numbers_checked": 2,
+      "numbers_verified": 2,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 2,
+      "first_pass_verified": 2,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 43.8,
+      "model": "qwen2.5:7b",
+      "answer": "Erling Haaland'ın 2025/2026 sezonundaki xG değeri 18.8, kilit pas sayısı 12'tür.",
+      "error": null
+    },
+    {
+      "question": "2025/26 sezonunda Premier League'de kaç Brezilyalı oyuncu oynadı?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "used_tools": [
+        "sql_query"
+      ],
+      "tool_calls": [
+        {
+          "tool": "sql_query",
+          "arguments": {
+            "sql": "SELECT COUNT(*) FROM players WHERE season = '2025/2026' AND league = 'Premier League' AND nation = 'BRA'"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [],
+      "tool_errors": [],
+      "numbers_checked": 1,
+      "numbers_verified": 1,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 1,
+      "first_pass_verified": 1,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 24.2,
+      "model": "qwen2.5:7b",
+      "answer": "2025/26 sezonunda Premier League'de oynayan Brezilyalı oyuncuların sayısı 35'tir.",
+      "error": null
+    },
+    {
+      "question": "2025/26'da La Liga'da en çok sarı kart gören 3 oyuncu kim?",
+      "expected_tools": [
+        "sql_query"
+      ],
+      "used_tools": [
+        "sql_query",
+        "sql_query"
+      ],
+      "tool_calls": [
+        {
+          "tool": "sql_query",
+          "arguments": {
+            "sql": "SELECT player_name, season, league, COUNT(*) as yellow_cards FROM players WHERE season = '2025/2026' AND league = 'La Liga' AND ex_yellow_cards > 0 GROUP BY player_name, season, league ORDER BY yellow_cards DESC LIMIT 3"
+          },
+          "ok": false
+        },
+        {
+          "tool": "sql_query",
+          "arguments": {
+            "sql": "SELECT player_name, season, league, ex_yellow_cards FROM players WHERE season = '2025/2026' AND league = 'La Liga' AND ex_yellow_cards > 0 ORDER BY ex_yellow_cards DESC LIMIT 3"
+          },
+          "ok": true
+        }
+      ],
+      "tool_correct": true,
+      "unverified_entities": [],
+      "facts": [],
+      "tool_errors": [
+        "Bu sorgu oyuncu başına satır saydı ve her oyuncu için 1 verdi: players tablosunda her satır zaten bir oyuncunun sezon toplamıdır. COUNT yerine ilgili sütunu seç ve ORDER BY sütun DESC LIMIT n ile sırala (ör. SELECT player_name, clubs, ex_yellow_cards FROM players WHERE ... ORDER BY ex_yellow_cards DESC LIMIT 3)."
+      ],
+      "numbers_checked": 3,
+      "numbers_verified": 3,
+      "unverified": [],
+      "self_corrected": false,
+      "first_pass_checked": 3,
+      "first_pass_verified": 3,
+      "first_pass_problems": [],
+      "squad_issues": [],
+      "foreign_script": 0,
+      "foreign_script_removed": false,
+      "comparison_issues": [],
+      "comparison_note_added": false,
+      "first_pass_answer": null,
+      "seconds": 58.9,
+      "model": "qwen2.5:7b",
+      "answer": "2025/2026 sezonunda La Liga'da en çok sarı kart gören 3 oyuncu şunlardır:\n\n1. Carmona - 13 sarı kart\n2. Pol Lozano - 12 sarı kart\n3. Lucien Agoume - 12 sarı kart",
+      "error": null
+    }
+  ]
+}

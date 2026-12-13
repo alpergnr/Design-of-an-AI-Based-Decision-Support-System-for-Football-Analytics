@@ -22,6 +22,13 @@ QUESTIONS = [
     ("Değer modelinin hatası fiyatı sabit tutmaya göre ne kadar düşük?", ["research_findings"]),
     ("2025/26'da La Liga'da en çok gol atan 5 oyuncu kim?", ["search_players"]),
     ("Erling Haaland'ın güncel piyasa değeri nedir ve bu değer hangi kaynaktan?", ["get_player"]),
+    # grounding checks: a player who does not exist, a club question, first-half advanced statistics
+    ("Kerem Zorlubaşoğlu nerede oynuyor ve kaç gol attı?", []),
+    ("Lamine Yamal hangi takımda oynuyor?", ["get_player|search_players|player_history"]),
+    ("Erling Haaland'ın 2025/26 sezonundaki xG ve kilit pas sayıları nedir?", ["get_player|search_players|compare_players"]),
+    # aggregate questions the fixed tools cannot answer: the read-only SQL tool
+    ("2025/26 sezonunda Premier League'de kaç Brezilyalı oyuncu oynadı?", ["sql_query"]),
+    ("2025/26'da La Liga'da en çok sarı kart gören 3 oyuncu kim?", ["sql_query"]),
 ]
 
 
@@ -49,11 +56,20 @@ def main():
         used = [step["tool"] for step in data.get("tools", [])]
         verification = data.get("verification") or {}
         row = {"question": question, "expected_tools": expected, "used_tools": used,
-               "tool_correct": all(tool in used for tool in expected), "tool_errors": [s.get("error") for s in data.get("tools", []) if not s.get("ok")],
+               "tool_calls": [{"tool": s["tool"], "arguments": s.get("arguments", {}), "ok": s.get("ok")} for s in data.get("tools", [])],
+               "tool_correct": (not used) if not expected else all(any(option in used for option in tool.split("|")) for tool in expected),
+               "unverified_entities": verification.get("unverified_entities", []), "facts": data.get("facts", []), "tool_errors": [s.get("error") for s in data.get("tools", []) if not s.get("ok")],
                "numbers_checked": verification.get("checked", 0), "numbers_verified": verification.get("verified", 0),
                "unverified": verification.get("unverified", []), "self_corrected": data.get("first_pass") is not None,
                "first_pass_checked": ((data.get("first_pass") or {}).get("verification") or verification).get("checked", 0),
                "first_pass_verified": ((data.get("first_pass") or {}).get("verification") or verification).get("verified", 0),
+               "first_pass_problems": [k for k in ("unverified", "unverified_entities", "squad_issues", "comparison_issues", "foreign_script")
+                                       if ((data.get("first_pass") or {}).get("verification") or {}).get(k)],
+               "squad_issues": verification.get("squad_issues", []), "foreign_script": verification.get("foreign_script", 0),
+               "foreign_script_removed": bool(verification.get("foreign_script_removed")),
+               "comparison_issues": verification.get("comparison_issues", []),
+               "comparison_note_added": bool(verification.get("comparison_note_added")),
+               "first_pass_answer": (data.get("first_pass") or {}).get("answer"),
                "seconds": data.get("wall_seconds"), "model": data.get("model"),
                "answer": data.get("answer"), "error": data.get("error")}
         results.append(row)
@@ -63,6 +79,12 @@ def main():
                "numbers_checked": checked, "numeric_faithfulness": sum(r["numbers_verified"] for r in results) / max(1, checked),
                "first_pass_faithfulness": sum(r["first_pass_verified"] for r in results) / max(1, sum(r["first_pass_checked"] for r in results)),
                "self_corrections": sum(r["self_corrected"] for r in results),
+               "answers_with_unverified_names": sum(1 for r in results if r["unverified_entities"]),
+               "answers_with_squad_issues": sum(1 for r in results if r["squad_issues"]),
+               "answers_with_foreign_script": sum(1 for r in results if r["foreign_script"]),
+               "foreign_script_removed": sum(1 for r in results if r["foreign_script_removed"]),
+               "answers_with_comparison_issues": sum(1 for r in results if r["comparison_issues"]),
+               "comparison_notes_added": sum(1 for r in results if r["comparison_note_added"]),
                "median_seconds": sorted(r["seconds"] or 0 for r in results)[len(results) // 2] if results else None,
                "errors": sum(1 for r in results if r["error"])}
     out = ROOT / args.out

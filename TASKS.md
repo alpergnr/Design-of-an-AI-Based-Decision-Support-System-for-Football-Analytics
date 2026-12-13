@@ -1,5 +1,16 @@
 # Çalışma takibi
 
+## Aktif öncelik — tez (Aralık 2026)
+
+- [x] Yerel yapay zekâ asistanı (Ollama, araç çağırma, sayı/ad denetimi, bulunmayan oyuncu için model çağrılmadan yanıt).
+- [x] Yeni arayüz (saha.), sağ altta sohbet düğmesi; tarihsel kadro prototipi kaldırıldı.
+- [x] Oyun planı tarzına göre kadro, kimya amaçlı çok amaçlı model, sabitlenebilir oyuncular, tüm sezonlar.
+- [x] 2025/26 ilk yarı gelişmiş istatistikleri ve 2025/26–2026/27 ek sezon istatistikleri (profil + asistan).
+- [x] Tez `Tez/Futbol_Analitigi_Icin_Yapay_Zeka_Tabanli_Karar_Destek_Sistemi_Tasarimi.docx/.pdf` (DD-050 biçimi, tıklanabilir içindekiler, Word denklemleri).
+- [ ] Tezi son değişikliklere göre güncelle (ek sezon istatistikleri, sabitlenebilir oyuncular, sezon havuzları).
+- [ ] Danışman geri bildirimi.
+
+
 ## Aktif öncelik — tez v1 (29 Kasım 2026)
 
 - [x] Konformal aralık deneyi: split / Mondrian / normalize / CQR (+ son 2 tarih) aynı dondurulmuş v2 modelinde karşılaştırıldı; seçim yalnız kalibrasyon içi geriye dönük testle yapıldı. CQR seçildi: son test kapsamı %85,4 → %89,1, Winkler skoru 1,361 → 1,133 (`reports/conformal_experiment.json`).
@@ -8,8 +19,7 @@
 - [x] Robust (Bertsimas–Sim) alt rollü kadro MILP'i; son test tarihlerinde geriye dönük test: aşım %47,4 (Γ=0) → %11,8 (Γ=2), puan kaybı %1,5 (`reports/robust_squad_backtest.json`).
 - [x] 2026/27 güncel kadro havuzu (1.049 oyuncu) ve yerel API `mode=current` bağlandı; web'de varsayılan kadro sekmesi.
 - [x] Web: alt rol filtresi/rozetleri, CQR aralık etiketi, Bulgular sayfası. 93 Python / 30 web testi geçti.
-- [x] Tez taslağı v1 (`reports/Tez_Taslagi_v1.docx/.pdf`, 36 sayfa, 32 kaynak) kayıtlı deney dosyalarından üretildi.
-- [ ] Danışman geri bildirimi ve tez v2.
+- [x] İlk tez taslağı (36 sayfa, 32 kaynak) kayıtlı deney dosyalarından üretildi; yerini `reports/Tez_Taslagi.docx` aldı.
 - [ ] Uyarlamalı (çevrimiçi) konformal güncelleme; manuel doğrulanmış güncel fiyatlar; tercih puanı ağırlık duyarlılığı.
 - [ ] Güncel sezon için ortak özellikli benzerlik modeli.
 

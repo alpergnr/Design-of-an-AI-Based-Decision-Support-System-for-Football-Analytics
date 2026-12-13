@@ -1,11 +1,17 @@
 """Fixed, parameterised tools the chat assistant may call.
 
 Every number the assistant reports must come from one of these functions. The language model
-chooses a tool and its arguments; validation happens here, SQL is never composed from model text
-except through whitelisted column names and bound parameters.
+chooses a tool and its arguments; validation happens here. The fixed tools never compose SQL from model
+text except through whitelisted column names and bound parameters. The one exception is sql_query: a single
+read-only SELECT written by the model, run on a separate read-only connection under an SQLite authorizer
+that allows only reads, with a time limit and a row limit.
 """
+import difflib
 import json
 import math
+import re
+import sqlite3
+import time
 
 from .store import normalize
 
@@ -13,7 +19,7 @@ POSITIONS = {"GK": "Kaleci", "DF": "Defans", "MF": "Orta saha", "FW": "Forvet"}
 SUBROLES = {"GK": "Kaleci", "CB": "Stoper", "FB": "Bek", "DM": "Ön libero (6)", "CM": "Merkez orta saha (8)",
             "AM": "On numara (10)", "W": "Kanat", "ST": "Santrfor"}
 VALUE_KIND_TR = {"dated_source_reference": "tarihli kaynak kaydı (Transfermarkt)", "verified_current_source": "doğrulanmış güncel kaynak",
-                 "model_estimate": "model tahmini (v2, CQR aralıklı)", "archival_source": "arşiv kaynak kaydı"}
+                 "model_estimate": "model tahmini (CQR aralıklı)", "archival_source": "arşiv kaynak kaydı"}
 # Whitelisted sort keys -> SQL expression. Per-90 rates require at least 450 minutes to avoid tiny samples.
 SORTS = {
     "value_eur": "COALESCE(cv.value_eur, p.value_eur)", "age": "p.age", "minutes": "p.minutes",
@@ -28,6 +34,36 @@ SORTS = {
 }
 STYLE_FEATURES_NOTE = "dokuz boyutlu standartlaştırılmış tarz vektörü (K-means profil modeli, style-v1)"
 MAX_LIMIT = 10
+FIRST_HALF_TR = {"xg": "xG", "npxg": "penaltısız xG", "xag": "xA", "key_passes": "kilit pas", "shot_creating_actions": "şut yaratan aksiyon",
+                 "progressive_passes": "ilerletici pas", "progressive_carries": "ilerletici taşıma", "progressive_receptions": "ilerletici pas alma",
+                 "passes_penalty_area": "ceza sahasına pas", "pass_completion_pct": "pas isabeti %", "tackles": "müdahale", "tackles_won": "kazanılan müdahale",
+                 "interceptions": "pas arası", "clearances": "uzaklaştırma", "blocks": "blok", "recoveries": "top kazanma",
+                 "aerials_won_pct": "hava topu %", "takeons_won": "başarılı dripling", "touches": "topla buluşma"}
+EXTRAS_TR = {"starts": "ilk 11", "shots_on_target": "isabetli şut", "crosses": "orta", "fouls_committed": "yapılan faul",
+             "fouls_drawn": "kazanılan faul", "offsides": "ofsayt", "yellow_cards": "sarı kart", "red_cards": "kırmızı kart",
+             "on_goals_for": "sahadayken atılan gol", "on_goals_against": "sahadayken yenilen gol", "plus_minus": "artı/eksi",
+             "gk_saves": "kurtarış", "gk_shots_on_target_against": "kaleye isabetli şut", "gk_save_pct": "kurtarış oranı %",
+             "gk_goals_against": "yenilen gol", "gk_clean_sheets": "gol yememe", "gk_penalties_saved": "kurtarılan penaltı"}
+# Capitalised words that are not player names (question starters, competitions, units).
+NAME_STOPWORDS = {"premier", "league", "la", "liga", "serie", "bundesliga", "ligue", "eur", "euro", "mn", "milyon", "en", "hangi", "kim",
+                  "kimdir", "nedir", "ne", "nasil", "bana", "bir", "ve", "ile", "icin", "sezon", "sezonu", "sezonunda", "takim", "kadro",
+                  "gol", "asist", "xg", "xa", "fc", "cf", "ac", "sc", "as", "real", "the", "de", "da", "di", "del", "van", "von",
+                  "sql", "avrupa", "ingiltere", "ispanya", "italya", "almanya", "fransa", "turkiye"}
+# Countries and nationality adjectives ("Brezilyalı", "Fransız") are capitalised in Turkish but are not names.
+COUNTRY_WORDS = {"brezilya", "arjantin", "fransiz", "ispanyol", "alman", "ingiliz", "italyan", "portekiz", "hollanda", "belcika",
+                 "turk", "senegal", "fas", "nijerya", "kolombiya", "uruguay", "hirvat", "sirp", "norvec", "danimarka", "isvec",
+                 "isvicre", "avusturya", "polonya", "japon", "kore", "amerika", "abd", "meksika", "gana", "kamerun", "fildisi",
+                 "cezayir", "misir", "ekvador", "sili", "peru", "paraguay", "iskocya", "galler", "irlanda", "cek", "slovak",
+                 "macar", "yunan", "ukrayna", "rus", "gurcu", "mali", "gine", "tunus", "kanada", "avustralya", "isvecli"}
+
+
+def is_country_word(word):
+    """'Brezilyalı', 'Fransız', 'Arjantinliler' -> True. The dotless ı is mapped to i first (normalize() would drop it)."""
+    token = normalize(word.replace("ı", "i"))
+    for suffix in ("liler", "lular", "lilar", "lular", "li", "lu", "lar", "ler", ""):
+        if token.endswith(suffix) and token[: len(token) - len(suffix) or None] in COUNTRY_WORDS:
+            return True
+    return False
 
 
 # Turkish / English role words and sub-role codes a model may put in either field.
@@ -64,6 +100,40 @@ def _role_arguments(position, subrole):
     return out_position, out_subrole
 
 
+SQL_MAX_ROWS = 50
+SQL_TIME_LIMIT_S = 3.0
+SQL_MAX_CHARS = 2000
+# Authorizer actions a read-only query needs; everything else (writes, PRAGMA, ATTACH, ...) is denied.
+SQL_ALLOWED_ACTIONS = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, getattr(sqlite3, "SQLITE_RECURSIVE", 33)}
+SQL_SCHEMA_NOTE = (
+    "Görünüm players: her satır bir oyuncunun bir sezon ve ligdeki profilidir ve istatistik sütunları o sezonun TOPLAMIDIR; "
+    "en çok/en az soruları için sütuna göre ORDER BY ... DESC LIMIT n kullan, COUNT(*) yalnız oyuncu (satır) sayar. Sütunlar: player_id, player_name, birth_year, age, "
+    "season ('2025/2026' biçimi), league ('Premier League','La Liga','Serie A','Bundesliga','Ligue 1'), clubs, position (GK, DF, MF, FW), "
+    "subrole (GK, CB, FB, DM, CM, AM, W, ST), foot ('left','right','both'), nation (FBref ülke kodu: BRA, TUR, ENG, FRA...; eski sezonlarda boş olabilir), "
+    "minutes, appearances, goals, assists, expected_goals, shots, key_passes, progressive_passes, tackles_won, interceptions, "
+    "saves, clean_sheets, value_eur, value_kind, ex_shots_on_target, ex_crosses, ex_fouls_committed, ex_fouls_drawn, "
+    "ex_yellow_cards, ex_red_cards, ex_plus_minus (ex_ alanları yalnız 2025/26 ve 2026/27). "
+    "Normalize tablolar: player, club(club_id, club_name), profile, profile_club(profile_id, club_id), market_value, season(season, in_progress). "
+    "Örnek: SELECT player_name, clubs, goals FROM players WHERE season = '2024/2025' AND league = 'Serie A' ORDER BY goals DESC LIMIT 5")
+
+
+def _reject_row_count_ranking(text, columns, rows):
+    """Each players row is already a season total, so COUNT(*) grouped by player is always 1.
+
+    A small model sometimes answers "most yellow cards" by counting rows; the result passes the number
+    check because every value is in the tool output. Such a query is refused with a hint so the model rewrites it.
+    """
+    if not rows or not re.search(r"(?is)\bgroup\s+by\b[^()]*\bplayer_(name|id)\b", text):
+        return
+    aliases = {m.group(1).lower() for m in re.finditer(r"(?is)\bcount\s*\([^)]*\)\s*(?:as\s+)?(\w+)", text)
+               if m.group(1).lower() not in {"from", "over", "filter"}}
+    for index, name in enumerate(columns):
+        if (name.lower() in aliases or name.lower().startswith("count(")) and all(row[index] == 1 for row in rows):
+            raise ToolError("Bu sorgu oyuncu başına satır saydı ve her oyuncu için 1 verdi: players tablosunda her satır zaten "
+                            "bir oyuncunun sezon toplamıdır. COUNT yerine ilgili sütunu seç ve ORDER BY sütun DESC LIMIT n ile sırala "
+                            "(ör. SELECT player_name, clubs, ex_yellow_cards FROM players WHERE ... ORDER BY ex_yellow_cards DESC LIMIT 3).")
+
+
 class ToolError(ValueError):
     """Invalid tool arguments; the message is shown to the model so it can correct itself."""
 
@@ -86,6 +156,26 @@ def _value(row, prefix=""):
     return out
 
 
+def _first_half(row):
+    """2025/26 first-half advanced block (own minutes), or None."""
+    if "fh_minutes" not in row.keys() or not row["fh_minutes"]:
+        return None
+    out = {"kapsam": "2025/26 ilk yarı (20 Ocak 2026 öncesi son FBref kaydı)", "dakika": _round(row["fh_minutes"])}
+    for key, label in FIRST_HALF_TR.items():
+        value = row["fh_" + key]
+        if value is not None:
+            out[label] = _round(value)
+    return out
+
+
+def _extras(row):
+    """2025/26-2026/27 basic season-end fields (shots on target, crosses, fouls, cards, on-pitch goals, goalkeeping), or None."""
+    if "ex_starts" not in row.keys():
+        return None
+    out = {label: _round(row["ex_" + key]) for key, label in EXTRAS_TR.items() if row["ex_" + key] is not None}
+    return out or None
+
+
 def _card(row, stats=("minutes", "goals", "assists")):
     card = {"oyuncu": row["player_name"], "player_id": row["player_id"], "sezon": row["season"], "lig": row["league"],
             "kulup": row["clubs"], "yas": row["age"], "mevki": POSITIONS.get(row["position"], row["position"]),
@@ -93,6 +183,27 @@ def _card(row, stats=("minutes", "goals", "assists")):
     for name in stats:
         card[name] = _round(row[name])
     return card
+
+
+COMPARE_LABELS = {"minutes": "dakika", "appearances": "maç", "goals": "gol", "assists": "asist", "expected_goals": "xG",
+                  "key_passes": "kilit pas", "progressive_passes": "ilerletici pas", "tackles_won": "kazanılan müdahale",
+                  "interceptions": "pas arası", "gol_asist_90": "90 dakikada gol+asist"}
+
+
+def compare_metrics(cards):
+    """For each metric, the players ordered from highest to lowest, e.g. {"asist": "Haaland 8 > Mbappé 5"}."""
+    cards = [card for card in cards if card.get("oyuncu")]
+    out = {}
+    for key, label in COMPARE_LABELS.items():
+        values = [(card["oyuncu"], card[key]) for card in cards if isinstance(card.get(key), (int, float))]
+        if len(values) < 2:
+            continue
+        values.sort(key=lambda item: -item[1])
+        if values[0][1] == values[-1][1]:
+            out[label] = "eşit: " + ", ".join(f"{name} {value:g}" for name, value in values)
+        else:
+            out[label] = " > ".join(f"{name} {value:g}" for name, value in values)
+    return out
 
 
 class AssistantTools:
@@ -107,6 +218,91 @@ class AssistantTools:
         self.dataset_version = meta["dataset_version"]
         # Latest completed season = the one before the in-progress latest season.
         self.completed = sorted(self.seasons)[-2]
+        self._build_entity_index()
+
+    # ------------------------------------------------------------------ entity grounding
+    def _build_entity_index(self):
+        """Indexes of player names and clubs used to ground questions and to check answers."""
+        self.name_index, self.surname_index, self.display = {}, {}, {}
+        minutes = {}
+        for row in self.con.execute("SELECT player_id, player_name, name_norm, SUM(minutes) AS m FROM players GROUP BY player_id"):
+            self.name_index.setdefault(row["name_norm"], set()).add(row["player_id"])
+            self.surname_index.setdefault(row["name_norm"].split()[-1], set()).add(row["player_id"])
+            self.display[row["player_id"]] = row["player_name"]
+            minutes[row["player_id"]] = row["m"] or 0
+        self.career_minutes = minutes
+        clubs = set()
+        for (text,) in self.con.execute("SELECT DISTINCT clubs FROM players"):
+            for club in (text or "").split(", "):
+                if len(normalize(club)) >= 4:
+                    clubs.add(normalize(club))
+        self.club_names = clubs
+        self.all_names = sorted(self.name_index)
+
+    @staticmethod
+    def _clean_question(text):
+        # "Güler'in", "Haaland’ı" -> "Güler", "Haaland"
+        return re.sub(r"(\w)['’]\w+", r"\1", text or "")
+
+    def link_names(self, question):
+        """Players named in a question: known (in the database) and unknown capitalised names with suggestions."""
+        text = self._clean_question(question)
+        words = re.findall(r"[\wÇĞİÖŞÜçğıöşüÀ-ÿ\-\.]+", text)
+        norm = [normalize(w) for w in words]
+        used, known = set(), {}
+        for n in (4, 3, 2):
+            for i in range(len(norm) - n + 1):
+                if any(j in used for j in range(i, i + n)):
+                    continue
+                span = " ".join(norm[i:i + n])
+                ids = self.name_index.get(span)
+                if ids:
+                    pid = max(ids, key=lambda x: self.career_minutes.get(x, 0))
+                    known[pid] = self.display[pid]
+                    used.update(range(i, i + n))
+        for i, word in enumerate(words):   # single capitalised surname such as "Haaland"
+            token = norm[i]
+            if i in used or not word[:1].isupper() or len(token) < 4 or token in NAME_STOPWORDS or token in self.club_names:
+                continue
+            ids = self.surname_index.get(token)
+            if ids:
+                best = sorted(ids, key=lambda x: -self.career_minutes.get(x, 0))
+                if len(best) == 1 or self.career_minutes.get(best[0], 0) >= 3 * max(self.career_minutes.get(best[1], 0), 1):
+                    known[best[0]] = self.display[best[0]]
+                    used.add(i)
+        unknown, i = [], 0
+        while i < len(words):   # runs of capitalised words that matched nothing
+            if i in used or not words[i][:1].isupper() or norm[i] in NAME_STOPWORDS or is_country_word(words[i]):
+                i += 1; continue
+            j = i
+            while j < len(words) and j not in used and words[j][:1].isupper() and norm[j] not in NAME_STOPWORDS and not is_country_word(words[j]):
+                j += 1
+            span = " ".join(words[i:j]); key = " ".join(norm[i:j])
+            is_club = any(key == c or key in c.split() for c in self.club_names)
+            if not is_club and (j - i >= 2 or (len(key) >= 5 and i > 0)):
+                suggestions = [self.display[max(self.name_index[m], key=lambda x: self.career_minutes.get(x, 0))]
+                               for m in difflib.get_close_matches(key, self.all_names, n=3, cutoff=0.72)]
+                unknown.append({"name": span, "suggestions": suggestions})
+            i = max(j, i + 1)
+        return {"known": [{"player_id": k, "name": v} for k, v in known.items()], "unknown": unknown}
+
+    def find_entities(self, text):
+        """Club names and full player names that occur in an answer (normalised)."""
+        body = " " + normalize(re.sub(r"[^\w\s-]", " ", self._clean_question(text))) + " "
+        clubs = sorted(c for c in self.club_names if f" {c} " in body)
+        players = sorted({name for name in self.all_names if len(name.split()) >= 2 and f" {name} " in body})
+        return clubs, players
+
+    def fact_card(self, player_id):
+        """Deterministic database card for a player (latest season profile), shown under the answer."""
+        row = self._profile(player_id)
+        if row is None:
+            return None
+        value = self._current_value(player_id) or _value(row)
+        return {"oyuncu": row["player_name"], "sezon": row["season"], "kulup": row["clubs"], "lig": row["league"],
+                "mevki": SUBROLES.get(row["subrole"], POSITIONS.get(row["position"], row["position"])), "yas": row["age"],
+                "dakika": _round(row["minutes"]), "gol": _round(row["goals"]), "asist": _round(row["assists"]),
+                "deger": value, "sezonlar": self._seasons_of(player_id)}
 
     # ------------------------------------------------------------------ helpers
     def _season(self, season, default=None):
@@ -177,13 +373,59 @@ class AssistantTools:
         return _value(row) if row else None
 
     # ------------------------------------------------------------------ tools
+    def _sql_connection(self):
+        """Separate read-only connection for model-written SQL, so its authorizer never affects the fixed tools."""
+        if getattr(self, "_sql_con", None) is None:
+            path = next((row[2] for row in self.con.execute("PRAGMA database_list") if row[1] == "main"), "")
+            if not path:
+                raise ToolError("SQL sorgusu bu veritabanında kullanılamıyor.")
+            self._sql_con = sqlite3.connect(f"file:{path}?mode=ro", uri=True, check_same_thread=False)
+        return self._sql_con
+
+    def sql_query(self, sql=None):
+        text = str(sql or "").strip().rstrip(";").strip()
+        if not text:
+            raise ToolError("sql boş. Tek bir SELECT sorgusu yaz.")
+        if len(text) > SQL_MAX_CHARS:
+            raise ToolError(f"Sorgu çok uzun (en fazla {SQL_MAX_CHARS} karakter).")
+        if not re.match(r"(?is)^(select|with)\b", text):
+            raise ToolError("Yalnız SELECT (veya WITH ... SELECT) sorgusu çalıştırılabilir; veri değiştirilemez.")
+        if ";" in text:
+            raise ToolError("Tek bir sorgu yaz; noktalı virgül kullanma.")
+        con = self._sql_connection()
+        deadline = time.monotonic() + SQL_TIME_LIMIT_S
+        con.set_authorizer(lambda action, *args: sqlite3.SQLITE_OK if action in SQL_ALLOWED_ACTIONS else sqlite3.SQLITE_DENY)
+        con.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 20000)
+        try:
+            cursor = con.execute(text)
+            columns = [d[0] for d in cursor.description or []]
+            rows = cursor.fetchmany(SQL_MAX_ROWS + 1)
+        except sqlite3.Error as error:
+            message = str(error)
+            if "interrupted" in message:
+                message = f"sorgu {SQL_TIME_LIMIT_S:g} saniyede bitmedi; filtre ekle veya sorguyu sadeleştir"
+            elif "not authorized" in message:
+                message = "yalnız okuma izni var"
+            raise ToolError(f"SQL hatası: {message}. Şemadaki tablo ve sütun adlarını kullan: {SQL_SCHEMA_NOTE}") from None
+        finally:
+            con.set_authorizer(None)
+            con.set_progress_handler(None, 0)
+        _reject_row_count_ranking(text, columns, rows)
+        shown = rows[:SQL_MAX_ROWS]
+        out = [[_round(v) if isinstance(v, float) else (v[:200] if isinstance(v, str) else v) for v in row] for row in shown]
+        return {"sql": text, "sutunlar": columns, "satirlar": out, "satir_sayisi": len(shown),
+                "kisaltildi": len(rows) > SQL_MAX_ROWS,
+                "not": "Sonuç doğrudan veritabanından okunmuştur; sezon ve lig filtrelerini yanıtta belirt."}
+
     def dataset_overview(self):
         counts = self.con.execute("SELECT season, COUNT(*) AS n FROM players GROUP BY season ORDER BY season").fetchall()
         return {"veri_surumu": self.dataset_version, "ligler": self.leagues, "guncel_sezon": self.latest,
                 "son_tamamlanan_sezon": self.completed, "sezon_profil_sayilari": {r["season"]: r["n"] for r in counts},
                 "toplam_profil": sum(r["n"] for r in counts),
                 "notlar": ["Güncel sezon devam ediyor; performans sıralamaları için son tamamlanan sezon kullanılır.",
-                           "Piyasa değerleri Transfermarkt tarihli kaynak kaydı veya v2 model tahminidir; güncel doğrulanmış fiyat değildir.",
+                           "Piyasa değerleri Transfermarkt tarihli kaynak kaydı veya model tahminidir; güncel doğrulanmış fiyat değildir.",
+                           "2025/26 için xG, kilit pas, ilerletici pas ve savunma istatistikleri yalnız sezonun ilk yarısından (20 Ocak 2026 öncesi) vardır; 2026/27 için yoktur.",
+                           "2025/26 ve 2026/27 için isabetli şut, orta, faul, ofsayt, kart, sahadayken gol ve kaleci alanları tüm sezon kaynağından ek_sezon_istatistikleri içinde verilir.",
                            "Piyasa değeri transfer bedeli veya maaş değildir."]}
 
     def search_players(self, name=None, club=None, league=None, season=None, position=None, subrole=None, max_age=None,
@@ -236,8 +478,19 @@ class AssistantTools:
                 card[sort_by] = _round(row["sort_value"], 3)
             card["piyasa_degeri"] = _value(row, "cv_") if row["cv_value_eur"] is not None else _value(row)
             results.append(card)
-        return {"istatistik_sezonu": season, "filtreye_uyan_profil": total, "siralama": f"{sort_by} {direction.lower()}",
-                "sonuclar": results, "not": "piyasa_degeri, varsa güncel sezon (" + self.latest + ") kaydıdır."}
+        out = {"istatistik_sezonu": season, "filtreye_uyan_profil": total, "siralama": f"{sort_by} {direction.lower()}",
+               "sonuclar": results, "not": "piyasa_degeri, varsa güncel sezon (" + self.latest + ") kaydıdır."}
+        if name and not results:
+            try:
+                rows = self._players_by_name(name)
+            except ToolError:
+                suggestions = [self.display[max(self.name_index[m], key=lambda x: self.career_minutes.get(x, 0))]
+                               for m in difflib.get_close_matches(normalize(name), self.all_names, n=3, cutoff=0.72)]
+                return {**out, "veritabaninda_yok": True, "mesaj": f"'{name}' adında oyuncu veritabanında yok. Bu oyuncu hakkında bilgi verme.",
+                        "benzer_adlar": suggestions}
+            out["mesaj"] = "Filtrelerle sonuç çıkmadı; aynı adı taşıyan oyuncuların son kayıtları aşağıdadır. Filtreleri sen eklediysen kaldır."
+            out["ad_ile_bulunanlar"] = [self.fact_card(r["player_id"]) for r in rows[:3]]
+        return out
 
     def get_player(self, name=None, player_id=None, season=None):
         pid, candidates = self._resolve(name, player_id)
@@ -257,6 +510,12 @@ class AssistantTools:
         if row["minutes"]:
             card["90_dk_basina"] = {k: round(row[k] * 90 / row["minutes"], 2) for k in ("goals", "assists", "expected_goals", "key_passes", "tackles_won", "interceptions")
                                      if row[k] is not None and row["minutes"] >= 450}
+        half = _first_half(row)
+        if half:
+            card["ilk_yari_gelismis_istatistikler"] = half
+        extras = _extras(row)
+        if extras:
+            card["ek_sezon_istatistikleri"] = extras
         return card
 
     def _seasons_of(self, pid):
@@ -297,8 +556,19 @@ class AssistantTools:
             if row["minutes"] and row["minutes"] >= 450:
                 card["gol_asist_90"] = round((row["goals"] + row["assists"]) * 90 / row["minutes"], 2)
             card["guncel_piyasa_degeri"] = self._current_value(pid)
+            half = _first_half(row)
+            if half:
+                card["ilk_yari_gelismis_istatistikler"] = half
+            extras = _extras(row)
+            if extras:
+                card["ek_sezon_istatistikleri"] = extras
             out.append({k: v for k, v in card.items() if v is not None})
-        return {"sezon": season, "oyuncular": out}
+        result = {"sezon": season, "oyuncular": out}
+        comparison = compare_metrics(out)
+        if comparison:
+            # Ready-made ordering per metric: small models misread which of two numbers is larger.
+            result["karsilastirma"] = comparison
+        return result
 
     def similar_players(self, name=None, player_id=None, season=None, same_league=False, max_value_eur=None, limit=5):
         style_seasons = [r[0] for r in self.con.execute("SELECT DISTINCT season FROM style ORDER BY season")]
@@ -344,7 +614,7 @@ class AssistantTools:
                                "sezon_piyasa_degeri": _value(row)} for d, row in ranked[:limit]],
                 "uyari": "Benzerlik istatistiksel tarz yakınlığıdır; transfer başarısı veya taktik uyum garantisi değildir."}
 
-    def build_squad(self, budget_million_eur=100, formation="4-3-3", gamma=2, league=None, minimum_minutes=900):
+    def build_squad(self, budget_million_eur=100, formation="4-3-3", gamma=2, league=None, minimum_minutes=900, style="dengeli", chemistry=0):
         if self.current_pool is None:
             raise ToolError("Güncel kadro havuzu yok. scripts/build_current_squad_pool.py çalıştırılmalı.")
         from football_dss import squad_current
@@ -353,7 +623,8 @@ class AssistantTools:
         except (TypeError, ValueError):
             raise ToolError("budget_million_eur sayı olmalı (milyon EUR).") from None
         payload = {"mode": "current", "budget_eur": int(round(budget * 1_000_000)), "formation": formation or "4-3-3",
-                   "gamma": int(gamma if gamma is not None else 2), "league": self._league(league) or "", "minimum_minutes": int(minimum_minutes or 900)}
+                   "gamma": int(gamma if gamma is not None else 2), "league": self._league(league) or "", "minimum_minutes": int(minimum_minutes or 900),
+                   "style": style or "dengeli", "chemistry": float(chemistry or 0)}
         try:
             result = squad_current.scenario(self.current_pool, payload)
         except ValueError as error:
@@ -368,6 +639,8 @@ class AssistantTools:
                "aday_oyuncu": result["candidate_players"], "kadro": squad,
                "toplam_tahmini_maliyet_eur": robust.get("nominal_cost_eur"), "en_kotu_durum_maliyeti_eur": robust.get("worst_case_cost_eur"),
                "toplam_tercih_puani": round(robust.get("total_score") or 0, 1), "cozucu_durumu": robust.get("message"),
+               "oyun_plani": result.get("style_label"), "kimya_endeksi": robust.get("chemistry_index"),
+               "kimya_baglari": [{"oyuncular": x["a"] + " – " + x["b"], "neden": ", ".join(x["reasons"])} for x in (robust.get("chemistry_pairs") or [])[:6]],
                "aciklama": "Robust (Bertsimas–Sim) model: en fazla Γ oyuncunun maliyeti konformal üst sınıra çıksa da kadro bütçe içinde kalır. "
                            "Tercih puanı aynı alt roldeki 2025/26 yüzdeliklerinden insan ağırlıklı bir referanstır."}
         if result.get("comparison"):
@@ -432,7 +705,7 @@ TOOL_SCHEMAS = [
          "min_value_eur": {"type": "number"}, "foot": {"type": "string", "enum": ["left", "right", "both"]},
          "sort_by": {"type": "string", "enum": list(SORTS)}, "order": {"type": "string", "enum": ["desc", "asc"]},
          "limit": {"type": "integer", "description": "En fazla 10"}}),
-    _fn("get_player", "Tek oyuncunun sezon profili: istatistikler, 90 dk başına oranlar, sezon ve güncel piyasa değeri, sözleşme.",
+    _fn("get_player", "Tek oyuncunun sezon profili: istatistikler, 90 dk başına oranlar, isabetli şut/orta/faul/kart/kaleci gibi ek sezon istatistikleri, sezon ve güncel piyasa değeri, sözleşme.",
         {"name": {"type": "string"}, "player_id": {"type": "string"}, "season": {"type": "string", "description": "Boşsa oyuncunun en son sezonu"}}),
     _fn("player_history", "Oyuncunun tüm sezonlardaki gelişimi: kulüp, dakika, gol, asist, xG, piyasa değeri.",
         {"name": {"type": "string"}, "player_id": {"type": "string"}}),
@@ -441,11 +714,18 @@ TOOL_SCHEMAS = [
     _fn("similar_players", "Tarz modeline göre bir oyuncuya en çok benzeyen oyuncular (alternatif aday bulma). 2017/18–2024/25 sezonlarını kapsar.",
         {"name": {"type": "string"}, "player_id": {"type": "string"}, "season": {"type": "string"},
          "same_league": {"type": "boolean"}, "max_value_eur": {"type": "number"}, "limit": {"type": "integer"}}),
-    _fn("build_squad", "Güncel sezon (2026/27) için bütçe ve dizilişe göre en iyi ilk 11'i robust optimizasyonla kurar.",
+    _fn("build_squad", "Güncel sezon (2026/27) için bütçe ve dizilişe göre en iyi ilk 11'i robust optimizasyonla kurar. Oyun planı (style) ve takım kimyası ağırlığı (chemistry) seçilebilir.",
         {"budget_million_eur": {"type": "number", "description": "Bütçe, milyon EUR"},
          "formation": {"type": "string", "enum": ["4-3-3", "4-2-3-1", "4-4-2", "3-5-2"]},
          "gamma": {"type": "integer", "enum": [0, 1, 2, 3, 5, 11], "description": "Belirsizlik bütçesi; 2 önerilen, 0 nominal"},
-         "league": {"type": "string"}, "minimum_minutes": {"type": "integer", "enum": [900, 1800, 2700]}}),
+         "league": {"type": "string"}, "minimum_minutes": {"type": "integer", "enum": [900, 1800, 2700]},
+         "style": {"type": "string", "enum": ["dengeli", "pres", "sahiplik", "kontra", "kanat", "blok"],
+                   "description": "Oyun planı: dengeli, pres (yüksek pres), sahiplik (topa sahip olma), kontra (hızlı hücum), kanat (kanat ve orta), blok (savunma bloğu / direkt)"},
+         "chemistry": {"type": "number", "enum": [0, 0.1, 0.2, 0.3], "description": "Takım kimyası ağırlığı; uyumlu kadro istenirse 0.2"}}),
+    _fn("sql_query", "Hazır araçların karşılamadığı sayım, gruplama, ortalama veya sıralama soruları için veritabanında tek bir salt okunur "
+        "SQLite SELECT sorgusu çalıştırır (en fazla 50 satır). " + SQL_SCHEMA_NOTE,
+        {"sql": {"type": "string", "description": "Tek bir SELECT sorgusu; ör. SELECT league, COUNT(*) FROM players WHERE season = '2024/2025' AND nation = 'ARG' GROUP BY league"}},
+        required=("sql",)),
     _fn("research_findings", "Tezin kayıtlı deney sonuçları (MAE, kapsama oranı, F1, bütçe aşımı vb.).",
         {"topic": {"type": "string", "enum": ["value_model", "conformal", "subroles", "robust"]}}, required=("topic",)),
 ]

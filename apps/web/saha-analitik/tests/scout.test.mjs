@@ -62,3 +62,16 @@ test('value history export, when built, matches the season export', async () => 
   const arda = history.players.p_1bb7805fac36d00c11cc;
   if (arda) assert.ok(arda.every(([season, value, kind]) => /^\d{4}\/\d{4}$/.test(season) && value > 0 && ['s', 'm'].includes(kind)));
 });
+
+test('season extras fill the reduced-season metric grid, per 90 only for counts', async () => {
+  const { seasonExtraRows } = await import('../dist/scout.mjs');
+  const player = { minutes: 900, season_extras: { shots_on_target: 10, yellow_cards: 2, plus_minus: 5, gk_save_pct: 80 } };
+  const total = seasonExtraRows(player);
+  assert.deepEqual(total.map(r => r.key), ['shots_on_target', 'yellow_cards', 'plus_minus', 'gk_save_pct']);
+  assert.ok(total.find(r => r.key === 'plus_minus').signed);
+  const per90 = seasonExtraRows(player, 'per90');
+  assert.equal(per90.find(r => r.key === 'shots_on_target').value, 1);
+  assert.equal(per90.find(r => r.key === 'yellow_cards').value, 2);
+  assert.equal(per90.find(r => r.key === 'gk_save_pct').label, 'Kurtarış oranı (%)');
+  assert.deepEqual(seasonExtraRows({ minutes: 900 }), []);
+});

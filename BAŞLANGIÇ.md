@@ -1,5 +1,7 @@
 # Buradan başla
 
+> **Not (Aralık 2026):** Bu dosya Ekim 2026 durumunu anlatır. Güncel durum, çalıştırma ve tez üretimi için [README.md](README.md) dosyasına bak.
+
 ## Güncel durum ve sonraki adım
 
 **Tamamlanan aşama:** veri hattı ve yerel keşif/karşılaştırma arayüzü 10 sezon ve 25.558 profille hazır. Dört mevki için v2 değer modelleri geçmiş fiyat ve iki erişilebilir önceki sezonla, 90 günlük hedefte ölçüldü. Yeni son dönemde aynı 4.335 gözlemde MAE 1,794 milyon EUR; fiyatı sabit tutma 1,983 milyon EUR. 65 Python / 23 web testi ve tekrar üretim kontrolleri geçti.

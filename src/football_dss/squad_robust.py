@@ -86,17 +86,31 @@ def verify(selected, slots, budget_eur, gamma):
             "total_score": float(sum(item["slot_score"] for item in selected))}
 
 
-def solve(candidates, slots, budget_eur, gamma=0.0, time_limit=20, mip_gap=1e-6):
+def solve(candidates, slots, budget_eur, gamma=0.0, time_limit=20, mip_gap=1e-6, pairs=None, score_weight=1.0, pair_weight=0.0, fixed=None):
+    """pairs: optional [(profile_id_a, profile_id_b, coefficient)]; adds pair variables w_ab <= y_a, w_ab <= y_b with
+    objective pair_weight * coefficient (chemistry). score_weight scales the slot scores. fixed: optional
+    [(profile_id, slot)] the user has placed; their assignment variables are fixed to 1. Defaults keep the original model."""
     started = time.perf_counter()
     candidates = sorted(candidates, key=lambda item: item["profile_id"])
     columns = [(i, slot, score) for i, candidate in enumerate(candidates) for slot in slots
                if (score := slot_score(candidate, slot)) is not None]
     if any(not any(slot == column[1] for column in columns) for slot in slots):
         return {"status": "infeasible", "message": "Bazı slotlar için uygun oyuncu yok.", "selected": [], "seconds": time.perf_counter() - started}
+    fixed_columns = []
+    for profile_id, fixed_slot in (fixed or []):
+        match = [k for k, (i, slot, _) in enumerate(columns) if candidates[i]["profile_id"] == profile_id and slot == fixed_slot]
+        if not match:
+            name = next((c["player_name"] for c in candidates if c["profile_id"] == profile_id), profile_id)
+            return {"status": "infeasible", "message": f"{name} {SLOT_TR.get(fixed_slot, fixed_slot)} slotuna yerleştirilemez.", "selected": [],
+                    "seconds": time.perf_counter() - started}
+        fixed_columns.append(match[0])
     used = sorted({i for i, _, _ in columns})
     p_index = {i: len(columns) + k for k, i in enumerate(used)}
     z_index = len(columns) + len(used)
-    n_vars = z_index + 1
+    position = {candidate["profile_id"]: i for i, candidate in enumerate(candidates)}
+    pair_list = [(position[a], position[b], coef) for a, b, coef in (pairs or []) if a in position and b in position and pair_weight > 0]
+    w_index = z_index + 1
+    n_vars = w_index + len(pair_list)
     rows, cols, vals, lower, upper = [], [], [], [], []
 
     def add(entries, low, high):
@@ -127,21 +141,38 @@ def solve(candidates, slots, budget_eur, gamma=0.0, time_limit=20, mip_gap=1e-6)
         for i, members in by_candidate.items():
             d = candidates[i]["deviation_eur"] / scale
             add([(p_index[i], 1.0), (z_index, 1.0)] + [(k, -d) for k in members], 0, np.inf)
+    if pair_list:
+        members_of = defaultdict(list)
+        for k, (i, _, _) in enumerate(columns):
+            members_of[i].append(k)
+        pairs_of = defaultdict(list)
+        for n, (i, j, _) in enumerate(pair_list):
+            for side in (i, j):   # w_ij <= y_side = sum_s x_side,s
+                add([(w_index + n, 1.0)] + [(k, -1.0) for k in members_of[side]], -np.inf, 0)
+                pairs_of[side].append(n)
+        partners = sum(slots.values()) - 1
+        for side, ns in pairs_of.items():   # aggregated cut: sum_j w_ij <= (n - 1) * y_i (tightens the LP relaxation)
+            if len(ns) > partners:
+                add([(w_index + n, 1.0) for n in ns] + [(k, -float(partners)) for k in members_of[side]], -np.inf, 0)
     objective = np.zeros(n_vars)
     for k, (_, _, score) in enumerate(columns):
-        objective[k] = -score
+        objective[k] = -score_weight * score
+    for n, (_, _, coef) in enumerate(pair_list):
+        objective[w_index + n] = -pair_weight * coef
     integrality = np.zeros(n_vars)
     integrality[:len(columns)] = 1
-    lb = np.zeros(n_vars); ub = np.ones(n_vars); ub[len(columns):] = np.inf
+    lb = np.zeros(n_vars); ub = np.ones(n_vars); ub[len(columns):w_index] = np.inf
     if gamma <= 0:
-        ub[len(columns):] = 0
+        ub[len(columns):w_index] = 0
+    for k in fixed_columns:
+        lb[k] = 1
     matrix = coo_matrix((vals, (rows, cols)), shape=(len(lower), n_vars)).tocsc()
     result = milp(c=objective, integrality=integrality, bounds=Bounds(lb, ub),
                   constraints=LinearConstraint(matrix, np.array(lower), np.array(upper)),
                   options={"time_limit": time_limit, "mip_rel_gap": mip_gap, "presolve": True})
     status = {0: "optimal", 1: "limit", 2: "infeasible", 3: "unbounded", 4: "solver_error"}.get(int(result.status), "solver_error")
     response = {"status": status, "gamma": gamma, "budget_eur": budget_eur, "seconds": time.perf_counter() - started,
-                "variables": int(n_vars), "binary_variables": len(columns), "selected": [],
+                "variables": int(n_vars), "binary_variables": len(columns), "pair_variables": len(pair_list), "selected": [],
                 "mip_gap": float(result.mip_gap) if getattr(result, "mip_gap", None) is not None else None}
     if result.x is None or int(result.status) not in (0, 1):
         response["message"] = "Bu bütçe ve Γ ile kısıtları sağlayan kadro yok." if status == "infeasible" else "Çözücü sonuç üretemedi."
@@ -149,7 +180,9 @@ def solve(candidates, slots, budget_eur, gamma=0.0, time_limit=20, mip_gap=1e-6)
     x = result.x[:len(columns)]
     if not np.allclose(x, np.rint(x), atol=1e-6):
         return {**response, "status": "invalid_solution", "message": "Tamsayı kontrolü geçmedi."}
-    selected = [{**candidates[i], "slot": slot, "slot_score": score} for (i, slot, score), value in zip(columns, x) if value > 0.5]
+    locked = {(candidates[columns[k][0]]["profile_id"], columns[k][1]) for k in fixed_columns}
+    selected = [{**candidates[i], "slot": slot, "slot_score": score, "locked": (candidates[i]["profile_id"], slot) in locked}
+                for (i, slot, score), value in zip(columns, x) if value > 0.5]
     response.update(verify(selected, slots, budget_eur, gamma))
     response["selected"] = selected
     if status == "limit":

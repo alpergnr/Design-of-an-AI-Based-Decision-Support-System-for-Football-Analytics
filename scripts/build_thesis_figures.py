@@ -34,18 +34,20 @@ def coverage_by_tier(conformal):
     split = [conformal["conditional"]["split"]["by_price_tier"][t]["coverage"] for t in tiers]
     chosen = [conformal["conditional"][conformal["chosen"]]["by_price_tier"][t]["coverage"] for t in tiers]
     x = np.arange(len(tiers)); w = 0.36
-    fig, ax = plt.subplots(figsize=(7.2, 3.4))
-    b1 = ax.bar(x - w / 2 - 0.01, split, w, color=SPLIT, label="Split konformal (v2)")
-    b2 = ax.bar(x + w / 2 + 0.01, chosen, w, color=CQR, label="CQR (seçilen)", hatch="///", edgecolor="white", linewidth=0)
-    ax.axhline(0.9, color="#555555", linestyle="--", linewidth=1)
-    ax.text(-0.45, 0.915, "Hedef %90", fontsize=8, color="#555555")
+    fig, ax = plt.subplots(figsize=(7.2, 3.7))
+    b1 = ax.bar(x - w / 2 - 0.01, split, w, color=SPLIT, label="Split konformal")
+    b2 = ax.bar(x + w / 2 + 0.01, chosen, w, color=CQR, label="CQR (seçilen yöntem)", hatch="///", edgecolor="white", linewidth=0)
+    target = ax.axhline(0.9, color="#555555", linestyle="--", linewidth=1, label="Hedef kapsam (%90)")
     for bars in (b1, b2):
         for bar in bars:
-            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.01, pct(bar.get_height()), ha="center", fontsize=8)
-    ax.set_xticks(x, labels); ax.set_ylim(0.5, 1.05); ax.set_ylabel("Son test kapsamı")
+            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.012, pct(bar.get_height()), ha="center", fontsize=8,
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.6})
+    ax.set_xticks(x, labels); ax.set_ylim(0.5, 1.04); ax.set_ylabel("Son test kapsamı")
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"%{100 * v:.0f}"))
     ax.set_xlabel("Karar anında bilinen fiyat dilimi"); ax.grid(axis="y", color=GRID, linewidth=.6); ax.set_axisbelow(True)
-    ax.legend(frameon=False, loc="lower right", fontsize=8)
+    # Legend above the axes so it never covers a bar.
+    ax.legend(handles=[b1, b2, target], frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=8.5,
+              handlelength=2.2, columnspacing=1.8)
     save(fig, "konformal_kapsam")
 
 

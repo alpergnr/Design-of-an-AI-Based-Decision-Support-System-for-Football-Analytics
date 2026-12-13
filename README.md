@@ -1,5 +1,19 @@
 # Futbol Analitiği İçin Yapay Zekâ Tabanlı Karar Destek Sistemi Tasarımı
 
+## Kurulum (yeni bir bilgisayarda, bir kez)
+
+1. [Node.js 20+](https://nodejs.org) ve [Python 3.12](https://www.python.org) kurun.
+2. Proje klasöründe Python ortamını oluşturun (kadro hesabı ve asistan için gerekir):
+
+```powershell
+py -3.12 -m venv .venv-models
+.\.venv-models\Scripts\python.exe -m pip install -r requirements-models.lock.txt
+```
+
+3. Yapay zekâ asistanı için [Ollama](https://ollama.com)'yı kurun ve modeli indirin (yaklaşık 4,7 GB): `ollama pull qwen2.5:7b`. Ollama kurulmazsa site ve kadro planlama çalışır, yalnız asistan kapalı görünür.
+
+Python ortamı yoksa site yine açılır; keşif, karşılaştırma ve bulgular sayfaları çalışır, kadro hesabı ve asistan çalışmaz.
+
 ## Hızlı başlangıç — web sitesine giriş
 
 Proje klasöründeki **`Saha'yı Başlat.cmd`** dosyasına çift tıkla. Sunucu başlar ve tarayıcıda `http://127.0.0.1:4173/` açılır; giriş/şifre gerekmez. Kapatmak için açılan pencerede Ctrl+C. Terminalden aynı iş:
@@ -8,41 +22,52 @@ Proje klasöründeki **`Saha'yı Başlat.cmd`** dosyasına çift tıkla. Sunucu 
 cd apps/web/saha-analitik; npm run dev
 ```
 
-Kadro hesabı için `.venv-models` Python ortamı gerekir; `npm run dev` hesaplama servisini (`127.0.0.1:4174`) kendisi başlatır. Sayfalar: Keşfet (filtreli oyuncu kartları, seçili oyuncu incelemesi, değer trendi), Kısa liste, Karşılaştır, Kadro planla (`#kadro`), Bulgular (`#bulgular`), Asistan (`#asistan`), Veri ve yöntem.
+Kadro hesabı ve asistan için `.venv-models` Python ortamı gerekir; `npm run dev` hesaplama servisini (`127.0.0.1:4174`) kendisi başlatır. Sayfalar: Keşfet (filtreli oyuncu kartları, oyuncu profili, değer trendi), Kısa liste, Karşılaştır, Kadro planla (`#kadro`), Bulgular (`#bulgular`), Veri ve yöntem. Yapay zekâ asistanı sağ alttaki sohbet düğmesinden açılır.
 
-Keşfet sayfasındaki değer trendi `dist/data/value_history.json` dosyasını kullanır; web verisi yeniden üretildikten sonra:
+**Yapay zekâ asistanı** yerel Ollama modeliyle çalışır (varsayılan `qwen2.5:7b`; `SAHA_OLLAMA_MODEL` ile değiştirilebilir). Model sayıları kendisi üretmez: `src/football_dss/assistant/tools.py` içindeki sabit araçlarla `data/processed/assistant.sqlite` veritabanını sorgular. Sorudaki oyuncu adları model çağrılmadan önce veritabanında aranır; bulunmayan oyuncu için model çağrılmaz. Yanıttaki her sayı, kulüp ve oyuncu adı araç sonuçlarıyla denetlenir. Kurulum: Ollama'yı kur, ardından `ollama pull qwen2.5:7b`. Değerlendirme: `scripts/evaluate_assistant.py` → `reports/assistant_evaluation.json`.
+
+**Kadro planlama:** 2017/18–2026/27 arasındaki her sezon seçilebilir. Diziliş boş gelir; istenen oyuncular slotlara sabitlenir, kalan slotları model doldurur. Oyun planı tarzı (dengeli, pres, sahiplik, kontra, kanat, blok) oyuncu yetkinliklerinden hesaplanan puanı belirler; kimya ağırlığı aynı kulüp / önceki kulüp / milliyet bağlarını ödüllendirir. Güncel sezonda Bertsimas–Sim robust bütçe (Γ) kullanılır; geçmiş sezonlar nominaldir.
+
+**Son iki sezonun verisi:** FBref, Opta kaynaklı alanları 20 Ocak 2026'da kaldırdı. 2025/26 için xG, kilit pas, ilerletici pas ve savunma alanları sezonun ilk yarısından (Kaggle sürüm 25) ayrı gösterilir. 2025/26 ve 2026/27 için isabetli şut, orta, faul, ofsayt, kart, sahadayken gol ve kaleci alanları tüm sezon kaynağından eklenir.
+
+**Tez:** `Tez/Futbol_Analitigi_Icin_Yapay_Zeka_Tabanli_Karar_Destek_Sistemi_Tasarimi.docx` / `.pdf` (YTÜ DD-050 biçimi). Sayılar üretim anında `reports/*.json` deney dosyalarından okunur. Üretim için `python-docx` ve `matplotlib` kurulu bir Python ile Microsoft Word gerekir. Word adımı denklemleri Word denklem nesnesine çevirir, sayfa numaralarını okur ve PDF'i üretir; İçindekiler, şekil ve tablo listeleri hem Word'de hem PDF'te tıklanabilir. Üretim sırası:
 
 ```powershell
-.\.venv-models\Scripts\python.exe scripts/export_value_history.py
+py -m pip install python-docx matplotlib   # bir kez
+py scripts/build_thesis_figures.py
+py scripts/build_thesis_figures_sistem.py
+py scripts/build_thesis.py
+powershell -ExecutionPolicy Bypass -File scripts/finalize_thesis_word.ps1 -Mode pages
+py scripts/build_thesis.py
+powershell -ExecutionPolicy Bypass -File scripts/finalize_thesis_word.ps1 -Mode final
 ```
 
-**Yapay zekâ asistanı** yerel Ollama modeliyle çalışır (varsayılan `qwen2.5:7b`; `SAHA_OLLAMA_MODEL` ile değiştirilebilir). Model sayıları kendisi üretmez: `src/football_dss/assistant/tools.py` içindeki sabit araçlarla `data/processed/assistant.sqlite` veritabanını sorgular, yanıttaki her sayı araç sonuçlarıyla denetlenir. Kurulum: Ollama'yı kur, ardından `ollama pull qwen2.5:7b`.
-
-**Tez v1 (29 Kasım 2026):** konformal kantil regresyonu (CQR) aralıkları, alt roller (stoper, bek, 6, 8, 10, kanat, santrfor), Bertsimas–Sim robust kadro modeli ve 2026/27 güncel kadro ekranı eklendi. Tez taslağı: `reports/Tez_Taslagi_v1.docx` / `.pdf`. Web'de yeni **Bulgular** sayfası deney sonuçlarını gösterir. Yeniden üretim sırası tez Ek A'dadır:
+**Veri ve model yeniden üretimi:**
 
 ```powershell
 .\.venv-models\Scripts\python.exe scripts/run_conformal_experiment.py
 .\.venv-models\Scripts\python.exe scripts/apply_conformal_intervals.py
 .\.venv-models\Scripts\python.exe scripts/train_subroles.py
 .\.venv-models\Scripts\python.exe scripts/run_robust_backtest.py
-.\.venv-models\Scripts\python.exe scripts/build_current_squad_pool.py
 .\.venv-models\Scripts\python.exe scripts/export_web_data.py
+.\.venv-models\Scripts\python.exe scripts/add_first_half_advanced.py
+.\.venv-models\Scripts\python.exe scripts/add_season_extras.py
+.\.venv-models\Scripts\python.exe scripts/export_value_history.py
+.\.venv-models\Scripts\python.exe scripts/build_current_squad_pool.py
+.\.venv-models\Scripts\python.exe scripts/build_season_squad_pools.py
+.\.venv-models\Scripts\python.exe scripts/run_style_chemistry_experiment.py
 .\.venv-models\Scripts\python.exe scripts/export_research_summary.py
 .\.venv-models\Scripts\python.exe -m unittest discover -s tests
 cd apps/web/saha-analitik; npm test; npm run dev   # http://127.0.0.1:4173
 ```
 
-Bu depo bir lisans bitirme tezi ve ona eşlik edecek web uygulaması içindir.
+Bu depo bir lisans bitirme tezi ve ona eşlik eden web uygulaması içindir. Aşağıdaki bölümler projenin geliştirme günlüğüdür.
 
-**V2 ve 5. hafta:** 2017/18–2026/27 arasında 10 sezon, 26.160 kaynak kulüp kaydı ve 25.558 lig profili var. Mevkiye göre ayrı fiyat değişimi modelleri; karar öncesi fiyat, iki erişilebilir önceki sezon ve 90 günlük hedefle çalıştı. Yeni son dönemde aynı 4.335 gözlemde MAE 1,794 milyon EUR; fiyatı sabit tutma 1,983 milyon EUR (%9,5 azalma). Defans modelinde gol/asist/şut yoktur. Orta sahada seçim dönemi fiyat geçmişi modelini tercih etti; her performans özelliğinin faydası varsayılmadı.
+**Mevkiye göre değer modeli ve 5. hafta:** 2017/18–2026/27 arasında 10 sezon, 26.160 kaynak kulüp kaydı ve 25.558 lig profili var. Mevkiye göre ayrı fiyat değişimi modelleri; karar öncesi fiyat, iki erişilebilir önceki sezon ve 90 günlük hedefle çalıştı. Yeni son dönemde aynı 4.335 gözlemde MAE 1,794 milyon EUR; fiyatı sabit tutma 1,983 milyon EUR (%9,5 azalma). [5. hafta raporu](reports/BT_5_Hafta_Raporu_Guncel.docx), [deney sonuçları](reports/14_role_value_experiment.md) ve [protokol](docs/15_mevkiye_gore_deger_modeli_v2.md).
 
-[5. hafta Word raporu](reports/5_hafta_ilerleme_raporu.docx), [deney sonuçları](reports/14_role_value_experiment.md) ve [protokol](docs/15_mevkiye_gore_deger_modeli_v2.md) hazır. 65 Python / 23 web testi; 49.986 satırın bilgi zamanı, 2.210 güncel profilin model–web eşleşmesi ve aynı hash'lerle yeniden üretim geçti.
+Değer modeli tekrar üretimi: `.\.venv-models\Scripts\python.exe scripts/train_role_values.py`, ardından `python scripts/export_web_data.py` ve `.\.venv-models\Scripts\python.exe scripts/verify_role_values.py --rebuild`.
 
-**Açık sınırlar:** güncel kaynaktan kontrol edilmiş fiyat henüz 0. Tarihli kaynak kayıtları ana gösterimde kalır; v2 öngörüleri ayrı ve deneysel görünür. Eksik sözleşme, ayrıntılı alt mevki ve bazı savunma/yaratıcılık verileri tamamlanmış sayılmaz. Güncel tarz/benzerlik ve güncel bütçeli kadro sonraki aşamadır; kadro ekranı hâlâ tarihsel prototiptir. Yalnız localhost kullanılır.
-
-V2 tekrar üretim: `.\.venv-models\Scripts\python.exe scripts/train_role_values.py`, ardından `python scripts/export_web_data.py` ve `.\.venv-models\Scripts\python.exe scripts/verify_role_values.py --rebuild`.
-
-Başlangıç tarihi: **18 Ekim 2026**. Güncel sürüm: **gerçek veriye bağlı ilk web uygulaması**.
+Başlangıç tarihi: **18 Ekim 2026**. 
 
 **Önerilen player-scores kaynağı denetlendi:** Kaggle v679, 50.149 oyuncu / 656.301 değer kaydı; son fiyat tarihi 12 Haziran 2026. 2026/27 geçici kimliklerinde 1.761 / 2.190 (%80,41) tekil tam eşleşme var. [Denetim raporu](reports/09_kaggle_player_scores_audit.md) ve [fiyat yenileme kuyruğu](reports/current_market_refresh_queue.csv) hazır. Mevcut indirilmiş dosyalarla ağsız tekrar üretim: `python scripts/audit_kaggle_market.py`. Bu işlem tarihsel veriyi veya web kadro havuzunu değiştirmez.
 

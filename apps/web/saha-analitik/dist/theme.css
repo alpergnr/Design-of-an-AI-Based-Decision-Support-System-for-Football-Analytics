@@ -211,3 +211,6 @@ main{max-width:1600px;margin:0 auto;padding:30px 32px 0}
 @media(max-width:760px){.comparison-tray{left:12px;right:86px;transform:none;max-width:none}}
 @media(max-width:720px){.page-heading{flex-direction:column}.page-heading h1{font-size:25px}.spot-grid{grid-template-columns:1fr}.spot-figures{border:0;padding:0}.spot-foot{flex-direction:column;align-items:flex-start}.results-toolbar{flex-direction:column;align-items:flex-start}.assistant-callout{flex-direction:column;align-items:flex-start}}
 @media print{.topnav,.filter-card,.insight-row,.comparison-tray,.card-actions{display:none!important}}
+.first-half-panel{margin-top:18px;padding:14px 16px;border:1px solid #d9f99d;background:#f7fee7;border-radius:12px}
+.first-half-panel .section-heading span{font-size:11px;color:#4d7c0f}
+.first-half-panel .profile-footnote{margin-top:8px}

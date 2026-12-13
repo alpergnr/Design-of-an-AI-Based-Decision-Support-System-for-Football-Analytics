@@ -109,5 +109,44 @@ export function toggleShortlist(list, player) {
   return { list: [...list, shortlistEntry(player)], added: true, full: false };
 }
 
+// First-half 2025/26 advanced statistics (FBref removed these fields on 20 January 2026).
+export const FIRST_HALF_FIELDS = [
+  ['xg', 'Beklenen gol (xG)'], ['npxg', 'Penaltısız xG'], ['xag', 'Beklenen asist (xA)'], ['shots', 'Şut'], ['key_passes', 'Kilit pas'],
+  ['shot_creating_actions', 'Şut yaratan aksiyon'], ['passes_penalty_area', 'Ceza sahasına pas'], ['progressive_passes', 'İlerletici pas'],
+  ['progressive_carries', 'İlerletici taşıma'], ['progressive_receptions', 'İlerletici pas alma'], ['pass_completion_pct', 'Pas isabeti (%)', true],
+  ['tackles', 'Müdahale'], ['tackles_won', 'Kazanılan müdahale'], ['interceptions', 'Pas arası'], ['clearances', 'Uzaklaştırma'],
+  ['blocks', 'Blok'], ['recoveries', 'Top kazanma'], ['aerials_won_pct', 'Hava topu (%)', true], ['takeons_won', 'Başarılı dripling'], ['touches', 'Topla buluşma'],
+];
+
+export function firstHalfRows(advanced, mode = 'total') {
+  if (!advanced || !advanced.minutes) return [];
+  return FIRST_HALF_FIELDS.filter(([key]) => Number.isFinite(advanced[key])).map(([key, label, percent]) => {
+    const raw = advanced[key];
+    const value = percent || mode !== 'per90' ? raw : 90 * raw / advanced.minutes;
+    return { key, label, value, digits: percent ? 1 : mode === 'per90' ? 2 : Number.isInteger(raw) ? 0 : 1 };
+  });
+}
+
+// Basic season-end statistics that survived FBref's Opta removal (2025/26, 2026/27). [key, label, rate, unit]
+export const SEASON_EXTRA_FIELDS = [
+  ['shots_on_target', 'İsabetli şut', true], ['crosses', 'Orta', true], ['tackles_won', 'Kazanılan müdahale', true],
+  ['fouls_drawn', 'Kazanılan faul', true], ['fouls_committed', 'Yapılan faul', true], ['offsides', 'Ofsayt', true],
+  ['yellow_cards', 'Sarı kart', false], ['red_cards', 'Kırmızı kart', false], ['starts', 'İlk 11', false],
+  ['complete_matches', 'Tam maç', false], ['sub_appearances', 'Yedekten giriş', false],
+  ['on_goals_for', 'Sahadayken atılan gol', true], ['on_goals_against', 'Sahadayken yenilen gol', true], ['plus_minus', 'Artı/eksi', true],
+  ['gk_saves', 'Kurtarış', true], ['gk_shots_on_target_against', 'Kaleye isabetli şut', true], ['gk_save_pct', 'Kurtarış oranı', false, '%'],
+  ['gk_goals_against', 'Yenilen gol', true], ['gk_clean_sheets', 'Gol yememe', false], ['gk_penalties_saved', 'Kurtarılan penaltı', false],
+];
+
+export function seasonExtraRows(player, mode = 'total') {
+  const extras = player?.season_extras;
+  if (!extras) return [];
+  return SEASON_EXTRA_FIELDS.filter(([key]) => Number.isFinite(extras[key])).map(([key, label, rate, unit]) => {
+    const perMatch = mode === 'per90' && rate && player.minutes > 0;
+    const value = perMatch ? 90 * extras[key] / player.minutes : extras[key];
+    return { key, label: unit ? `${label} (${unit})` : label, value, digits: perMatch ? 2 : Number.isInteger(value) ? 0 : 1, signed: key === 'plus_minus' };
+  });
+}
+
 // "se SWE" -> "SWE"; FBref nation labels carry a lowercase ISO-2 prefix.
 export const nationCode = player => String((player?.nation_labels || [])[0] || '').split(' ').pop() || '';

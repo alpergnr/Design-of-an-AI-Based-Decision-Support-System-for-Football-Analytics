@@ -24,3 +24,18 @@ test('tool arguments are rendered compactly and examples exist', () => {
   assert.equal(argumentsText({}), 'parametresiz');
   assert.ok(EXAMPLES.length >= 4);
 });
+
+test('database fact cards are escaped and show value type and date', async () => {
+  const { factCards } = await import('../dist/assistant.mjs');
+  const html = factCards([{ oyuncu: 'Lamine <Yamal>', sezon: '2026/2027', kulup: 'Barcelona', lig: 'La Liga', mevki: 'Kanat', yas: 19, dakika: 738, gol: 9, asist: 6, deger: { eur: 200000000, turu: 'tarihli kaynak kaydı', tarih: '2026-06-05' } }]);
+  assert.ok(html.includes('Lamine &lt;Yamal&gt;'));
+  assert.ok(html.includes('Barcelona · La Liga'));
+  assert.ok(html.includes('2026-06-05'));
+  assert.equal(factCards([]), '');
+});
+
+test('unverified club or player names turn the check into a warning', () => {
+  const result = verificationText({ checked: 2, verified: 2, unverified: [], unverified_entities: ['lille'] });
+  assert.equal(result.level, 'warn');
+  assert.match(result.text, /lille/);
+});

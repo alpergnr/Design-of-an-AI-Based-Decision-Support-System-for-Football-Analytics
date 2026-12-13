@@ -2,6 +2,7 @@
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import socket
 from pathlib import Path
 import sys
 import threading
@@ -18,9 +19,48 @@ from football_dss.assistant.tools import AssistantTools
 POOL = json.loads((ROOT / "data/processed/squad_pool_2024_2025.json").read_text(encoding="utf-8"))
 CURRENT_PATH = ROOT / "data/processed/squad_pool_current.json"
 CURRENT = json.loads(CURRENT_PATH.read_text(encoding="utf-8")) if CURRENT_PATH.exists() else None
+SEASON_POOL_DIR = ROOT / "data/processed/squad_pools"
+SEASON_POOLS = {}
+SEASON_LOCK = threading.Lock()
+
+
+def season_pool(season):
+    """Current pool for the current season, otherwise the past-season pool (loaded on first use)."""
+    if season in (None, "") or (CURRENT and season == CURRENT["config"]["season"]):
+        if CURRENT is None:
+            raise ValueError("Güncel kadro havuzu oluşturulmadı. scripts/build_current_squad_pool.py çalıştırın.")
+        return CURRENT
+    if not isinstance(season, str) or len(season) != 9 or season[4] != "/":
+        raise ValueError("Geçersiz sezon.")
+    with SEASON_LOCK:
+        if season not in SEASON_POOLS:
+            path = SEASON_POOL_DIR / (season.replace("/", "_") + ".json")
+            if not path.exists():
+                raise ValueError(f"{season} için kadro havuzu yok. scripts/build_season_squad_pools.py çalıştırın.")
+            SEASON_POOLS[season] = json.loads(path.read_text(encoding="utf-8"))
+        return SEASON_POOLS[season]
 ORIGINS = {"http://127.0.0.1:4173", "http://localhost:4173"}
 BUSY = threading.BoundedSemaphore(1)
 CHAT_BUSY = threading.BoundedSemaphore(1)
+CHAT_QUEUE_SECONDS = 240     # a new question waits for the running one instead of failing at once
+
+
+class ClientGone(Exception):
+    """The browser closed the request (page reload, tab closed); stop calling the model."""
+
+
+def client_gone(connection):
+    """True when the peer has closed the socket (non-destructive peek)."""
+    try:
+        connection.setblocking(False)
+        try:
+            return connection.recv(1, socket.MSG_PEEK) == b""
+        finally:
+            connection.setblocking(True)
+    except (BlockingIOError, InterruptedError):
+        return False
+    except OSError:
+        return True
 RESEARCH_PATH = ROOT / "apps/web/saha-analitik/dist/data/research_summary.json"
 try:
     ASSISTANT = AssistantTools(open_store(ROOT), CURRENT,
@@ -91,14 +131,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(415, {"error": "JSON içerik gerekiyor."})
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= 8192:
+            if not 0 < length <= 16384:
                 raise ValueError("İstek boyutu geçersiz.")
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             current = isinstance(payload, dict) and payload.get("mode") == "current"
             if current:
-                if CURRENT is None:
-                    raise ValueError("Güncel kadro havuzu oluşturulmadı. scripts/build_current_squad_pool.py çalıştırın.")
-                squad_current.validate(payload, CURRENT)
+                selected_pool = season_pool(payload.get("season"))
+                squad_current.validate(payload, selected_pool)
             else:
                 params = validate_parameters(payload, POOL)
         except (ValueError, UnicodeError) as error:
@@ -107,7 +146,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(429, {"error": "Başka bir kadro hesaplanıyor. Kısa süre sonra tekrar dene."})
         try:
             if current:
-                return self.send_json(200, squad_current.scenario(CURRENT, payload))
+                return self.send_json(200, squad_current.scenario(selected_pool, payload))
             floor = minimum_cost(params["formation"], params["league"], params["minimum_minutes"])
             result = solve_scenario(POOL, params, minimum_result=floor)
             self.send_json(200, result)
@@ -134,10 +173,20 @@ class Handler(BaseHTTPRequestHandler):
             messages = assistant_chat.clean_history(payload.get("messages"))
         except (ValueError, UnicodeError) as error:
             return self.send_json(400, {"error": str(error)})
-        if not CHAT_BUSY.acquire(blocking=False):
-            return self.send_json(429, {"error": "Asistan başka bir soruyu yanıtlıyor. Kısa süre sonra tekrar dene."})
+        if not CHAT_BUSY.acquire(timeout=CHAT_QUEUE_SECONDS):
+            return self.send_json(429, {"error": "Asistan hâlâ önceki soruyu yanıtlıyor. Biraz sonra tekrar dene."})
+        connection = self.connection
+
+        def post(path, payload, timeout):
+            if client_gone(connection):
+                raise ClientGone()
+            return assistant_chat._post(path, payload, timeout)
+
         try:
-            return self.send_json(200, assistant_chat.run_chat(ASSISTANT, messages))
+            return self.send_json(200, assistant_chat.run_chat(ASSISTANT, messages, post=post))
+        except ClientGone:
+            self.close_connection = True
+            return None
         except assistant_chat.AssistantUnavailable as error:
             return self.send_json(503, {"error": str(error)})
         except Exception:

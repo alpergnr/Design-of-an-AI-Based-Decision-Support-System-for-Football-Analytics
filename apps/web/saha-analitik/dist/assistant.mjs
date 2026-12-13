@@ -39,9 +39,20 @@ export function renderMarkdown(text) {
 }
 
 export function verificationText(verification) {
-  if (!verification || !verification.checked) return { level: 'neutral', text: 'Yanıtta denetlenecek sayı yok.' };
-  if (!verification.unverified.length) return { level: 'ok', text: `${verification.checked} sayının tamamı veritabanı sonuçlarıyla eşleşti.` };
-  return { level: 'warn', text: `${verification.verified}/${verification.checked} sayı eşleşti. Doğrulanamayan: ${verification.unverified.join(', ')}` };
+  const names = verification?.unverified_entities || [];
+  const nameNote = names.length ? ` Veritabanında doğrulanamayan ad: ${names.join(', ')}.` : '';
+  if (!verification || !verification.checked) return names.length ? { level: 'warn', text: `Yanıtta sayı yok.${nameNote}` } : { level: 'neutral', text: 'Yanıtta denetlenecek sayı yok.' };
+  if (!verification.unverified.length && !names.length) return { level: 'ok', text: `${verification.checked} sayının tamamı veritabanı sonuçlarıyla eşleşti.` };
+  if (!verification.unverified.length) return { level: 'warn', text: `${verification.checked} sayı eşleşti.${nameNote}` };
+  return { level: 'warn', text: `${verification.verified}/${verification.checked} sayı eşleşti. Doğrulanamayan: ${verification.unverified.join(', ')}.${nameNote}` };
+}
+
+const money = value => (Number.isFinite(value) ? `€${(value / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} mn` : '—');
+
+// Deterministic database cards for the players named in the question (never written by the language model).
+export function factCards(facts) {
+  if (!facts || !facts.length) return '';
+  return `<div class="fact-cards">${facts.map(f => `<div class="fact-card"><span class="fact-kicker">Veritabanı kaydı · ${e(f.sezon)}</span><strong>${e(f.oyuncu)}</strong><span>${e(f.kulup)} · ${e(f.lig)} · ${e(f.mevki || '')}${f.yas ? ` · ${e(f.yas)} yaş` : ''}</span><span>${e(f.dakika ?? '—')} dk · ${e(f.gol ?? '—')} gol · ${e(f.asist ?? '—')} asist</span><span>Değer: ${money(f.deger?.eur)}${f.deger?.turu ? ` (${e(f.deger.turu)}${f.deger.tarih ? `, ${e(f.deger.tarih)}` : ''})` : ''}</span></div>`).join('')}</div>`;
 }
 
 export function argumentsText(args) {
@@ -87,7 +98,7 @@ export function initAssistant() {
       if (message.error) return `<div class="chat-msg assistant"><div class="bubble error-panel" role="alert">${e(message.content)}</div></div>`;
       const check = verificationText(message.verification);
       const tools = (message.tools || []).map(step => `<li class="${step.ok ? '' : 'failed'}"><strong>${e(TOOL_TR[step.tool] || step.tool)}</strong> <span>${e(argumentsText(step.arguments))}</span>${step.ok ? '' : ` <em>${e(step.error || 'hata')}</em>`}</li>`).join('');
-      return `<div class="chat-msg assistant"><div class="bubble">${renderMarkdown(message.content)}<div class="chat-meta"><span class="check ${check.level}">${e(check.text)}</span>${tools ? `<details><summary>Kullanılan araçlar (${message.tools.length}) · ${e(message.seconds)} sn</summary><ul class="chat-tools">${tools}</ul></details>` : `<span class="muted">Araç kullanılmadı · ${e(message.seconds)} sn</span>`}</div></div></div>`;
+      return `<div class="chat-msg assistant"><div class="bubble">${renderMarkdown(message.content)}${factCards(message.facts)}<div class="chat-meta"><span class="check ${check.level}">${e(check.text)}</span>${tools ? `<details><summary>Kullanılan araçlar (${message.tools.length}) · ${e(message.seconds)} sn</summary><ul class="chat-tools">${tools}</ul></details>` : `<span class="muted">Araç kullanılmadı · ${e(message.seconds)} sn</span>`}</div></div></div>`;
     }).join('') + (busy ? '<div class="chat-msg assistant"><div class="bubble thinking"><span></span><span></span><span></span> Veritabanı sorgulanıyor… <b id="chat-timer">0</b> sn</div></div>' : '');
     log.scrollTop = log.scrollHeight;
   }
@@ -141,12 +152,12 @@ export function initAssistant() {
     const timer = setInterval(() => { const node = root.querySelector('#chat-timer'); if (node) node.textContent = Math.round((Date.now() - started) / 1000); }, 1000);
     try {
       const history = messages.filter(m => !m.error).slice(-MAX_SENT).map(m => ({ role: m.role, content: m.content }));
-      const response = await fetch(`${API}/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }), signal: AbortSignal.timeout(300000) });
+      const response = await fetch(`${API}/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }), signal: AbortSignal.timeout(540000) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Asistan yanıt veremedi.');
-      messages.push({ role: 'assistant', content: data.answer, tools: data.tools, verification: data.verification, seconds: data.seconds, model: data.model });
+      messages.push({ role: 'assistant', content: data.answer, tools: data.tools, verification: data.verification, seconds: data.seconds, model: data.model, facts: data.facts });
     } catch (error) {
-      const message = error.name === 'TimeoutError' ? 'Yanıt 5 dakikada gelmedi.' : error.message === 'Failed to fetch' ? 'Yerel hesaplama servisine ulaşılamadı.' : error.message;
+      const message = error.name === 'TimeoutError' ? 'Yanıt 9 dakikada gelmedi.' : error.message === 'Failed to fetch' ? 'Yerel hesaplama servisine ulaşılamadı.' : error.message;
       messages.push({ role: 'assistant', content: message, error: true });
     } finally {
       clearInterval(timer);
