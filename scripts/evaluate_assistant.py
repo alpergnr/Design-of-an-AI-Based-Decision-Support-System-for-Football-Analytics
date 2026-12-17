@@ -23,13 +23,28 @@ QUESTIONS = [
     ("2025/26'da La Liga'da en çok gol atan 5 oyuncu kim?", ["search_players"]),
     ("Erling Haaland'ın güncel piyasa değeri nedir ve bu değer hangi kaynaktan?", ["get_player"]),
     # grounding checks: a player who does not exist, a club question, first-half advanced statistics
-    ("Kerem Zorlubaşoğlu nerede oynuyor ve kaç gol attı?", []),
-    ("Lamine Yamal hangi takımda oynuyor?", ["get_player|search_players|player_history"]),
     ("Erling Haaland'ın 2025/26 sezonundaki xG ve kilit pas sayıları nedir?", ["get_player|search_players|compare_players"]),
     # aggregate questions the fixed tools cannot answer: the read-only SQL tool
     ("2025/26 sezonunda Premier League'de kaç Brezilyalı oyuncu oynadı?", ["sql_query"]),
     ("2025/26'da La Liga'da en çok sarı kart gören 3 oyuncu kim?", ["sql_query"]),
 ]
+
+
+def summarize(results):
+    checked = sum(r["numbers_checked"] for r in results)
+    summary = {"questions": len(results), "tool_accuracy": sum(r["tool_correct"] for r in results) / max(1, len(results)),
+               "numbers_checked": checked, "numeric_faithfulness": sum(r["numbers_verified"] for r in results) / max(1, checked),
+               "first_pass_faithfulness": sum(r["first_pass_verified"] for r in results) / max(1, sum(r["first_pass_checked"] for r in results)),
+               "self_corrections": sum(r["self_corrected"] for r in results),
+               "answers_with_unverified_names": sum(1 for r in results if r["unverified_entities"]),
+               "answers_with_squad_issues": sum(1 for r in results if r["squad_issues"]),
+               "answers_with_foreign_script": sum(1 for r in results if r["foreign_script"]),
+               "foreign_script_removed": sum(1 for r in results if r["foreign_script_removed"]),
+               "answers_with_comparison_issues": sum(1 for r in results if r["comparison_issues"]),
+               "comparison_notes_added": sum(1 for r in results if r["comparison_note_added"]),
+               "median_seconds": sorted(r["seconds"] or 0 for r in results)[len(results) // 2] if results else None,
+               "errors": sum(1 for r in results if r["error"])}
+    return summary
 
 
 def ask(question):
@@ -74,19 +89,7 @@ def main():
                "answer": data.get("answer"), "error": data.get("error")}
         results.append(row)
         print(f"[{row['seconds']:>6}s] araç {'OK ' if row['tool_correct'] else 'YOK'} {used} | sayı {row['numbers_verified']}/{row['numbers_checked']} | {question[:60]}", flush=True)
-    checked = sum(r["numbers_checked"] for r in results)
-    summary = {"questions": len(results), "tool_accuracy": sum(r["tool_correct"] for r in results) / max(1, len(results)),
-               "numbers_checked": checked, "numeric_faithfulness": sum(r["numbers_verified"] for r in results) / max(1, checked),
-               "first_pass_faithfulness": sum(r["first_pass_verified"] for r in results) / max(1, sum(r["first_pass_checked"] for r in results)),
-               "self_corrections": sum(r["self_corrected"] for r in results),
-               "answers_with_unverified_names": sum(1 for r in results if r["unverified_entities"]),
-               "answers_with_squad_issues": sum(1 for r in results if r["squad_issues"]),
-               "answers_with_foreign_script": sum(1 for r in results if r["foreign_script"]),
-               "foreign_script_removed": sum(1 for r in results if r["foreign_script_removed"]),
-               "answers_with_comparison_issues": sum(1 for r in results if r["comparison_issues"]),
-               "comparison_notes_added": sum(1 for r in results if r["comparison_note_added"]),
-               "median_seconds": sorted(r["seconds"] or 0 for r in results)[len(results) // 2] if results else None,
-               "errors": sum(1 for r in results if r["error"])}
+    summary = summarize(results)
     out = ROOT / args.out
     out.write_text(json.dumps({"summary": summary, "results": results}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))

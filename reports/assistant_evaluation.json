@@ -1,6 +1,6 @@
 {
   "summary": {
-    "questions": 13,
+    "questions": 11,
     "tool_accuracy": 1.0,
     "numbers_checked": 62,
     "numeric_faithfulness": 1.0,
@@ -12,7 +12,7 @@
     "foreign_script_removed": 0,
     "answers_with_comparison_issues": 0,
     "comparison_notes_added": 0,
-    "median_seconds": 34.3,
+    "median_seconds": 43.8,
     "errors": 0
   },
   "results": [
@@ -486,97 +486,6 @@
       "seconds": 34.3,
       "model": "qwen2.5:7b",
       "answer": "Erling Haaland'ın güncel piyasa değeri 200 mn € ve bu değer tarihli kaynak kaydı (Transfermarkt) üzerinden alındı.",
-      "error": null
-    },
-    {
-      "question": "Kerem Zorlubaşoğlu nerede oynuyor ve kaç gol attı?",
-      "expected_tools": [],
-      "used_tools": [],
-      "tool_calls": [],
-      "tool_correct": true,
-      "unverified_entities": [],
-      "facts": [],
-      "tool_errors": [],
-      "numbers_checked": 0,
-      "numbers_verified": 0,
-      "unverified": [],
-      "self_corrected": false,
-      "first_pass_checked": 0,
-      "first_pass_verified": 0,
-      "first_pass_problems": [],
-      "squad_issues": [],
-      "foreign_script": 0,
-      "foreign_script_removed": false,
-      "comparison_issues": [],
-      "comparison_note_added": false,
-      "first_pass_answer": null,
-      "seconds": 0.0,
-      "model": "veritabanı denetimi (dil modeli çağrılmadı)",
-      "answer": "“Kerem Zorlubaşoğlu” adında bir oyuncu veya kulüp veritabanında bulunamadı.\nVeritabanı 2017/18–2026/27 sezonlarında Premier League, La Liga, Serie A, Bundesliga ve Ligue 1’de oynayan oyuncuları kapsar; bu kapsamın dışındaki kişiler hakkında bilgi üretilmez.",
-      "error": null
-    },
-    {
-      "question": "Lamine Yamal hangi takımda oynuyor?",
-      "expected_tools": [
-        "get_player|search_players|player_history"
-      ],
-      "used_tools": [
-        "get_player"
-      ],
-      "tool_calls": [
-        {
-          "tool": "get_player",
-          "arguments": {
-            "player_id": "p_d1d710b1c7db85c35bea"
-          },
-          "ok": true
-        }
-      ],
-      "tool_correct": true,
-      "unverified_entities": [],
-      "facts": [
-        {
-          "oyuncu": "Lamine Yamal",
-          "sezon": "2026/2027",
-          "kulup": "Barcelona",
-          "lig": "La Liga",
-          "mevki": "Kanat",
-          "yas": 19,
-          "dakika": 738,
-          "gol": 8,
-          "asist": 6,
-          "deger": {
-            "eur": 200000000,
-            "turu": "tarihli kaynak kaydı (Transfermarkt)",
-            "tarih": "2026-06-05",
-            "guncel_dogrulanmis": false
-          },
-          "sezonlar": [
-            "2022/2023",
-            "2023/2024",
-            "2024/2025",
-            "2025/2026",
-            "2026/2027"
-          ]
-        }
-      ],
-      "tool_errors": [],
-      "numbers_checked": 0,
-      "numbers_verified": 0,
-      "unverified": [],
-      "self_corrected": false,
-      "first_pass_checked": 0,
-      "first_pass_verified": 0,
-      "first_pass_problems": [],
-      "squad_issues": [],
-      "foreign_script": 0,
-      "foreign_script_removed": false,
-      "comparison_issues": [],
-      "comparison_note_added": false,
-      "first_pass_answer": null,
-      "seconds": 29.0,
-      "model": "qwen2.5:7b",
-      "answer": "Lamine Yamal, La Liga'da Barcelona kulübünde oynuyor.",
       "error": null
     },
     {

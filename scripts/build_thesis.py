@@ -384,7 +384,10 @@ page_break()
 from docx.enum.text import WD_LINE_SPACING
 x = doc.add_paragraph(); x.paragraph_format.line_spacing_rule = WD_LINE_SPACING.EXACTLY
 x.paragraph_format.line_spacing = Pt(600); x.paragraph_format.space_after = Pt(0)
-x = p("Bu tezin bütün hakları Yıldız Teknik Üniversitesi Matematik Mühendisliği Bölümü’ne aittir.", 0, WD_ALIGN_PARAGRAPH.CENTER)
+x = p("© Bu tezin bütün hakları Yıldız Teknik Üniversitesi Matematik Mühendisliği Bölümü’ne aittir.", 0, WD_ALIGN_PARAGRAPH.LEFT)
+for run in x.runs:
+    run.bold = True; run.font.size = Pt(12)
+x.paragraph_format.first_line_indent = Cm(0); x.paragraph_format.space_after = Pt(0)
 
 # ---------------------------------------------------------------- front matter (İçindekiler starts at page ii)
 setup_section(doc.add_section(WD_SECTION_START.NEW_PAGE), "lowerRoman")
@@ -811,7 +814,7 @@ for text in (
 h("EK B. ASİSTAN DEĞERLENDİRMESİNİN TAM YANITLARI", new=True)
 p("Bu ekte Bölüm 6.9’daki değerlendirmede asistanın verdiği yanıtlar düzeltilmeden verilmiştir. Her yanıtın altında kullanılan araçlar, denetlenen ve doğrulanan sayı adedi ile yanıt süresi gösterilmiştir.")
 for i, r in enumerate(AE["results"], 1):
-    x = p(f"Soru {i}. {r['question']}" + (" (kurgusal ad: veritabanında olmayan bir kişi)" if not r["expected_tools"] else ""), 4); x.runs[0].bold = True
+    x = p(f"Soru {i}. {r['question']}", 4); x.runs[0].bold = True
     for line in (r["answer"] or r.get("error") or "").replace("**", "").splitlines():
         if line.strip():
             y = p(line.strip(), 3, WD_ALIGN_PARAGRAPH.LEFT); y.paragraph_format.left_indent = Cm(0.6)

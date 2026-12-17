@@ -95,7 +95,7 @@ def assistant_flow():
 def assistant_evaluation():
     run = json.loads((ROOT / "reports/assistant_evaluation.json").read_text(encoding="utf-8"))
     short = ["Genç bekler", "Arda Güler geçmişi", "Haaland–Mbappé", "Saka'ya benzeyen", "4-2-3-1 kadro", "Değer modeli hatası",
-             "La Liga gol krallığı", "Haaland değeri", "Veride olmayan ad", "Lamine Yamal kulübü", "Haaland xG, kilit pas",
+             "La Liga gol krallığı", "Haaland değeri", "Haaland xG, kilit pas",
              "Brezilyalı sayısı (SQL)", "Sarı kart (SQL)"]
     labels = short[:len(run["results"])]
     rates = [r["numbers_verified"] / r["numbers_checked"] if r["numbers_checked"] else 1.0 for r in run["results"]]

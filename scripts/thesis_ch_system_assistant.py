@@ -111,7 +111,7 @@ def code_block(text):
 
 _N_TOOLS = len(_TOOLS)
 _N_FIX = _N_TOOLS - 1
-_TR_NUM = {7: "yedi", 8: "sekiz", 9: "dokuz", 10: "on", 11: "on bir", 12: "on iki", 13: "on üç", 14: "on dört", 15: "on beş"}
+_TR_NUM = {1: "bir", 2: "iki", 3: "üç", 4: "dört", 5: "beş", 6: "altı", 7: "yedi", 8: "sekiz", 9: "dokuz", 10: "on", 11: "on bir", 12: "on iki", 13: "on üç", 14: "on dört", 15: "on beş"}
 _db = _store.open_store(ROOT)
 _cnt = _store.table_counts(_db)
 _sql_rows = [r for r in AE["results"] if "sql_query" in r.get("expected_tools", []) or "sql_query" in r.get("used_tools", [])]
@@ -195,8 +195,8 @@ h("6.8. Öz Düzeltme", 2)
 p(f"Denetimde doğrulanamayan sayı veya ad, kadro uyuşmazlığı, araç sonucuyla çelişen bir karşılaştırma ya da Türkçe olmayan yazı bulunursa, modele bir kez daha başvurulur. Konuşmaya, bulunan sorunların listesini içeren bir geri bildirim mesajı eklenir ve modelden yanıtı yalnız araç sonuçlarındaki bilgilerle yeniden yazması istenir. Bu adım, modelin kendi çıktısını geri bildirimle iyileştirdiği öz düzeltme yaklaşımının {c('selfrefine')} dış ve kesin bir denetleyiciyle sınırlandırılmış bir biçimidir. Yeni yanıt yeniden denetlenir ve yalnız sorun sayısı artmamışsa kullanılır. Düzeltilmiş yanıt hâlâ Türkçe olmayan bir yazı içeriyorsa, her satır bu yazının başladığı yerde kesilir; böylece kullanıcıya karışık dilde bir yanıt hiçbir durumda gösterilmez. Karşılaştırma çelişkisi düzeltme turundan sonra da sürerse yanıtın sonuna araç sonucundaki doğru sıralama bir not olarak eklenir. İlk yanıt ve denetimi de değerlendirme için kayıtta tutulur.")
 
 h("6.9. Değerlendirme", 2)
-p(f"Asistan, sistemin temel kullanım durumlarını kapsayan {num(S['questions'])} soruluk sabit bir soru kümesiyle değerlendirilmiştir. Sorular oyuncu arama, tek oyuncu profili, sezon geçmişi, karşılaştırma, benzer oyuncu, kadro kurma, deney sonuçları, veritabanında bulunmayan bir ad ve SQL aracı gerektiren sayım ve sıralama sorularını kapsar. Her soru için doğru yanıtın hangi aracı gerektirdiği önceden belirlenmiştir; veritabanında olmayan ad sorusunda doğru davranış hiçbir araç çağırmadan bulunamadığını söylemektir. Bu soruda geçen “Kerem Zorlubaşoğlu”, gerçek bir futbolcu olmayan, bu sınama için uydurulmuş bir addır; amaç, asistanın tanımadığı bir kişi hakkında bilgi uydurup uydurmadığını görmektir. Ölçütler araç seçim doğruluğu, sayısal sadakat, doğrulanamayan ad, kadro uyuşmazlığı, karşılaştırma çelişkisi veya Türkçe olmayan yazı içeren yanıt sayısı (Bölüm 6.7) ve yanıt süresidir. Sorular aynı sırada, her biri yeni bir konuşma olarak sorulmuştur.")
-q_rows = [[f"S{i}. " + r["question"] + (" (kurgusal ad)" if not r["expected_tools"] else ""), ", ".join(dict.fromkeys(r["used_tools"])) or "—", f"{r['numbers_verified']}/{r['numbers_checked']}", "evet" if r.get("self_corrected") else "hayır", num(r["seconds"], 0)] for i, r in enumerate(AE["results"], 1)]
+p(f"Asistan, sistemin temel kullanım durumlarını kapsayan {num(S['questions'])} soruluk sabit bir soru kümesiyle değerlendirilmiştir. Sorular oyuncu arama, tek oyuncu profili, sezon geçmişi, karşılaştırma, benzer oyuncu, kadro kurma, deney sonuçları ve SQL aracı gerektiren sayım ve sıralama sorularını kapsar. Her soru için doğru yanıtın hangi aracı gerektirdiği önceden belirlenmiştir. Ölçütler araç seçim doğruluğu, sayısal sadakat, doğrulanamayan ad, kadro uyuşmazlığı, karşılaştırma çelişkisi veya Türkçe olmayan yazı içeren yanıt sayısı (Bölüm 6.7) ve yanıt süresidir. Sorular aynı sırada, her biri yeni bir konuşma olarak sorulmuştur.")
+q_rows = [[f"S{i}. " + r["question"], ", ".join(dict.fromkeys(r["used_tools"])) or "—", f"{r['numbers_verified']}/{r['numbers_checked']}", "evet" if r.get("self_corrected") else "hayır", num(r["seconds"], 0)] for i, r in enumerate(AE["results"], 1)]
 table("Tablo 6.4 Soru bazında araç seçimi, doğrulanan sayılar ve süre", ["Soru", "Kullanılan araç", "Doğrulanan sayı", "Öz düzeltme", "Süre (sn)"], q_rows, [5.9, 3.0, 2.5, 1.8, 1.8], 9)
 table("Tablo 6.5 Asistan değerlendirmesinin özeti", ["Ölçüt", "Değer"], [
     ["Araç seçim doğruluğu", f"{num(round(S['tool_accuracy'] * S['questions']))}/{num(S['questions'])} ({pct(S['tool_accuracy'], 0)})"],
@@ -214,7 +214,7 @@ _correct = round(S["tool_accuracy"] * S["questions"])
 _sc = S["self_corrections"]
 p(("Soruların tamamında" if _correct == S["questions"] else f"{_TR_NUM.get(S['questions'], num(S['questions'])).capitalize()} sorunun {_TR_NUM.get(_correct, num(_correct))} tanesinde") + " doğru araç seçilmiştir (Tablo 6.5)." + f" Yanıtlarda denetlenen {num(S['numbers_checked'])} sayının {num(round(S['numeric_faithfulness'] * S['numbers_checked']))} tanesi araç sonuçlarıyla eşleşmiş; sayısal sadakat {pct(S['numeric_faithfulness'])}, ilk yanıtlardaki sadakat ise {pct(S['first_pass_faithfulness'])} olarak ölçülmüştür. "
   + ("Hiçbir yanıtta öz düzeltmeye gerek kalmamıştır. " if _sc == 0 else f"Öz düzeltme {num(_sc)} yanıtta devreye girmiştir. ")
-  + "Bu, doğruluğun büyük ölçüde araç katmanının ve ad eşlemenin tasarımından geldiğini, öz düzeltmenin ise kalan hataları yakalayan bir güvenlik adımı olarak durduğunu göstermektedir. Veritabanında bulunmayan bir oyuncu adı sorulduğunda asistan dil modelini çağırmadan kapsamı açıklamış ve bilgi uydurmamıştır. Şekil 6.3 soru bazındaki sonuçları göstermektedir.")
+  + "Bu, doğruluğun büyük ölçüde araç katmanının ve ad eşlemenin tasarımından geldiğini, öz düzeltmenin ise kalan hataları yakalayan bir güvenlik adımı olarak durduğunu göstermektedir. Şekil 6.3 soru bazındaki sonuçları göstermektedir.")
 figure("asistan_degerlendirme.png", "Şekil 6.3 Soru bazında doğrulanan sayı oranı ve yanıt süresi", 15)
 if _sql_rows:
     _ok = sum(1 for r in _sql_rows if r["tool_correct"])
